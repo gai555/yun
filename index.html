@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>厦门医院-产科掌上导航</title>
+    <style>
+        /* 基础重置 */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #d7e0ea; color: #333; overflow-x: hidden; }
+        /* 手机壳容器：宽屏时限制最大宽度并居中，手机端不受影响 */
+        .app-shell { max-width: 480px; margin: 0 auto; background-color: #f5f5f5; min-height: 100vh; position: relative; box-shadow: 0 0 24px rgba(0, 0, 0, 0.12); }
+
+        /* 顶部导航 */
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 15px; 
+            background: #fff; 
+            position: sticky; 
+            top: 0; 
+            left: 0;
+            width: 100%;
+            z-index: 100; 
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); 
+            height: 56px; 
+        }
+        
+        .logo-area { 
+            display: flex; 
+            align-items: center; 
+            color: #00569d; 
+            font-weight: bold; 
+            font-size: 17px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 顶部菜单按钮（三条杠） */
+        .menu-btn { 
+            font-size: 28px; 
+            color: #00569d; 
+            cursor: pointer; 
+            padding: 10px 5px; 
+            line-height: 1; 
+            user-select: none; 
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        .menu-btn:active { opacity: 0.5; }
+
+        /* 抽屉菜单 */
+        .overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 998; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .drawer-menu { position: fixed; top: 0; right: -270px; width: 270px; height: 100vh; background: #fff; z-index: 999; box-shadow: -2px 0 10px rgba(0,0,0,0.1); transition: right 0.3s ease; display: flex; flex-direction: column; }
+        .drawer-menu.active { right: 0; }
+        .drawer-header { background: #004b87; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; }
+        .close-btn { font-size: 24px; cursor: pointer; padding: 5px; }
+        .drawer-list { list-style: none; overflow-y: auto; flex: 1; -webkit-overflow-scrolling: touch; }
+        .drawer-list li { border-bottom: 1px solid #eee; }
+        .drawer-list li a { display: block; padding: 16px 20px; color: #333; text-decoration: none; font-size: 15px; transition: background 0.2s; }
+        .drawer-list li a:hover, .drawer-list li a.active { background: #f0f7ff; color: #00569d; font-weight: bold; }
+
+        /* 菜单展开项样式 */
+        .sub-menu-toggle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 20px;
+            color: #333;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .sub-menu-toggle:hover {
+            background: #f0f7ff;
+            color: #00569d;
+        }
+        .sub-menu-toggle .toggle-icon {
+            font-size: 12px;
+            color: #999;
+            transition: transform 0.3s ease;
+        }
+        .sub-menu-toggle.open .toggle-icon {
+            transform: rotate(180deg);
+            color: #00569d;
+        }
+        .sub-menu {
+            list-style: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #f9f9f9;
+        }
+        .sub-menu.open {
+            max-height: 200px;
+        }
+        .sub-menu li a {
+            padding: 12px 20px 12px 40px;
+            font-size: 14px;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .sub-menu li a:hover, .sub-menu li a.active {
+            background: #e6f2ff;
+            color: #00569d;
+        }
+
+        /* Banner 区域 */
+        .banner { 
+            background: linear-gradient(to bottom, #e3effa, #f4f8fc);
+            background-image: url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400');
+            background-size: cover;
+            background-position: center right;
+            color: #00569d; 
+            text-align: center; 
+            padding: 30px 15px 50px 15px; 
+            position: relative; 
+            margin-top: 0;
+            border-bottom: 1px solid #dce6f0;
+        }
+        .banner::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(227, 239, 250, 0.85);
+            z-index: 0;
+        }
+        .banner-content { position: relative; z-index: 1; }
+        
+        .banner h1 { font-size: 24px; font-weight: bold; color: #004b87; letter-spacing: 2px; margin-bottom: 8px; }
+        .banner h2 { font-size: 14px; font-weight: normal; color: #2b78b5; letter-spacing: 1px; }
+
+        /* ======= 新增：搜索框区域 ======= */
+        .search-container {
+            position: relative;
+            z-index: 10;
+            margin: -25px 15px 15px 15px; /* 保持与下方内容的间距 */
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border-radius: 20px;
+            padding: 10px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .search-icon {
+            color: #999;
+            font-size: 18px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            color: #333;
+            background: transparent;
+        }
+        .search-input::placeholder {
+            color: #bbb;
+        }
+        /* 搜索结果下拉列表 */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: #fff;
+            border-radius: 8px;
+            margin-top: 6px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-height: 250px;
+            overflow-y: auto;
+            display: none;
+            z-index: 11;
+        }
+        .search-results.active {
+            display: block;
+        }
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f5f5f5;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .search-result-item:hover {
+            background: #f0f7ff;
+            color: #00569d;
+        }
+        .search-result-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 8px 8px;
+        }
+        .search-result-item:first-child {
+            border-radius: 8px 8px 0 0;
+        }
+        /* =============================== */
+
+        /* 内容区 */
+        .container { padding: 0 15px 15px 15px; position: relative; z-index: 2; }
+        
+        /* 首页卡片 */
+        .home-card { 
+            background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; 
+            padding: 16px 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0, 75, 135, 0.08); cursor: pointer;
+        }
+        .home-card-left { display: flex; align-items: center; flex: 1; padding-right: 15px; }
+        .home-card-icon-left {
+            width: 38px; height: 38px; margin-right: 12px; border: 1px solid #b3d4f0; border-radius: 6px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
+        }
+        .home-card-text { text-align: left; }
+        .home-card-title { font-size: 16px; font-weight: bold; color: #004b87; margin-bottom: 4px; }
+        .home-card-desc { font-size: 13px; color: #888; }
+        .home-card-icon-right { color: #00569d; font-size: 28px; font-weight: bold; flex-shrink: 0; display: flex; align-items: center; }
+
+        /* 外层主折叠面板 */
+        .accordion-item { background: #175285; margin-bottom: 12px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .accordion-header { padding: 16px 15px; color: white; cursor: pointer; user-select: none; display: flex; flex-direction: column; gap: 8px; }
+        .accordion-title-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; }
+        .accordion-header .arrow { transition: transform 0.3s ease; font-size: 12px; font-weight: normal;}
+        .accordion-item.active > .accordion-header .arrow { transform: rotate(180deg); } 
+        
+        /* 流程图文字样式 */
+        .process-flow { display: flex; align-items: center; font-size: 13px; color: rgba(255, 255, 255, 0.85); font-weight: normal; flex-wrap: wrap; gap: 4px; }
+        .process-flow span.arrow-char { color: #4fa6dc; font-size: 12px; margin: 0 2px; }
+
+        .accordion-content { background: #fff; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .accordion-item.active > .accordion-content { max-height: 60000px; } 
+        .content-inner { padding: 18px 15px; border: 1px solid #e0e0e0; border-top: none; }
+
+        /* 内层首页阶段列表折叠面板 */
+        .stage-accordion { border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; overflow: hidden; background: #fafafa; }
+        .stage-header { padding: 15px; font-size: 15px; color: #333; font-weight: bold; background: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+        .stage-header .arrow { transition: transform 0.3s ease; font-size: 12px; color: #999; }
+        .stage-accordion.active .stage-header .arrow { transform: rotate(180deg); color: #00569d; }
+        .stage-accordion.active .stage-header { color: #00569d; border-bottom: 1px solid #eee; }
+        .stage-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fcfcfc; }
+        .stage-accordion.active .stage-content { max-height: 10000px; } 
+        .stage-content-inner { padding: 15px; font-size: 14px; color: #555; line-height: 1.6; }
+        .stage-content-inner p { margin-bottom: 10px; }
+
+        /* 内层列表样式 */
+        .stage-list-text { padding-left: 0; list-style: none; margin-bottom: 10px;}
+        .stage-list-text li { margin-bottom: 10px; position: relative; padding-left: 12px; line-height: 1.6; }
+        .stage-list-text li::before { content: '•'; color: #00569d; position: absolute; left: 0; top: 0; font-weight: bold; }
+
+        /* ======= 内层手风琴列表（位置与时间表共用） ======= */
+        .inner-acc-item {
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+        .inner-acc-header {
+            padding: 12px 15px;
+            font-size: 15px;
+            font-weight: bold;
+            color: #00569d;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fbff;
+            user-select: none;
+        }
+        .inner-acc-header .arrow {
+            font-size: 12px;
+            color: #999;
+            transition: transform 0.3s ease;
+        }
+        .inner-acc-item.active .inner-acc-header .arrow {
+            transform: rotate(180deg);
+        }
+        .inner-acc-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .inner-acc-item.active .inner-acc-content {
+            max-height: 6000px;
+        }
+        .inner-acc-inner {
+            padding: 15px;
+            border-top: 1px solid #eee;
+        }
+        .guide-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* 产检内容区块专属样式 */
+        .checkup-block {
+            margin-bottom: 20px;
+        }
+        .checkup-block:last-child {
+            margin-bottom: 0;
+        }
+        .checkup-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #004b87;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .checkup-title .icon {
+            margin-right: 5px;
+            font-size: 16px;
+        }
+        .checkup-content {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+        }
+        .checkup-content p {
+            margin-bottom: 10px;
+        }
+
+        /* 产检项目内部的子模块样式 */
+        .sub-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+        .sub-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .sub-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #004b87;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .sub-title::before {
+            content: '●';
+            color: #ff4081;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+        
+        /* 强调文字颜色 */
+        .text-highlight {
+            color: #d9534f;
+            font-weight: bold;
+        }
+        .text-pink {
+            color: #d81b60;
+            font-weight: bold;
+        }
+
+        /* 绿色对勾列表 */
+        .check-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .check-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 12px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .check-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #28a745;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* 图片占位符 */
+        .img-placeholder {
+            width: 100%;
+            height: 160px;
+            background: #f8f9fa;
+            border: 1px dashed #ced4da;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #adb5bd;
+            margin-bottom: 10px;
+        }
+        .img-placeholder-icon { font-size: 32px; margin-bottom: 5px; }
+        .img-placeholder-text { font-size: 13px; }
+        
+        /* 视频占位符 */
+        .video-placeholder {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #2c3e50;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            border: 1px dashed #7f8c8d;
+        }
+        .video-placeholder-icon { font-size: 40px; margin-bottom: 8px; color: rgba(255,255,255,0.8); }
+
+        /* 表格样式 */
+        .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 15px; }
+        .schedule-table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left; font-size: 13px; line-height: 1.5; background: #fff; }
+        .schedule-table th, .schedule-table td { border: 1px solid #ddd; padding: 10px; }
+        .schedule-table th { background-color: #f5f5f5; color: #333; font-weight: bold; white-space: nowrap; }
+        .schedule-table tr:nth-child(even) { background-color: #fafafa; }
+        .schedule-table strong { color: #d9534f; }
+        sup { font-size: 0.75em; line-height: 0; }
+
+        /* 补充说明区块的样式 */
+        .extra-info-box { background: #fff; border-left: 4px solid #00569d; padding: 12px 15px; border-radius: 0 4px 4px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-top: 10px; }
+        .extra-info-box p { margin-bottom: 12px; font-size: 14px; line-height: 1.6; color: #333; }
+        .extra-info-box p:last-child { margin-bottom: 0; }
+        .extra-info-box strong.node-title { color: #00569d; font-size: 15px; display: inline-block; margin-top: 5px; }
+        .extra-info-box .time-highlight { color: #d9534f; font-weight: bold; }
+
+        /* 危险/紧急提示框样式 */
+        .danger-box { background: #fff5f5; border: 1px solid #f5c6cb; border-left: 4px solid #d9534f; padding: 15px; border-radius: 4px; margin-top: 15px; color: #a94442; }
+        .danger-box strong { color: #d9534f; display: block; margin-bottom: 8px; font-size: 15px; }
+
+        /* 高危提醒框样式 */
+        .warning-box { background: #fff8e1; border: 1px solid #ffe082; border-left: 4px solid #ff9800; padding: 15px; border-radius: 4px; margin-top: 15px; color: #e65100; font-size: 14px; line-height: 1.6; }
+        .warning-box strong { color: #ff9800; }
+
+        /* 内容刷新动画效果 */
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        /* 图片/视频/表格不撑破容器 */
+        img, video { max-width: 100%; height: auto; display: block; }
+
+        /* 宽屏时给居中容器一个圆角观感，更像真机预览 */
+        @media (min-width: 481px) {
+            .app-shell { margin-top: 20px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-shell">
+
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="logo-area">
+            <span id="currentHospitalName">厦门医院-产科掌上导航</span>
+        </div>
+        <div class="menu-btn" id="openMenu">☰</div>
+    </header>
+
+    <!-- 抽屉菜单遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- 抽屉菜单 -->
+    <nav class="drawer-menu" id="drawerMenu">
+        <div class="drawer-header">
+            <span>导航菜单</span>
+            <span class="close-btn" id="closeMenu">×</span>
+        </div>
+        <ul class="drawer-list" id="hospitalList">
+            <li><a href="#" data-page="home" class="active">🏠 首页</a></li>
+            
+            <!-- 第一医院（带展开子菜单） -->
+            <li>
+                <div class="sub-menu-toggle" id="firstHospitalToggle">
+                    <span>厦门大学附属第一医院</span>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <ul class="sub-menu" id="firstHospitalSubMenu">
+                    <li><a href="#" data-page="hospital" data-hospital="厦门大学附属第一医院本部">厦门大学附属第一医院本部</a></li>
+                    <li><a href="#" data-page="hospital" data-hospital="厦门大学附属第一医院杏林分院">厦门大学附属第一医院杏林分院</a></li>
+                    <li><a href="#" data-page="hospital" data-hospital="厦门大学附属第一医院思明院区">厦门大学附属第一医院思明院区</a></li>
+                </ul>
+            </li>
+
+            <li><a href="#" data-page="hospital" data-hospital="厦门大学附属中山医院">厦门大学附属中山医院</a></li>
+            <li><a href="#" data-page="hospital" data-hospital="厦门大学附属翔安医院">厦门大学附属翔安医院</a></li>
+            <li><a href="#" data-page="hospital" data-hospital="厦门大学附属妇女儿童医院">厦门大学附属妇女儿童医院</a></li>
+        </ul>
+    </nav>
+
+    <!-- 参考设计图的主题横幅 -->
+    <section class="banner" id="bannerSection">
+        <div class="banner-content">
+            <h1 id="pageTitle">产科服务导航</h1>
+            <h2 id="pageSubtitle">产检流程 · 楼层指引 · 检查须知</h2>
+        </div>
+    </section>
+
+    <!-- 新增：搜索框 -->
+    <div class="search-container" id="searchContainer">
+        <div class="search-box">
+            <div class="search-icon">🔍</div>
+            <input type="text" class="search-input" id="searchInput" placeholder="搜索医院名称，如：第一医院">
+        </div>
+        <!-- 搜索结果下拉列表 -->
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <!-- 主要内容区 -->
+    <main class="container" id="mainContent">
+        <!-- 内容将由 JS 动态渲染 -->
+    </main>
+
+    <script>
+        // ================= 数据配置区 =================
+        
+        // 第一医院的基础数据（作为本部、杏林、思明共享的数据）
+        const firstHospitalBaseData = {
+            locationList: [
+                { title: "📍 厦门医院位置指引", desc: "医院位于厦门市思明区镇海路55号。您可乘坐地铁1号线至中山公园站，或乘坐多路公交车至第一医院站下车。", img: true, video: false },
+                { title: "📍 停车场位置指引", desc: "医院地下停车场入口位于北门（镇海路）。车位较紧张，建议前往周边商业停车场（如中华城）停车后步行约5分钟。", img: true, video: false },
+                { title: "📍 产科区位置指引", desc: "产科门诊位于门诊大楼3楼A区。出电梯后右转直行约50米，位于产科分诊台旁。", img: true, video: false },
+                { title: "📍 彩超区位置指引", desc: "超声医学科（彩超区）位于门诊大楼3楼C区。做大排畸、NT等产科超声请前往C区超声科分诊台取号。", img: true, video: true },
+                { title: "📍 采血区位置指引", desc: "门诊采血区位于门诊大楼2楼B区。请先在自助机取号，空腹抽血项目请尽量在上午10点前完成。", img: true, video: false },
+                { title: "📍 住院部位置指引", desc: "产科住院部位于住院大楼6楼。办理入院请携带住院单、身份证、医保卡至住院部1楼出入院办理处。", img: true, video: false },
+                { title: "📍 皮下注射位置指引", desc: "皮下注射（如低分子肝素等）请前往门诊大楼2楼注射室。请携带医生开具的处方及药品前往。", img: true, video: false }
+            ],
+            scheduleList: [
+                { 
+                    title: "孕5~8周产检",
+                    focusHTML: `
+                        <p>本次检查主要目的是通过抽血或验尿来确认怀孕。同时，会安排一次B超检查，以确定是<span class="text-highlight">宫内活胎，并排除宫外孕</span>的风险。</p>
+                        <p>此外，医生会在这时帮你推算出预产期，并借此机会全面了解你的基本情况，包括疾病史、遗传史和孕育史等。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>建议穿着宽松、方便穿脱的衣物，因为此次检查可能涉及抽血和B超，需要方便地露出手臂和腹部。</li>
+                            <li>测hCG和孕酮<span class="text-highlight">不需要空腹</span>，你可以正常吃完早餐后再前往医院。</li>
+                            <li>检查结束后，请妥善整理并保存好所有的报告单，后续建卡和建档都会用到。</li>
+                            <li><span class="text-highlight">NT检查通常需要提前预约</span>，建议这次检查完顺便询问医生，是否能提前预约好NT检查的时间。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">建卡</div>
+                            <div class="checkup-content">
+                                <p>也称建小卡，即在居住地所在的社区医院办理《孕产妇保健手册》（有些地区也叫《母子保健手册》或《母婴健康手册》，以社区医院办理的为准）。</p>
+                                <p>如果这次检查你就是在<span class="text-pink">居住地所在社区医院</span>做的，那么确认怀孕且为宫内活胎后可以直接建卡；否则，就是在其他医院做完检查，带着资料回来建卡。</p>
+                                <p>建卡一般需要准妈妈本人亲自去，要携带可证明宫内怀胎的产检报告单（一般为B超单）、夫妻双方身份证、户口本原件、结婚证等。</p>
+                                <p>不同社区医院建卡的<span class="text-pink">流程和资料要求可能不同</span>，建议准妈妈可以提前进行咨询。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">早孕超声</div>
+                            <div class="checkup-content">
+                                <p>一般在孕6~8周进行超声检查，以确定<span class="text-pink">胚胎着床在宫内</span>，排除宫外孕，且为活胎，确定孕周、胎儿数量、子宫附件情况等等。</p>
+                                <p>如果是在孕5周左右去的医院，可能抽血检查确认怀孕后还需要再等待一周，再预约B超检查。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">血hCG和血孕酮 (选做)</div>
+                            <div class="checkup-content">
+                                <p>这两项并不是孕早期必查项。早孕检查通常会抽血化验其中的hCG含量来确认怀孕与否，而血孕酮不是必查项。hCG和孕酮也可以在一定程度上辅助判断孕早期胎儿的发育情况，但<span class="text-pink">最终还是以B超结果为准</span>。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕9~13周产检",
+                    focusHTML: `
+                        <p>这一次产检项目繁多，相当于开启孕期之旅的<span class="text-highlight">全面大排查</span>。不仅要抽多管血进行各项筛查，还要完成<span class="text-highlight">建档、NT检查和早期唐筛</span>等重头戏。因为需要空腹，建议您尽早到医院哦~</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>这次产检涉及建档，建议提前向医院确认需携带的证件资料。记得带上之前的产检报告，最好用文件袋统一装好，避免遗失。</li>
+                            <li>NT检查通常需要提前预约。如果上次产检没来得及约，这次看诊时记得提醒医生帮您预约。</li>
+                            <li>本次需要<span class="text-highlight">空腹抽血</span>，准妈妈可以随身带些健康小零食，抽完血后及时补充能量。检查项目较多，建议让准爸爸陪同前往哦~</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">建档</div>
+                            <div class="checkup-content">
+                                <p>建档（也称建大卡），是指准妈妈在产检医院建立一份专属的<span class="text-pink">孕期健康档案</span>，记录您和宝宝整个孕期的健康状况与产检信息。通常需要提供身份证、医保卡、小卡（即社区发的《孕产妇保健手册》）以及确认宫内好孕的B超单。</p>
+                                <p>建档前请务必提前预约并备齐材料，大部分医院建议在<span class="text-pink">孕12周左右</span>完成建档。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">NT检查</div>
+                            <div class="checkup-content">
+                                <p>NT即胎儿颈项透明层厚度。检查通过超声波测量胎儿颈后透明层的厚度，来初步评估<span class="text-pink">胎儿是否存在染色体异常</span>、先天性心脏病或其他遗传疾病的风险。</p>
+                                <p>NT检查的黄金窗口期是<span class="text-pink">孕11周至13周+6天</span>。过早或过晚都会影响结果准确性。正常情况下，<span class="text-pink">该厚度不应超过3mm</span>。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">早期唐筛</div>
+                            <div class="checkup-content">
+                                <p>严格来说这是针对<span class="text-pink">唐氏综合征的血清学筛查</span>，与NT检查互为补充。通过抽取静脉血，检测妊娠相关血浆蛋白A（PAPP-A）和游离β-hCG水平，综合评估<span class="text-pink">胎儿患唐氏综合征的风险</span>。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">绒毛活检 (选做)</div>
+                            <div class="checkup-content">
+                                <p>针对高龄孕妇或早筛提示<span class="text-pink">胎儿染色体异常风险较高</span>的情况，医生可能会建议进行绒毛活检以进一步确诊。通常在<span class="text-pink">孕10-13周+6天</span>进行，需用穿刺针进入胎盘抽取少量绒毛组织。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>算BMI值：</strong>评估孕前体重，给出科学的孕期体重增长建议。</p>
+                                <p><strong>测血压：</strong>排查妊娠期高血压或异常低血压的风险。</p>
+                                <p><strong>血常规：</strong>判断是否存在贫血、感染等异常情况。</p>
+                                <p><strong>尿常规：</strong>排查尿路感染，辅助筛查妊娠期糖尿病或高血压。</p>
+                                <p><strong>妇科检查：</strong>确认生殖器官状况，排除阴道感染。</p>
+                                <p><strong>乙肝/梅毒/HIV筛查：</strong>阻断传染病，避免发生母婴传播。</p>
+                                <p><strong>地贫筛查：</strong>排查地中海贫血这种遗传性血液疾病。</p>
+                                <p><strong>甲功筛查：</strong>甲状腺功能异常会增加不良妊娠结局风险，需提前防范。</p>
+                                <p><strong>凝血检查：</strong>排查凝血功能障碍，保障孕期血液系统正常运作。</p>
+                                <p><strong>空腹血糖：</strong>筛查孕前未发现的潜在糖尿病。</p>
+                                <p><strong>血型：</strong>评估因母婴血型不合导致新生儿溶血的风险。</p>
+                                <p><strong>肝肾功能：</strong>全面了解准妈妈肝肾代谢健康状态。</p>
+                                <p><strong>心电图：</strong>评估准妈妈的心脏功能负荷是否良好。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕14~19周产检",
+                    focusHTML: `
+                        <p>本次产检是在孕早期筛查的基础上，进一步排除诸如唐氏综合征等<span class="text-highlight">胎儿染色体异常</span>的情况，需要空腹抽血做中期唐筛。</p>
+                        <p>如果结果为高风险，或有其他异常情况，则需要进一步做无创DNA或羊水穿刺，<span class="text-highlight">这两项均为自费，无法报销</span>。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>如果产检当天要进行中期唐筛，准妈妈要记得<span class="text-highlight">空腹</span>，可以提前准备一些零食，抽血之后可以补充体力。</li>
+                            <li>现在医院基本都电子化了，即便准妈妈不携带产检报告，医生也可以在电脑上看到，不过为了快速沟通，情况允许的话还是可以把各报告单<span class="text-highlight">打印出来或拍照留存</span>。</li>
+                            <li>这次产检结束可以咨询一下医生，能否直接预约好下次<span class="text-highlight">做大排畸的时间</span>。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">中期唐筛</div>
+                            <div class="checkup-content">
+                                <p>中期唐氏筛查和早期唐氏筛查一样，也是通过测定准妈妈血液中血清学标志物，结合准妈妈的孕周、年龄、体重等参数，运用统计学分析软件计算出<span class="text-pink">胎儿是否有患染色体疾病</span>、神经管畸形等疾病的风险。</p>
+                                <p>中期唐筛建议在<span class="text-pink">孕15~20周</span>进行。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">羊水穿刺 (选做)</div>
+                            <div class="checkup-content">
+                                <p>羊水穿刺，又称羊膜腔穿刺术，是通过穿刺针经腹壁穿透羊膜，进入羊膜腔抽取少量羊水，进行相应的生化、细胞学检查，来进一步确认<span class="text-pink">胎儿是否存在异常</span>的一种产前诊断方法。</p>
+                                <p>一般来说，羊水穿刺会要求准妈妈在<span class="text-pink">孕16~22周之间进行</span>。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">无创DNA (选做)</div>
+                            <div class="checkup-content">
+                                <p>无创DNA检测方法与唐筛一样，只需要抽取准妈妈5ml的<span class="text-pink">静脉血</span>，通过新一代的测序技术，来分析准妈妈血液中所包含的胎儿游离DNA片段，进而评估胎儿存在<span class="text-pink">染色体异常的风险</span>。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕20~24周产检",
+                    focusHTML: `
+                        <p>这次产检最重要的一项检查就是<span class="text-highlight">胎儿系统超声检查</span>，也就是我们所说的“大排畸”。大排畸非常考验胎宝宝的配合度，所以准妈妈要做好不是“一把过”的准备，<span class="text-highlight">这很正常</span>，不要太焦虑哦~</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>这次产检虽然有抽血的项目，但<span class="text-highlight">不需要空腹</span>，准妈妈可以吃过早饭再去医院。</li>
+                            <li>准妈妈可以穿宽松、好穿脱的衣服和鞋子，注意看下天气预报，及时增减衣物，小心感冒哦~</li>
+                            <li>准妈妈可以随身带些小零食或巧克力，<span class="text-highlight">大排畸检查前吃一点</span>，胎宝宝会更配合呢。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">B超大排畸</div>
+                            <div class="checkup-content">
+                                <p>通过系统的超声检查来查看胎儿的各个器官<span class="text-pink">是否存在畸形</span>，比如无脑儿、严重脑膨出、严重开放性脊柱裂等等。</p>
+                                <p>一般建议<span class="text-pink">孕20-24周</span>进行大排畸检查，这时胎儿个头较小，大部分的器官在形态上已经发育完成，并且羊水也足够多，准确率会更高一些。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">测宫颈长度 (选做)</div>
+                            <div class="checkup-content">
+                                <p>全称是经阴道超声测量宫颈长度，准确测量出子宫颈的长度，对于预测早产有比较大的价值，可以理解为<span class="text-pink">子宫颈越短，早产的风险越高</span>。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>血常规：</strong>判断是否贫血，或者存在感染等异常。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕25~28周产检",
+                    focusHTML: `
+                        <p>这次产检的重点就是通过做<span class="text-highlight">糖耐量试验（75g OGTT）</span>来排除准妈妈是否患有妊娠期糖尿病，也就是大家常说的“喝糖水”的检查。<span class="text-highlight">妊娠期糖尿病</span>对准妈妈和胎宝宝的健康都有不利影响，大家要重视这项检查哦~</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>糖耐检查前2周，准妈妈就尽量<span class="text-highlight">少吃或不吃一些高糖、油腻的食物了</span>，以免摄入过多影响糖耐结果的准确性。但也不需要在检查前几天就刻意一点儿含糖的食物都不吃，这样也是会影响结果的哦~</li>
+                            <li>糖耐检查前要<span class="text-highlight">禁食禁水8-12小时</span>，准妈妈可以根据第二天抽血的时间往前倒推时间，也不要饿太久，不然有可能会低血糖的。</li>
+                            <li>准妈妈可以带一些既能补充体力又能开胃的食物，做糖耐要喝糖水，喝完会很腻。</li>
+                            <li>可以带个容量<span class="text-highlight">500ml的保温杯</span>，有的医院会提供75g糖粉，让准妈妈自己用300ml温水化开，也可以提前问下医院哦。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">糖耐量试验</div>
+                            <div class="checkup-content">
+                                <p>这是准妈妈在<span class="text-pink">孕24-28周</span>需要进行的一项常规产检项目，以此来筛查准妈妈是否存在妊娠期糖尿病。</p>
+                                <p>准妈妈需要先抽取空腹静脉血，了解当前的血糖水平。然后准妈妈要在<span class="text-pink">5分钟内喝下75g葡萄糖液体</span>。在喝完糖水1小时和2小时后，再分别抽取静脉血测血糖，以此来观察血糖变化。</p>
+                                <p>正常情况下，准妈妈的血糖值如下：</p>
+                                <p>空腹血糖 < 5.1mmol/L；1小时血糖 < 10.0mmol/L；2小时血糖 < 8.5mmol/L。</p>
+                                <p>一旦这三个数据<span class="text-pink">任何一个达到或超过以上标准</span>，那么则可以诊断准妈妈患上了妊娠期糖尿病，要根据具体的严重程度，遵医嘱进行治疗。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>血常规：</strong>判断是否贫血，或者存在感染等异常。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕29~31周产检",
+                    focusHTML: `
+                        <p>这次产检的重点项目就是大家说的“小排畸”，其实就是在<span class="text-highlight">大排畸</span>的基础上，进一步通过超声筛查胎儿畸形的情况，可以理解为是孕中期<span class="text-highlight">大排畸检查的复查项目</span>。</p>
+                        <p>除此之外，准妈妈从28周之后要开始<span class="text-highlight">规律地数胎动</span>喽，医生会在产检时询问胎宝宝的胎动情况哦。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>为了确保检查顺利通过，准妈妈可以在<span class="text-highlight">检查前半个小时吃点东西</span>，稍微活动一下，刺激胎动，使得胎宝宝能够在检查时调整到最佳胎位，方便医生进行观察。</li>
+                            <li>做小排畸检查<span class="text-highlight">不需要憋尿</span>，准妈妈可以小便完再做。</li>
+                            <li>进入孕晚期，准妈妈肚子越来越大，行动也越发不方便，准爸爸最好陪准妈妈一起产检哦。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">B超小排畸</div>
+                            <div class="checkup-content">
+                                <p>小排畸主要是对孕中期大排畸项目进行查漏补缺，以发现一些<span class="text-pink">迟发性的发育畸形</span>。小排畸会在<span class="text-pink">孕晚期29-32周进行</span>。</p>
+                                <p>小排畸的排查项目主要有小脑畸形、脑积水、膈疝、某些心脏畸形等，同时还可以通过小排畸来了解胎儿、羊水、胎盘的情况。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>血常规：</strong>判断是否贫血，或者存在感染等异常。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕32~33周产检",
+                    focusHTML: `
+                        <p>这次产检没有需要做超声的项目，主要是抽血检查一些项目，比如复查肝功能，还会进行血清胆汁酸的检测，目的是筛查<span class="text-highlight">妊娠期肝内胆汁淤积症</span>。</p>
+                        <p>医生也会格外关注准妈妈的血压，进一步排除<span class="text-highlight">妊娠期高血压疾病</span>。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>这次产检有空腹抽血的项目，准妈妈仍要记得<span class="text-highlight">空腹8-12小时</span>哦~</li>
+                            <li>准妈妈可以带一些水果、酸奶等健康零食，抽完血可以及时补充体力。</li>
+                            <li>这次产检仍需要准爸爸一同前往，准妈妈要空腹做检查，很容易低血糖，准爸爸要陪在准妈妈身边哦~</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">血清胆汁酸检测</div>
+                            <div class="checkup-content">
+                                <p>这项检查是为了排除准妈妈患妊娠期肝内胆汁淤积症这种疾病，该病对准妈妈影响不大，但却会<span class="text-pink">影响胎儿的健康</span>，可能导致胎儿宫内缺氧，甚至窒息死亡。</p>
+                                <p>而抽血检测血清总胆汁酸是诊断该疾病的最主要指标，空腹检测<span class="text-pink">血清总胆汁酸 ≥ 10μmol/L</span>即可确诊。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">肝功能复查</div>
+                            <div class="checkup-content">
+                                <p>怀疑妊娠期肝内胆汁淤积症的准妈妈也会复查肝功能，一般和血清胆汁酸一起检测，目的是判断<span class="text-pink">肝脏情况是否有异常</span>，以便及时采取措施。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>血常规：</strong>判断是否贫血，或者存在感染等异常。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕34~35周产检",
+                    focusHTML: `
+                        <p>从这次产检开始，之后每次都需要进行胎心监护，目的是为了监控胎儿在宫内的状态，<span class="text-highlight">预防宫内缺氧</span>。如果准妈妈怀着双胎或存在妊娠期并发症，则可能需要从<span class="text-highlight">孕32周开始</span>进行胎心监护。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>准妈妈在进行胎心监护前，<span class="text-highlight">要避免过度疲劳</span>，如果太累，建议先休息一下再做。</li>
+                            <li>进行检查前的半个小时到1个小时，可以<span class="text-highlight">适当吃一些东西</span>，比如巧克力等，来刺激胎动。建议准妈妈选择胎动频繁的时间段，争取一次成功。</li>
+                            <li>准妈妈最好<span class="text-highlight">选择侧卧位</span>，同时双腿稍微弯曲，这个姿势会相对舒服一些。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">胎心监护</div>
+                            <div class="checkup-content">
+                                <p>通过应用胎心率电子监护仪来监测胎儿<span class="text-pink">胎心率及子宫收缩、胎动情况</span>，来了解胎宝宝在准妈妈子宫内的健康状况。</p>
+                                <p>一次胎心监护的时长<span class="text-pink">大概在20分钟左右</span>，如果说胎儿胎动不明显，那么医生很可能会延长胎心监护的时间，可能需要40分钟，甚至1个小时。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕36周产检",
+                    focusHTML: `
+                        <p>这次产检会对准妈妈进行全面的评估，还会做B族链球菌筛查（GBS筛查）。从这周开始胎儿最先进入骨盆的部分就不会改变了，也就是说<span class="text-highlight">胎位基本就固定了</span>。</p>
+                        <p>如果胎宝宝不是头位，而是臀位或横位，可能就需要行外倒转，必要时选择剖宫产了。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>这次产检<span class="text-highlight">不需要憋尿或空腹</span>，不过B族链球菌筛查需要在阴道或直肠取样，准妈妈下半身要穿宽松好脱的裤子。</li>
+                            <li>准妈妈可以回想一下上次胎心监护成功的经验，这次可以继续复用，比如<span class="text-highlight">提前吃点儿东西、活动活动</span>等等。不过即便上次一次过，这次也是有可能做好几次的，这很正常，不要焦虑哦~</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">B族链球菌筛查</div>
+                            <div class="checkup-content">
+                                <p>B族链球菌（GBS）筛查，是每个准妈妈在孕晚期都应该进行的一项检查项目，其目的是排查准妈妈<span class="text-pink">是否感染了B族链球菌</span>。</p>
+                                <p>B族链球菌主要在女性阴道或直肠中存活。准妈妈感染B族链球菌后，很可能会导致泌尿系统感染、胎膜感染、子宫内膜感染，甚至<span class="text-pink">早产等问题</span>。</p>
+                                <p>若没有及时进行治疗，准妈妈在顺产过程中极有可能会将B族链球菌<span class="text-pink">传染给刚刚出生的宝宝</span>，导致宝宝出现肺炎、脑膜炎、骨髓炎等严重威胁新生宝宝安全的疾病。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">胎心监护</div>
+                            <div class="checkup-content">
+                                <p>通过应用胎心率电子监护仪来监测胎儿<span class="text-pink">胎心率及子宫收缩、胎动情况</span>，来了解胎宝宝在准妈妈子宫内的健康状况。</p>
+                                <p>一次胎心监护的时长<span class="text-pink">大概在20分钟左右</span>，如果说胎儿胎动不明显，那么医生很可能会延长胎心监护的时间，可能需要40分钟，甚至1个小时。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕37周产检",
+                    focusHTML: `
+                        <p>这周开始胎宝宝就<span class="text-highlight">已经足月了</span>，准妈妈要有随时发动的心理准备哦~本次产检需要做产科B超，<span class="text-highlight">再次核实胎位</span>，依旧要做电子胎心监护。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>出门前要看好天气预报哦，及时增减衣物，预报有雨的话，记得携带雨具，穿防滑性好的鞋子哦~</li>
+                            <li>准妈妈的肚子越来越大，做完B超起身的时候<span class="text-highlight">先侧过身来</span>，之后手扶着检查床沿慢慢起身。</li>
+                            <li>准妈妈行动越来越不方便，准爸爸最好陪着准妈妈去产检。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">产科超声</div>
+                            <div class="checkup-content">
+                                <p>目的是<span class="text-pink">了解胎儿在宫内的情况</span>，比如胎儿腹围、双顶径、股骨长、头围等，确认胎位，了解羊水、胎盘成熟度、脐带等情况，也会预估胎儿体重。</p>
+                                <p>这些指标有助于帮助医生判断胎儿目前<span class="text-pink">是否一切正常</span>，以及也可能影响分娩方式的选择。</p>
+                                <p>如果羊水出现异常，比如羊水过少或羊水浑浊，可能会威胁胎儿的安全，医生会考虑尽快安排剖宫产。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">胎心监护</div>
+                            <div class="checkup-content">
+                                <p>通过应用胎心率电子监护仪来监测胎儿<span class="text-pink">胎心率及子宫收缩、胎动情况</span>，来了解胎宝宝在准妈妈子宫内的健康状况。</p>
+                                <p>一次胎心监护的时长<span class="text-pink">大概在20分钟左右</span>，如果说胎儿胎动不明显，那么医生很可能会延长胎心监护的时间，可能需要40分钟，甚至1个小时。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>宫颈检查：</strong>了解宫颈成熟度，判断是否有临产征兆。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { 
+                    title: "孕38周产检",
+                    focusHTML: `
+                        <p>距离预产期越来越近了，胎盘也快要光荣“退休”了，功能会逐渐下降，所以这段时间准妈妈要比之前<span class="text-highlight">更密切地数胎动</span>哦，一旦胎动出现异常，要立刻就医。</p>
+                        <p>本次产检仍要做产科B超和胎心监护，医生会评估胎儿的入盆情况，头盆是否相称，进而<span class="text-highlight">选择分娩方式</span>。</p>
+                    `,
+                    prepareHTML: `
+                        <ul class="check-list">
+                            <li>现在准妈妈不光行动不便，而且<span class="text-highlight">随时可能发动</span>，最好在准爸爸的陪同下进行产检。</li>
+                            <li>现在基本是一周一次产检，但准妈妈如果有任何异常情况，都要随时联系医生，而<span class="text-highlight">不要等到下次产检</span>。</li>
+                        </ul>
+                    `,
+                    itemsHTML: `
+                        <div class="sub-item">
+                            <div class="sub-title">产科超声</div>
+                            <div class="checkup-content">
+                                <p>目的是<span class="text-pink">了解胎儿在宫内的情况</span>，比如胎儿腹围、双顶径、股骨长、头围等，确认胎位，了解羊水、胎盘成熟度、脐带等情况，也会预估胎儿体重。</p>
+                                <p>这些指标有助于帮助医生判断胎儿目前<span class="text-pink">是否一切正常</span>，以及也可能影响分娩方式的选择。</p>
+                                <p>如果羊水出现异常，比如羊水过少或羊水浑浊，可能会威胁胎儿的安全，医生会考虑尽快安排剖宫产。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">胎心监护</div>
+                            <div class="checkup-content">
+                                <p>通过应用胎心率电子监护仪来监测胎儿<span class="text-pink">胎心率及子宫收缩、胎动情况</span>，来了解胎宝宝在准妈妈子宫内的健康状况。</p>
+                                <p>一次胎心监护的时长<span class="text-pink">大概在20分钟左右</span>，如果说胎儿胎动不明显，那么医生很可能会延长胎心监护的时间，可能需要40分钟，甚至1个小时。</p>
+                            </div>
+                        </div>
+                        <div class="sub-item">
+                            <div class="sub-title">常规检查</div>
+                            <div class="checkup-content">
+                                <p><strong>胎位：</strong>胎儿在子宫内的位置，正常为枕前位。</p>
+                                <p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p>
+                                <p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p>
+                                <p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p>
+                                <p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p>
+                                <p><strong>宫颈检查：</strong>了解宫颈成熟度，判断是否有临产征兆。</p>
+                            </div>
+                        </div>
+                    `
+                },
+                { title: "孕39周产检" },
+                { title: "孕40~42周产检" }
+            ]
+        };
+
+        const hospitalData = {
+            "厦门大学附属第一医院本部": {
+                name: "厦门大学附属第一医院本部",
+                ...firstHospitalBaseData
+            },
+            "厦门大学附属第一医院杏林分院": {
+                name: "厦门大学附属第一医院杏林分院",
+                ...firstHospitalBaseData // 可在此处覆盖具体的 locationList 和 scheduleList
+            },
+            "厦门大学附属第一医院思明院区": {
+                name: "厦门大学附属第一医院思明院区",
+                ...firstHospitalBaseData // 可在此处覆盖具体的 locationList 和 scheduleList
+            },
+            "厦门大学附属中山医院": {
+                name: "厦门大学附属中山医院",
+                locationList: [
+                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市湖里区金湖路668号。可乘坐公交车或自驾前往。", img: true, video: false },
+                    { title: "📍 停车场位置指引", desc: "医院设有地下停车场，入口位于医院南门。", img: true, video: false },
+                    { title: "📍 产科区位置指引", desc: "妇产科门诊位于门诊大楼5楼B区。请先在自助机或分诊台报到。", img: true, video: false },
+                    { title: "📍 彩超区位置指引", desc: "超声科位于门诊大楼5楼B区（超声医学科）。", img: true, video: false },
+                    { title: "📍 采血区位置指引", desc: "门诊采血区位于门诊大楼3楼。", img: true, video: false },
+                    { title: "📍 住院部位置指引", desc: "住院部位于医院大楼后方，办理入院手续在1楼大厅。", img: true, video: false },
+                    { title: "📍 皮下注射位置指引", desc: "请前往门诊大楼2楼注射室进行皮下注射。", img: true, video: false }
+                ],
+                scheduleList: ["孕5~8周产检", "孕9~13周产检", "孕14~19周产检"]
+            },
+            "厦门大学附属翔安医院": {
+                name: "厦门大学附属翔安医院",
+                locationList: [
+                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市翔安区翔安东路2000号。", img: true, video: false },
+                    { title: "📍 停车场位置指引", desc: "院内设有大型停车场，停车方便。", img: true, video: false },
+                    { title: "📍 产科区位置指引", desc: "妇产科门诊位于门诊大楼3楼妇产科护士站办理。", img: true, video: false },
+                    { title: "📍 彩超区位置指引", desc: "超声科位于门诊医技楼2楼。", img: true, video: false },
+                    { title: "📍 采血区位置指引", desc: "采血区位于门诊大楼2楼检验科旁。", img: true, video: false },
+                    { title: "📍 住院部位置指引", desc: "住院部位于医院东侧，产科病房在8楼。", img: true, video: false },
+                    { title: "📍 皮下注射位置指引", desc: "请前往门诊大楼2楼注射室。", img: true, video: false }
+                ],
+                scheduleList: ["孕5~8周产检", "孕9~13周产检"]
+            },
+            "厦门大学附属妇女儿童医院": {
+                name: "厦门大学附属妇女儿童医院",
+                locationList: [
+                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市思明区镇海路10号。", img: true, video: false },
+                    { title: "📍 停车场位置指引", desc: "医院停车位紧张，建议绿色出行或停至周边停车场。", img: true, video: false },
+                    { title: "📍 产科区位置指引", desc: "产科门诊位于妇产大楼2楼产科诊区。", img: true, video: false },
+                    { title: "📍 彩超区位置指引", desc: "超声诊区位于妇产大楼2楼。", img: true, video: false },
+                    { title: "📍 采血区位置指引", desc: "采血区位于妇产大楼1楼。", img: true, video: false },
+                    { title: "📍 住院部位置指引", desc: "产科住院部位于妇产大楼5楼。", img: true, video: false },
+                    { title: "📍 皮下注射位置指引", desc: "请前往妇产大楼1楼注射室。", img: true, video: false }
+                ],
+                scheduleList: ["孕5~8周产检", "孕9~13周产检"]
+            }
+        };
+
+        // ================= 交互逻辑区 =================
+        const openMenuBtn = document.getElementById('openMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        const drawerMenu = document.getElementById('drawerMenu');
+        const overlay = document.getElementById('overlay');
+        const navLinks = document.querySelectorAll('#hospitalList a');
+        const currentHospitalName = document.getElementById('currentHospitalName');
+        const mainContent = document.getElementById('mainContent');
+        const pageTitle = document.getElementById('pageTitle');
+        const pageSubtitle = document.getElementById('pageSubtitle');
+        const bannerSection = document.getElementById('bannerSection');
+
+        // 搜索框相关元素
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchContainer = document.getElementById('searchContainer');
+
+        // 新增的菜单展开逻辑
+        const firstHospitalToggle = document.getElementById('firstHospitalToggle');
+        const firstHospitalSubMenu = document.getElementById('firstHospitalSubMenu');
+
+        firstHospitalToggle.addEventListener('click', function() {
+            this.classList.toggle('open');
+            firstHospitalSubMenu.classList.toggle('open');
+        });
+
+        function openDrawer() { drawerMenu.classList.add('active'); overlay.classList.add('active'); }
+        function closeDrawer() { drawerMenu.classList.remove('active'); overlay.classList.remove('active'); }
+        
+        openMenuBtn.addEventListener('click', openDrawer);
+        closeMenuBtn.addEventListener('click', closeDrawer);
+        overlay.addEventListener('click', closeDrawer); 
+
+        // 所有院区数据（用于搜索）
+        const allHospitalNames = Object.keys(hospitalData);
+
+        // 搜索功能实现
+        searchInput.addEventListener('input', function() {
+            const keyword = this.value.trim().toLowerCase();
+            
+            if (!keyword) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const filtered = allHospitalNames.filter(name => name.toLowerCase().includes(keyword));
+            
+            if (filtered.length > 0) {
+                searchResults.innerHTML = filtered.map(name => 
+                    `<div class="search-result-item" onclick="selectSearchResult('${name}')">
+                        🏥 ${name}
+                    </div>`
+                ).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = `<div class="search-result-item" style="color:#999; cursor:default;">未找到相关院区</div>`;
+                searchResults.classList.add('active');
+            }
+        });
+
+        // 点击搜索结果的跳转逻辑
+        window.selectSearchResult = function(name) {
+            searchInput.value = '';
+            searchResults.classList.remove('active');
+            
+            // 同步更新左侧/右侧菜单的选中状态
+            navLinks.forEach(l => l.classList.remove('active'));
+            
+            // 处理子菜单展开状态
+            if (name.includes('第一医院')) {
+                firstHospitalToggle.classList.add('open');
+                firstHospitalSubMenu.classList.add('open');
+                // 找到对应的子菜单链接并高亮
+                const targetLink = Array.from(firstHospitalSubMenu.querySelectorAll('a')).find(a => a.getAttribute('data-hospital') === name);
+                if (targetLink) targetLink.classList.add('active');
+            } else {
+                const targetLink = Array.from(navLinks).find(a => a.getAttribute('data-hospital') === name);
+                if (targetLink) targetLink.classList.add('active');
+            }
+
+            renderHospital(name);
+        };
+
+        // 点击页面其他区域关闭搜索下拉框
+        document.addEventListener('click', function(e) {
+            if (!searchContainer.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+
+        // 渲染首页
+        function renderHome() {
+            currentHospitalName.innerText = "厦门医院-产科掌上导航";
+            pageTitle.innerText = "产科服务导航";
+            pageSubtitle.innerText = "产检流程 · 楼层指引 · 检查须知";
+            
+            bannerSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400')";
+            bannerSection.style.background = ""; // 重置颜色
+            pageTitle.style.color = "#004b87";
+            pageSubtitle.style.color = "#2b78b5";
+
+            const homeHTML = `
+                <div class="home-card" onclick="document.getElementById('openMenu').click()">
+                    <div class="home-card-left">
+                        <div class="home-card-icon-left">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2b78b5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:24px; height:24px;">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/>
+                                <path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
+                                <circle cx="12" cy="7" r="1.5" fill="#ff9800" stroke="none"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="home-card-text">
+                            <div class="home-card-title">选择院区</div>
+                            <div class="home-card-desc">查看对应院区产检流程</div>
+                        </div>
+                    </div>
+                    <div class="home-card-icon-right">☰</div>
+                </div>
+
+                <div class="accordion-item active">
+                    <div class="accordion-header">
+                        <div class="accordion-title-row">
+                            <span>备孕到分娩全流程指南</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="process-flow">
+                            备孕 <span class="arrow-char">➔</span> 
+                            建档 <span class="arrow-char">➔</span> 
+                            产检 <span class="arrow-char">➔</span> 
+                            分娩 <span class="arrow-char">➔</span> 
+                            产后
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            
+                            <!-- 第一阶段 -->
+                            <div class="stage-accordion active">
+                                <div class="stage-header">
+                                    <span>第一阶段：孕前 3 个月 · 备孕</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="stage-content">
+                                    <div class="stage-content-inner">
+                                        <ul class="stage-list-text">
+                                            <li>主要是查隐患、补叶酸、调药物。</li>
+                                            <li>基础检查包括血常规、尿常规、血型（ABO+Rh）、肝肾功能、空腹血糖、乙肝表面抗原、梅毒、HIV。</li>
+                                            <li>叶酸从孕前开始补 0.4~0.8 mg/d，至少吃到孕 3 个月；长期服药的（降压、降糖、抗癫痫、抗凝等）要先找医生换成孕期能用的方案，不要自己停。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第二阶段 -->
+                            <div class="stage-accordion">
+                                <div class="stage-header">
+                                    <span>第二阶段：孕 6~13<sup>+6</sup> 周，首次产检＋建档</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="stage-content">
+                                    <div class="stage-content-inner">
+                                        <p><strong>确认怀孕与推算：</strong>先用验孕棒或抽血确认，再做早孕 B 超，明确是不是宫内孕、有没有胎心、胎儿个数和孕周。预产期按末次月经推算（月份减 3 或加 9，日期加 7）；月经不准或记不清的，以早孕 B 超的头臀长来校正，两者相差超过 5 天就以 B 超为准。</p>
+                                        <p><strong>建档须知：</strong>建档不要晚于孕 12 周，去社区或妇幼保健机构办《母子健康手册》，同时做妊娠风险筛查，按绿、黄、橙、红、紫五色分级管理，这个颜色决定了后面在哪级医院产检和分娩。</p>
+                                        <p><strong>必查项目：</strong>一次产检的必查项目：血常规、尿常规、血型、空腹血糖、肝肾功能、乙肝表面抗原、梅毒和 HIV 筛查、地贫筛查（重点地区）、早孕超声。</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第三阶段 -->
+                            <div class="stage-accordion">
+                                <div class="stage-header">
+                                    <span>第三阶段：产检时间表 · 核心</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="stage-content">
+                                    <div class="stage-content-inner">
+                                        <p style="margin-bottom: 8px; font-size: 13px; color: #666;">* 表格可左右滑动查看完整内容</p>
+                                        <div class="table-responsive">
+                                            <table class="schedule-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>孕周</th>
+                                                        <th>这次主要查什么</th>
+                                                        <th>要留意</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>6~13<sup>+6</sup> 周</td>
+                                                        <td>建档、评估高危因素、血压体重 BMI、妇科检查、胎心、早孕超声</td>
+                                                        <td>备查：NT (11~13<sup>+6</sup> 周)、早孕期唐筛、甲功、心电图、宫颈细胞学</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>14~19<sup>+6</sup> 周</td>
+                                                        <td>看上次结果、量血压体重、宫高、胎心</td>
+                                                        <td>无必查；备查 NIPT (12~22<sup>+6</sup> 周)、中唐 (15~20 周)、羊水穿刺 (16~22 周)</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>20~24 周</td>
+                                                        <td><strong>胎儿系统超声 (大排畸)</strong>、血常规、尿常规</td>
+                                                        <td>早产高危者加测宫颈长度</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>25~28 周</td>
+                                                        <td><strong>75 g 糖耐 (OGTT)</strong>、血常规、尿常规</td>
+                                                        <td>RH 阴性者复查抗 D 抗体</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>29~32 周</td>
+                                                        <td>血压体重、宫高、胎心、胎位、产科超声、血尿常规</td>
+                                                        <td>开始每天数胎动</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>33~36 周</td>
+                                                        <td>血压体重、胎位、尿常规</td>
+                                                        <td>备查：GBS 筛查 (35~37 周)、胆汁酸 (32~34 周，怀疑胆汁淤积时)、34 周后 NST</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>37~41 周</td>
+                                                        <td>每周 1 次：产科超声、NST (每周 1 次)、宫颈评分</td>
+                                                        <td>满 41 周还没生，<strong>住院引产</strong></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <div class="extra-info-box">
+                                            <p>整个孕期一般做 <strong>5 次</strong>左右超声：早孕确认、11~13<sup>+6</sup> 周 NT、20~24 周大排畸、晚孕评估生长发育，必要时再加。</p>
+                                            
+                                            <p><strong class="node-title">几个不能错过的 "硬节点"：</strong></p>
+                                            <ul class="stage-list-text">
+                                                <li><strong>NT：</strong><span class="time-highlight">11~13<sup>+6</sup> 周</span>，过了这个窗口就测不了，只能改做其他筛查。</li>
+                                                <li><strong>唐氏筛查三条路：</strong>早唐 <span class="time-highlight">10~13<sup>+6</sup> 周</span>、中唐 <span class="time-highlight">15~20 周</span>、无创 DNA（NIPT）<span class="time-highlight">12~22<sup>+6</sup> 周</span>；高风险或高龄需要羊水穿刺（16~22 周）确诊。</li>
+                                                <li><strong>大排畸：</strong><span class="time-highlight">20~24 周</span>，是看结构畸形最主要的时机。</li>
+                                                <li><strong>糖耐：</strong><span class="time-highlight">24~28 周</span>，75 g OGTT 的正常上限是空腹 5.1、1 小时 10.0、2 小时 8.5 mmol/L，任一项达到或超过就算妊娠期糖尿病。</li>
+                                                <li><strong>GBS 筛查：</strong><span class="time-highlight">35~37 周</span>，阳性的话分娩时需要用抗生素预防新生儿感染。</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第四阶段 -->
+                            <div class="stage-accordion">
+                                <div class="stage-header">
+                                    <span>第四阶段：什么时候该去医院生</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="stage-content">
+                                    <div class="stage-content-inner">
+                                        <p><strong>先兆临产（准备阶段）：</strong>有三种表现：不规律宫缩（假临产，夜间多、清晨消）、胎儿下降感（上腹变轻松、能吃能喘）、见红（临产前 24~48 小时的少量血性分泌物，是比较可靠的信号）。</p>
+                                        
+                                        <p><strong>真正临产（该去医院了）：</strong>标志是规律且逐渐增强的宫缩，每次持续 30 秒以上、间隔 5~6 分钟，同时伴宫颈管消失、宫口扩张、胎头下降。出现见红、破水或 5~6 分钟一次的规律宫缩，就该去医院待产。</p>
+                                        
+                                        <p><strong>破水怎么办：</strong>破水要平躺、垫高臀部、马上走，不要站着走动或洗澡，目的是防止脐带脱垂。</p>
+                                        
+                                        <p><strong>产程分三段：</strong>第一产程从规律宫缩到宫口开全（初产妇约 11~12 小时），第二产程从宫口开全到胎儿娩出（1~2 小时），第三产程胎盘娩出（5~15 分钟，不超过 30 分钟）。</p>
+
+                                        <div class="danger-box">
+                                            <strong>🚨 紧急就医指标（不用等规律宫缩，直接急诊）：</strong>
+                                            <ul class="stage-list-text" style="margin-bottom: 0;">
+                                                <li>阴道流血量达到或超过平时月经量</li>
+                                                <li>持续腹痛不缓解</li>
+                                                <li>头痛眼花视物模糊</li>
+                                                <li>胎动明显减少或消失</li>
+                                                <li>破水后羊水呈黄绿色</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 第五阶段 -->
+                            <div class="stage-accordion">
+                                <div class="stage-header">
+                                    <span>第五阶段：产后</span>
+                                    <span class="arrow">▼</span>
+                                </div>
+                                <div class="stage-content">
+                                    <div class="stage-content-inner">
+                                        <p><strong>产后留观与访视：</strong>产后 2 小时在产房留观，主要防产后出血。出院后 3~7 天、14~28 天有社区产后访视。</p>
+                                        <p><strong>产后 42 天检查：</strong>带宝宝一起做母婴健康检查，查子宫复旧、伤口愈合、血压体重、盆底功能和情绪筛查，孕期有高血压、糖尿病的要复查。</p>
+                                        
+                                        <div class="warning-box">
+                                            <strong>⚠️ 特别提醒：</strong>上面是单胎、无并发症的标准路径。双胎、瘢痕子宫、前置胎盘、高血压糖尿病、高龄、辅助生殖受孕等情况，产检间隔和项目都要加密，<strong>以产科医生给你排的时间为准。</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            mainContent.innerHTML = homeHTML;
+            applyFadeInAnimation();
+            bindAccordionEvents();
+        }
+
+        // 渲染具体医院
+        function renderHospital(hospitalKey) {
+            const data = hospitalData[hospitalKey];
+            if (!data) return;
+
+            currentHospitalName.innerText = data.name;
+            
+            // 切换医院时，改变 Banner 的样式和文字
+            pageTitle.innerText = "产科·常规产检项目流程事项";
+            pageSubtitle.innerText = data.name;
+            bannerSection.style.backgroundImage = "none";
+            bannerSection.style.background = "#004b87";
+            bannerSection.style.color = "white";
+            
+            pageTitle.style.color = "white";
+            pageSubtitle.style.color = "rgba(255,255,255,0.8)";
+
+            // 生成位置列表
+            let locationListHTML = '';
+            data.locationList.forEach(item => {
+                let imgHTML = item.img ? `
+                    <div class="img-placeholder">
+                        <div class="img-placeholder-icon">🖼️</div>
+                        <div class="img-placeholder-text">此处预留图片（例如门头/路线图）</div>
+                    </div>
+                ` : '';
+
+                let videoHTML = item.video ? `
+                    <div class="video-placeholder">
+                        <div class="video-placeholder-icon">▶</div>
+                        <div>此处预留指引视频</div>
+                    </div>
+                ` : '';
+
+                locationListHTML += `
+                    <div class="inner-acc-item">
+                        <div class="inner-acc-header">
+                            <span>${item.title}</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="inner-acc-content">
+                            <div class="inner-acc-inner">
+                                <div class="guide-desc">${item.desc}</div>
+                                ${imgHTML}
+                                ${videoHTML}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // 生成产检时间表列表（手风琴形式）
+            let scheduleListHTML = '';
+            if (data.scheduleList && data.scheduleList.length > 0) {
+                data.scheduleList.forEach(schedule => {
+                    const title = typeof schedule === 'object' ? schedule.title : schedule;
+                    
+                    let contentHTML = '';
+                    // 渲染带有重点、准备、项目的丰富内容
+                    if (typeof schedule === 'object' && schedule.focusHTML) {
+                        contentHTML = `
+                            <div class="checkup-block">
+                                <div class="checkup-title"><span class="icon">📝</span> 本次重点</div>
+                                <div class="checkup-content">
+                                    ${schedule.focusHTML}
+                                </div>
+                            </div>
+                            
+                            <div class="checkup-block">
+                                <div class="checkup-title"><span class="icon">📋</span> 产检准备</div>
+                                <div class="checkup-content">
+                                    ${schedule.prepareHTML}
+                                </div>
+                            </div>
+
+                            <div class="checkup-block">
+                                <div class="checkup-title"><span class="icon">🏥</span> 产检项目</div>
+                                <div class="checkup-content">
+                                    ${schedule.itemsHTML}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        // 默认占位
+                        contentHTML = `
+                            <p style="font-size: 14px; color: #555;">此处预留 ${title} 的具体内容...</p>
+                            <div class="img-placeholder" style="height: 100px;">
+                                <div class="img-placeholder-icon">📋</div>
+                                <div class="img-placeholder-text">暂无数据</div>
+                            </div>
+                        `;
+                    }
+
+                    scheduleListHTML += `
+                        <div class="inner-acc-item">
+                            <div class="inner-acc-header">
+                                <span>${title}</span>
+                                <span class="arrow">▼</span>
+                            </div>
+                            <div class="inner-acc-content">
+                                <div class="inner-acc-inner">
+                                    ${contentHTML}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                scheduleListHTML = `<p style="text-align: center; color: #999; padding: 20px 0;">暂无数据</p>`;
+            }
+
+            const html = `
+                <div class="accordion-item active" style="margin-top: 15px;">
+                    <div class="accordion-header">
+                        <div class="accordion-title-row">
+                            <span>${data.name}的位置指引</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            ${locationListHTML}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        <div class="accordion-title-row">
+                            <span>产检时间表</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="content-inner">
+                            <!-- 渲染产检时间表列表 -->
+                            ${scheduleListHTML}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            mainContent.innerHTML = html;
+            applyFadeInAnimation();
+            bindAccordionEvents();
+        }
+
+        function applyFadeInAnimation() {
+            mainContent.classList.remove('fade-in');
+            void mainContent.offsetWidth; 
+            mainContent.classList.add('fade-in');
+        }
+
+        // 绑定所有折叠面板的事件（支持多层嵌套）
+        function bindAccordionEvents() {
+            // 1. 绑定最外层的主面板
+            const outerHeaders = document.querySelectorAll('.accordion-header');
+            outerHeaders.forEach(header => {
+                header.onclick = function(e) {
+                    e.stopPropagation(); 
+                    const item = this.parentElement;
+                    item.classList.toggle('active');
+                };
+            });
+
+            // 2. 绑定首页的五阶段面板
+            const stageHeaders = document.querySelectorAll('.stage-header');
+            stageHeaders.forEach(header => {
+                header.onclick = function(e) {
+                    e.stopPropagation(); 
+                    const item = this.parentElement;
+                    
+                    const allStages = document.querySelectorAll('.stage-accordion');
+                    allStages.forEach(stage => {
+                        if (stage !== item) {
+                            stage.classList.remove('active');
+                        }
+                    });
+                    item.classList.toggle('active');
+                };
+            });
+
+            // 3. 绑定详情页里的中层面板（位置和产检时间表）
+            const innerHeaders = document.querySelectorAll('.inner-acc-header');
+            innerHeaders.forEach(header => {
+                header.onclick = function(e) {
+                    e.stopPropagation();
+                    const item = this.parentElement;
+                    
+                    const parent = item.parentElement;
+                    const siblings = parent.querySelectorAll('.inner-acc-item');
+                    siblings.forEach(sib => {
+                        if (sib !== item) {
+                            sib.classList.remove('active');
+                        }
+                    });
+                    
+                    item.classList.toggle('active');
+                };
+            });
+        }
+
+        // 导航菜单点击事件
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); 
+                
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                const pageType = this.getAttribute('data-page');
+                
+                if (pageType === 'home') {
+                    pageTitle.style.color = "#004b87";
+                    pageSubtitle.style.color = "#2b78b5";
+                    renderHome();
+                } else if (pageType === 'hospital') {
+                    const selectedHospital = this.getAttribute('data-hospital');
+                    renderHospital(selectedHospital);
+                }
+
+                closeDrawer();
+            });
+        });
+
+        // 初始化访问默认进入首页
+        renderHome();
+
+    </script>
+    </div>
+</body>
+</html>
