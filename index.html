@@ -8,48 +8,12 @@
         /* 基础重置 */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: #d7e0ea; color: #333; overflow-x: hidden; }
-        /* 手机壳容器：宽屏时限制最大宽度并居中，手机端不受影响 */
-        .app-shell { max-width: 480px; margin: 0 auto; background-color: #f5f5f5; min-height: 100vh; position: relative; box-shadow: 0 0 24px rgba(0, 0, 0, 0.12); }
+        .app-shell { max-width: 480px; margin: 0 auto; background-color: #f5f7fa; min-height: 100vh; position: relative; box-shadow: 0 0 24px rgba(0, 0, 0, 0.12); }
 
         /* 顶部导航 */
-        .header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 0 15px; 
-            background: #fff; 
-            position: sticky; 
-            top: 0; 
-            left: 0;
-            width: 100%;
-            z-index: 100; 
-            box-shadow: 0 2px 6px rgba(0,0,0,0.08); 
-            height: 56px; 
-        }
-        
-        .logo-area { 
-            display: flex; 
-            align-items: center; 
-            color: #00569d; 
-            font-weight: bold; 
-            font-size: 17px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        /* 顶部菜单按钮（三条杠） */
-        .menu-btn { 
-            font-size: 28px; 
-            color: #00569d; 
-            cursor: pointer; 
-            padding: 10px 5px; 
-            line-height: 1; 
-            user-select: none; 
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-        }
+        .header { display: flex; justify-content: space-between; align-items: center; padding: 0 15px; background: #fff; position: sticky; top: 0; left: 0; width: 100%; z-index: 100; box-shadow: 0 2px 6px rgba(0,0,0,0.08); height: 56px; }
+        .logo-area { display: flex; align-items: center; color: #00569d; font-weight: bold; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .menu-btn { font-size: 28px; color: #00569d; cursor: pointer; padding: 10px 5px; line-height: 1; user-select: none; font-weight: bold; display: flex; align-items: center; }
         .menu-btn:active { opacity: 0.5; }
 
         /* 抽屉菜单 */
@@ -63,365 +27,374 @@
         .drawer-list li { border-bottom: 1px solid #eee; }
         .drawer-list li a { display: block; padding: 16px 20px; color: #333; text-decoration: none; font-size: 15px; transition: background 0.2s; }
         .drawer-list li a:hover, .drawer-list li a.active { background: #f0f7ff; color: #00569d; font-weight: bold; }
+        .sub-menu-toggle { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; color: #333; font-size: 15px; cursor: pointer; transition: background 0.2s; }
+        .sub-menu-toggle:hover { background: #f0f7ff; color: #00569d; }
+        .sub-menu-toggle .toggle-icon { font-size: 12px; color: #999; transition: transform 0.3s ease; }
+        .sub-menu-toggle.open .toggle-icon { transform: rotate(180deg); color: #00569d; }
+        .sub-menu { list-style: none; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #f9f9f9; }
+        .sub-menu.open { max-height: 200px; }
+        .sub-menu li a { padding: 12px 20px 12px 40px; font-size: 14px; color: #555; border-bottom: 1px solid #f0f0f0; }
+        .sub-menu li a:hover, .sub-menu li a.active { background: #e6f2ff; color: #00569d; }
 
-        /* 菜单展开项样式 */
-        .sub-menu-toggle {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 16px 20px;
-            color: #333;
-            font-size: 15px;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .sub-menu-toggle:hover {
-            background: #f0f7ff;
-            color: #00569d;
-        }
-        .sub-menu-toggle .toggle-icon {
-            font-size: 12px;
-            color: #999;
-            transition: transform 0.3s ease;
-        }
-        .sub-menu-toggle.open .toggle-icon {
-            transform: rotate(180deg);
-            color: #00569d;
-        }
-        .sub-menu {
-            list-style: none;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-            background: #f9f9f9;
-        }
-        .sub-menu.open {
-            max-height: 200px;
-        }
-        .sub-menu li a {
-            padding: 12px 20px 12px 40px;
-            font-size: 14px;
-            color: #555;
-            border-bottom: 1px solid #f0f0f0;
-        }
-        .sub-menu li a:hover, .sub-menu li a.active {
-            background: #e6f2ff;
-            color: #00569d;
-        }
-
-        /* Banner 区域 */
-        .banner { 
-            background: linear-gradient(to bottom, #e3effa, #f4f8fc);
-            background-image: url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400');
-            background-size: cover;
-            background-position: center right;
-            color: #00569d; 
-            text-align: center; 
-            padding: 30px 15px 50px 15px; 
-            position: relative; 
-            margin-top: 0;
-            border-bottom: 1px solid #dce6f0;
-        }
-        .banner::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(227, 239, 250, 0.85);
-            z-index: 0;
-        }
+        /* Banner */
+        .banner { background: linear-gradient(to bottom, #e3effa, #f4f8fc); background-image: url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400'); background-size: cover; background-position: center right; color: #00569d; text-align: center; padding: 30px 15px 50px 15px; position: relative; margin-top: 0; border-bottom: 1px solid #dce6f0; }
+        .banner::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(227, 239, 250, 0.85); z-index: 0; }
         .banner-content { position: relative; z-index: 1; }
-        
         .banner h1 { font-size: 24px; font-weight: bold; color: #004b87; letter-spacing: 2px; margin-bottom: 8px; }
         .banner h2 { font-size: 14px; font-weight: normal; color: #2b78b5; letter-spacing: 1px; }
 
-        /* ======= 新增：搜索框区域 ======= */
-        .search-container {
-            position: relative;
-            z-index: 10;
-            margin: -25px 15px 15px 15px; /* 保持与下方内容的间距 */
-        }
-        .search-box {
-            display: flex;
-            align-items: center;
-            background: #fff;
-            border-radius: 20px;
-            padding: 10px 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-        .search-icon {
-            color: #999;
-            font-size: 18px;
-            margin-right: 10px;
-            display: flex;
-            align-items: center;
-        }
-        .search-input {
-            border: none;
-            outline: none;
-            flex: 1;
-            font-size: 14px;
-            color: #333;
-            background: transparent;
-        }
-        .search-input::placeholder {
-            color: #bbb;
-        }
-        /* 搜索结果下拉列表 */
-        .search-results {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: #fff;
-            border-radius: 8px;
-            margin-top: 6px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            max-height: 250px;
-            overflow-y: auto;
-            display: none;
-            z-index: 11;
-        }
-        .search-results.active {
-            display: block;
-        }
-        .search-result-item {
-            padding: 12px 15px;
-            border-bottom: 1px solid #f5f5f5;
-            cursor: pointer;
-            font-size: 14px;
-            color: #333;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .search-result-item:hover {
-            background: #f0f7ff;
-            color: #00569d;
-        }
-        .search-result-item:last-child {
-            border-bottom: none;
-            border-radius: 0 0 8px 8px;
-        }
-        .search-result-item:first-child {
-            border-radius: 8px 8px 0 0;
-        }
-        /* =============================== */
+        /* 搜索框 */
+        .search-container { position: relative; z-index: 10; margin: -25px 15px 15px 15px; }
+        .search-box { display: flex; align-items: center; background: #fff; border-radius: 20px; padding: 10px 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .search-icon { color: #999; font-size: 18px; margin-right: 10px; display: flex; align-items: center; }
+        .search-input { border: none; outline: none; flex: 1; font-size: 14px; color: #333; background: transparent; }
+        .search-input::placeholder { color: #bbb; }
+        .search-results { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-radius: 8px; margin-top: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); max-height: 250px; overflow-y: auto; display: none; z-index: 11; }
+        .search-results.active { display: block; }
+        .search-result-item { padding: 12px 15px; border-bottom: 1px solid #f5f5f5; cursor: pointer; font-size: 14px; color: #333; display: flex; align-items: center; gap: 8px; }
+        .search-result-item:hover { background: #f0f7ff; color: #00569d; }
+        .search-result-item:last-child { border-bottom: none; border-radius: 0 0 8px 8px; }
+        .search-result-item:first-child { border-radius: 8px 8px 0 0; }
 
         /* 内容区 */
         .container { padding: 0 15px 15px 15px; position: relative; z-index: 2; }
         
-        /* 首页卡片 */
-        .home-card { 
-            background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; 
-            padding: 16px 20px; margin-bottom: 15px; box-shadow: 0 4px 15px rgba(0, 75, 135, 0.08); cursor: pointer;
-        }
+        /* 首页卡片（选择院区） */
+        .home-card { background: #fff; border-radius: 14px; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; margin-bottom: 15px; box-shadow: 0 2px 12px rgba(0, 86, 157, 0.06); border: 1px solid #e6f0f8; cursor: pointer; }
         .home-card-left { display: flex; align-items: center; flex: 1; padding-right: 15px; }
-        .home-card-icon-left {
-            width: 38px; height: 38px; margin-right: 12px; border: 1px solid #b3d4f0; border-radius: 6px;
-            display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff;
-        }
+        .home-card-icon-left { width: 40px; height: 40px; margin-right: 12px; border: 1px solid #d0e5f7; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #f7fbff; }
         .home-card-text { text-align: left; }
-        .home-card-title { font-size: 16px; font-weight: bold; color: #004b87; margin-bottom: 4px; }
-        .home-card-desc { font-size: 13px; color: #888; }
-        .home-card-icon-right { color: #00569d; font-size: 28px; font-weight: bold; flex-shrink: 0; display: flex; align-items: center; }
+        .home-card-title { font-size: 16px; font-weight: 700; color: #0b4f84; margin-bottom: 4px; }
+        .home-card-desc { font-size: 13px; color: #7a8fa3; }
+        .home-card-icon-right { color: #0b4f84; font-size: 26px; font-weight: bold; flex-shrink: 0; display: flex; align-items: center; }
 
-        /* 外层主折叠面板 */
-        .accordion-item { background: #175285; margin-bottom: 12px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .accordion-header { padding: 16px 15px; color: white; cursor: pointer; user-select: none; display: flex; flex-direction: column; gap: 8px; }
-        .accordion-title-row { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: bold; }
-        .accordion-header .arrow { transition: transform 0.3s ease; font-size: 12px; font-weight: normal;}
-        .accordion-item.active > .accordion-header .arrow { transform: rotate(180deg); } 
-        
-        /* 流程图文字样式 */
-        .process-flow { display: flex; align-items: center; font-size: 13px; color: rgba(255, 255, 255, 0.85); font-weight: normal; flex-wrap: wrap; gap: 4px; }
-        .process-flow span.arrow-char { color: #4fa6dc; font-size: 12px; margin: 0 2px; }
+        /* ======= 首页全流程指南：参考图1浅蓝头部+圆点节点+浅蓝描边卡片 ======= */
+        .flow-guide-panel {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 0;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 3px 14px rgba(0, 86, 157, 0.08);
+            border: 1px solid #e2eef9;
+        }
+        .flow-guide-header {
+            background: linear-gradient(180deg, #c9e4fa 0%, #dcf0fc 100%);
+            padding: 16px 16px 14px;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+        }
+        .flow-guide-header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        .flow-guide-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0b3d68;
+            letter-spacing: 0.5px;
+        }
+        .flow-guide-arrow {
+            font-size: 12px;
+            color: #0b4f84;
+            transition: transform 0.3s ease;
+        }
+        .flow-guide-panel.collapsed .flow-guide-arrow {
+            transform: rotate(180deg);
+        }
+        .flow-steps-row {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2px;
+        }
+        .flow-steps-row::before {
+            content: '';
+            position: absolute;
+            top: 9px;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            background: #7fb9e6;
+            z-index: 1;
+        }
+        .flow-step-item {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .flow-step-dot {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #fff;
+            border: 4px solid #1e78b8;
+            box-shadow: 0 1px 4px rgba(0, 86, 157, 0.18);
+        }
+        .flow-step-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(180deg, #2d8fd6 0%, #1467a8 100%);
+            padding: 2px 12px;
+            border-radius: 12px;
+            box-shadow: 0 1px 4px rgba(20, 103, 168, 0.25);
+            white-space: nowrap;
+        }
+        .flow-guide-body {
+            padding: 14px 14px 16px;
+            background: #f7fbff;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.38s ease-out;
+        }
+        .flow-guide-panel:not(.collapsed) .flow-guide-body {
+            max-height: 60000px;
+        }
 
-        .accordion-content { background: #fff; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
-        .accordion-item.active > .accordion-content { max-height: 60000px; } 
-        .content-inner { padding: 18px 15px; border: 1px solid #e0e0e0; border-top: none; }
-
-        /* 内层首页阶段列表折叠面板 */
-        .stage-accordion { border: 1px solid #eee; border-radius: 4px; margin-bottom: 10px; overflow: hidden; background: #fafafa; }
-        .stage-header { padding: 15px; font-size: 15px; color: #333; font-weight: bold; background: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
-        .stage-header .arrow { transition: transform 0.3s ease; font-size: 12px; color: #999; }
-        .stage-accordion.active .stage-header .arrow { transform: rotate(180deg); color: #00569d; }
-        .stage-accordion.active .stage-header { color: #00569d; border-bottom: 1px solid #eee; }
-        .stage-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fcfcfc; }
-        .stage-accordion.active .stage-content { max-height: 10000px; } 
-        .stage-content-inner { padding: 15px; font-size: 14px; color: #555; line-height: 1.6; }
+        /* 阶段卡片（参考图1浅蓝描边白底圆角+右侧箭头） */
+        .stage-accordion {
+            border: 1.5px solid #b9dbf5;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 86, 157, 0.04);
+        }
+        .stage-accordion:last-child { margin-bottom: 0; }
+        .stage-header {
+            padding: 15px 16px;
+            font-size: 16px;
+            color: #1a2b3c;
+            font-weight: 700;
+            background: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .stage-header .arrow {
+            font-size: 16px;
+            color: #9cc3e4;
+            transition: transform 0.3s ease;
+            font-weight: 400;
+        }
+        .stage-accordion.active .stage-header .arrow {
+            transform: rotate(90deg);
+            color: #1e78b8;
+        }
+        .stage-accordion.active .stage-header {
+            color: #0b4f84;
+            border-bottom: 1px solid #e6f1fa;
+            background: #f8fcff;
+        }
+        .stage-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #fff;
+        }
+        .stage-accordion.active .stage-content { max-height: 10000px; }
+        .stage-content-inner { padding: 15px 16px; font-size: 14px; color: #555; line-height: 1.65; }
         .stage-content-inner p { margin-bottom: 10px; }
-
-        /* 内层列表样式 */
         .stage-list-text { padding-left: 0; list-style: none; margin-bottom: 10px;}
         .stage-list-text li { margin-bottom: 10px; position: relative; padding-left: 12px; line-height: 1.6; }
         .stage-list-text li::before { content: '•'; color: #00569d; position: absolute; left: 0; top: 0; font-weight: bold; }
 
-        /* ======= 内层手风琴列表（位置与时间表共用） ======= */
-        .inner-acc-item {
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            margin-bottom: 10px;
-            overflow: hidden;
-            background: #fff;
-        }
-        .inner-acc-header {
-            padding: 12px 15px;
-            font-size: 15px;
-            font-weight: bold;
-            color: #00569d;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #f8fbff;
-            user-select: none;
-        }
-        .inner-acc-header .arrow {
-            font-size: 12px;
-            color: #999;
-            transition: transform 0.3s ease;
-        }
-        .inner-acc-item.active .inner-acc-header .arrow {
-            transform: rotate(180deg);
-        }
-        .inner-acc-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-        }
-        .inner-acc-item.active .inner-acc-content {
-            max-height: 6000px;
-        }
-        .inner-acc-inner {
-            padding: 15px;
-            border-top: 1px solid #eee;
-        }
-        .guide-desc {
-            font-size: 14px;
-            color: #555;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
+        /* ======= 图2风格浅色面板 ======= */
+        .soft-panel { background: linear-gradient(180deg, #f4f9fd 0%, #ffffff 100%); border-radius: 14px; padding: 14px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0, 86, 157, 0.06); border: 1px solid #e6f0f8; }
+        .soft-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 2px 2px 10px 2px; cursor: pointer; user-select: none; }
+        .soft-panel-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: #0b4f84; letter-spacing: 0.5px; }
+        .soft-panel-title::before { content: ''; width: 4px; height: 18px; border-radius: 4px; background: linear-gradient(180deg, #2e9be6 0%, #0b4f84 100%); display: inline-block; }
+        .soft-panel-arrow { font-size: 12px; color: #7da8cc; transition: transform 0.3s ease; }
+        .soft-panel.collapsed .soft-panel-arrow { transform: rotate(-90deg); }
+        .soft-panel-body { max-height: 0; overflow: hidden; transition: max-height 0.38s ease-out; }
+        .soft-panel:not(.collapsed) .soft-panel-body { max-height: 60000px; }
 
-        /* 产检内容区块专属样式 */
-        .checkup-block {
-            margin-bottom: 20px;
-        }
-        .checkup-block:last-child {
-            margin-bottom: 0;
-        }
-        .checkup-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #004b87;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-        .checkup-title .icon {
-            margin-right: 5px;
-            font-size: 16px;
-        }
-        .checkup-content {
-            font-size: 14px;
-            color: #333;
-            line-height: 1.8;
-        }
-        .checkup-content p {
-            margin-bottom: 10px;
-        }
+        /* 位置卡片网格 */
+        .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .location-card { background: #fff; border: 1px solid #e3eef8; border-radius: 10px; padding: 12px 10px; display: flex; align-items: center; gap: 9px; cursor: pointer; transition: all 0.22s ease; box-shadow: 0 1px 4px rgba(0, 86, 157, 0.04); position: relative; min-height: 66px; }
+        .location-card:hover { border-color: #9fd0f5; box-shadow: 0 4px 10px rgba(0, 86, 157, 0.1); transform: translateY(-1px); }
+        .location-card:active { border-color: #6cb9ee; background: linear-gradient(180deg, #f2faff 0%, #ffffff 100%); }
+        .location-card-icon { width: 30px; height: 30px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #2b78b5; }
+        .location-card-icon svg { width: 24px; height: 24px; stroke: #2b78b5; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+        .location-card-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+        .location-card-title { font-size: 14px; font-weight: 700; color: #0b4f84; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .location-card-desc { font-size: 12px; color: #5a6b7a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .location-card-arrow { font-size: 14px; color: #a8c7e0; flex-shrink: 0; margin-left: 2px; }
 
-        /* 产检项目内部的子模块样式 */
-        .sub-item {
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px dashed #eee;
+        /* 位置详情穿透页 */
+        .location-detail-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(0, 30, 60, 0.45); z-index: 1000;
+            opacity: 0; visibility: hidden; transition: all 0.25s ease;
+            display: flex; align-items: flex-end; justify-content: center;
         }
-        .sub-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
+        .location-detail-overlay.open { opacity: 1; visibility: visible; }
+        .location-detail-sheet {
+            width: 100%; max-width: 480px; max-height: 82vh;
+            background: #fff; border-radius: 16px 16px 0 0;
+            transform: translateY(30px); transition: transform 0.28s ease;
+            display: flex; flex-direction: column; overflow: hidden;
+            box-shadow: 0 -6px 24px rgba(0, 40, 80, 0.16);
         }
-        .sub-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #004b87;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
+        .location-detail-overlay.open .location-detail-sheet { transform: translateY(0); }
+        .location-detail-header {
+            padding: 14px 16px; background: #f0f8ff;
+            border-bottom: 1px solid #e1eef9;
+            display: flex; justify-content: space-between; align-items: center;
+            color: #0b4f84; font-size: 16px; font-weight: 700; flex-shrink: 0;
         }
-        .sub-title::before {
-            content: '●';
-            color: #ff4081;
-            font-size: 12px;
-            margin-right: 8px;
-        }
-        
-        /* 强调文字颜色 */
-        .text-highlight {
-            color: #d9534f;
-            font-weight: bold;
-        }
-        .text-pink {
-            color: #d81b60;
-            font-weight: bold;
-        }
+        .location-detail-close { font-size: 22px; color: #7da8cc; cursor: pointer; line-height: 1; padding: 2px 8px; }
+        .location-detail-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .location-detail-body .guide-desc { font-size: 14px; color: #444; line-height: 1.7; margin-bottom: 12px; }
 
-        /* 绿色对勾列表 */
-        .check-list {
-            list-style: none;
-            padding-left: 0;
-        }
-        .check-list li {
+        /* ======= 图2风格：产检时间表 ======= */
+        .schedule-timeline-wrap {
             position: relative;
-            padding-left: 24px;
-            margin-bottom: 12px;
-            color: #333;
-            line-height: 1.6;
+            background: #f4f8fc;
+            border-radius: 12px;
+            padding: 14px 10px 14px 22px;
+            border: 1px solid #e4eef8;
         }
-        .check-list li::before {
-            content: '✓';
+        .schedule-timeline-wrap::before {
+            content: '';
             position: absolute;
-            left: 0;
-            top: 0;
-            color: #28a745;
-            font-weight: bold;
-            font-size: 16px;
+            left: 11px;
+            top: 22px;
+            bottom: 22px;
+            width: 2px;
+            background: #b7d8f3;
+            border-radius: 2px;
         }
+        .timeline-dot {
+            position: absolute;
+            left: 7px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fff;
+            border: 2px solid #4aa3e8;
+            z-index: 2;
+        }
+        .timeline-dot.dot-1 { top: 20px; }
+        .timeline-dot.dot-2 { top: 50%; transform: translateY(-50%); background: #4aa3e8; border-color: #4aa3e8; }
+        .timeline-dot.dot-3 { bottom: 20px; background: #4aa3e8; border-color: #4aa3e8; }
 
-        /* 图片占位符 */
-        .img-placeholder {
-            width: 100%;
-            height: 160px;
-            background: #f8f9fa;
-            border: 1px dashed #ced4da;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #adb5bd;
-            margin-bottom: 10px;
+        .schedule-stage-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
         }
+        .schedule-stage-col {
+            background: transparent;
+            padding: 4px 2px;
+            border-right: 1px solid #dbeaf7;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .schedule-stage-col:last-child { border-right: none; }
+        .schedule-stage-col:hover, .schedule-stage-col:active { background: #e8f3fd; }
+        .stage-col-label { font-size: 15px; font-weight: 700; color: #0b4f84; margin-bottom: 4px; }
+        .stage-col-range { font-size: 13px; color: #3a5d7c; font-weight: 600; margin-bottom: 8px; }
+
+        .schedule-grid-items {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #dbeaf7;
+        }
+        .schedule-tile {
+            background: transparent;
+            text-align: center;
+            padding: 6px 2px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .schedule-tile:hover, .schedule-tile:active { background: #e8f3fd; }
+        .schedule-tile-week { font-size: 14px; font-weight: 700; color: #0b4f84; margin-bottom: 3px; }
+        .schedule-tile-name { font-size: 12px; color: #4a657d; margin-bottom: 5px; }
+        .schedule-tile-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #dcedfb; color: #1d6fb8; }
+
+        /* 产检阶段/周数详情穿透页 */
+        .checkup-detail-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #f5f7fa; z-index: 1000;
+            opacity: 0; visibility: hidden; transition: all 0.25s ease;
+            display: flex; justify-content: center;
+        }
+        .checkup-detail-overlay.open { opacity: 1; visibility: visible; }
+        .checkup-detail-page {
+            width: 100%; max-width: 480px; height: 100vh;
+            background: #f5f7fa;
+            transform: translateX(24px); transition: transform 0.28s ease;
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .checkup-detail-overlay.open .checkup-detail-page { transform: translateX(0); }
+        .checkup-detail-header {
+            padding: 14px 16px; background: #004b87; color: #fff;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: 16px; font-weight: 700; flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .checkup-detail-back {
+            font-size: 14px; color: #fff; cursor: pointer;
+            background: rgba(255,255,255,0.16); padding: 5px 10px; border-radius: 6px;
+        }
+        .checkup-detail-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+
+        .detail-acc-item {
+            border: 1px solid #e3eef8; border-radius: 10px; margin-bottom: 12px;
+            background: #fff; overflow: hidden; box-shadow: 0 1px 6px rgba(0,86,157,0.04);
+        }
+        .detail-acc-header {
+            padding: 13px 15px; font-size: 15px; font-weight: 700; color: #0b4f84;
+            background: #f8fbff; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        }
+        .detail-acc-header .arrow { font-size: 12px; color: #7da8cc; transition: transform 0.3s ease; }
+        .detail-acc-item.active .detail-acc-header .arrow { transform: rotate(180deg); }
+        .detail-acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .detail-acc-item.active .detail-acc-content { max-height: 60000px; }
+        .detail-acc-inner { padding: 14px 15px; border-top: 1px solid #e1eef9; }
+
+        /* 产检内容区块 */
+        .checkup-block { margin-bottom: 20px; }
+        .checkup-block:last-child { margin-bottom: 0; }
+        .checkup-title { font-size: 15px; font-weight: bold; color: #004b87; margin-bottom: 10px; display: flex; align-items: center; }
+        .checkup-title .icon { margin-right: 5px; font-size: 16px; }
+        .checkup-content { font-size: 14px; color: #333; line-height: 1.8; }
+        .checkup-content p { margin-bottom: 10px; }
+        .sub-item { margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px dashed #eee; }
+        .sub-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sub-title { font-size: 15px; font-weight: bold; color: #004b87; margin-bottom: 8px; display: flex; align-items: center; }
+        .sub-title::before { content: '●'; color: #ff4081; font-size: 12px; margin-right: 8px; }
+        .text-highlight { color: #d9534f; font-weight: bold; }
+        .text-pink { color: #d81b60; font-weight: bold; }
+        .check-list { list-style: none; padding-left: 0; }
+        .check-list li { position: relative; padding-left: 24px; margin-bottom: 12px; color: #333; line-height: 1.6; }
+        .check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #28a745; font-weight: bold; font-size: 16px; }
+
+        /* 占位符 */
+        .img-placeholder { width: 100%; height: 160px; background: #f8f9fa; border: 1px dashed #ced4da; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #adb5bd; margin-bottom: 10px; }
         .img-placeholder-icon { font-size: 32px; margin-bottom: 5px; }
         .img-placeholder-text { font-size: 13px; }
-        
-        /* 视频占位符 */
-        .video-placeholder {
-            width: 100%;
-            aspect-ratio: 16/9;
-            background: #2c3e50;
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: #ecf0f1;
-            margin-bottom: 10px;
-            border: 1px dashed #7f8c8d;
-        }
+        .video-placeholder { width: 100%; aspect-ratio: 16/9; background: #2c3e50; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ecf0f1; margin-bottom: 10px; border: 1px dashed #7f8c8d; }
         .video-placeholder-icon { font-size: 40px; margin-bottom: 8px; color: rgba(255,255,255,0.8); }
 
-        /* 表格样式 */
+        /* 表格 */
         .table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 15px; }
         .schedule-table { width: 100%; border-collapse: collapse; min-width: 600px; text-align: left; font-size: 13px; line-height: 1.5; background: #fff; }
         .schedule-table th, .schedule-table td { border: 1px solid #ddd; padding: 10px; }
@@ -430,28 +403,21 @@
         .schedule-table strong { color: #d9534f; }
         sup { font-size: 0.75em; line-height: 0; }
 
-        /* 补充说明区块的样式 */
         .extra-info-box { background: #fff; border-left: 4px solid #00569d; padding: 12px 15px; border-radius: 0 4px 4px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); margin-top: 10px; }
         .extra-info-box p { margin-bottom: 12px; font-size: 14px; line-height: 1.6; color: #333; }
         .extra-info-box p:last-child { margin-bottom: 0; }
         .extra-info-box strong.node-title { color: #00569d; font-size: 15px; display: inline-block; margin-top: 5px; }
         .extra-info-box .time-highlight { color: #d9534f; font-weight: bold; }
 
-        /* 危险/紧急提示框样式 */
         .danger-box { background: #fff5f5; border: 1px solid #f5c6cb; border-left: 4px solid #d9534f; padding: 15px; border-radius: 4px; margin-top: 15px; color: #a94442; }
         .danger-box strong { color: #d9534f; display: block; margin-bottom: 8px; font-size: 15px; }
-
-        /* 高危提醒框样式 */
         .warning-box { background: #fff8e1; border: 1px solid #ffe082; border-left: 4px solid #ff9800; padding: 15px; border-radius: 4px; margin-top: 15px; color: #e65100; font-size: 14px; line-height: 1.6; }
         .warning-box strong { color: #ff9800; }
 
-        /* 内容刷新动画效果 */
         .fade-in { animation: fadeIn 0.4s ease-in-out; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-        /* 图片/视频/表格不撑破容器 */
         img, video { max-width: 100%; height: auto; display: block; }
 
-        /* 宽屏时给居中容器一个圆角观感，更像真机预览 */
         @media (min-width: 481px) {
             .app-shell { margin-top: 20px; margin-bottom: 20px; border-radius: 14px; overflow: hidden; }
         }
@@ -460,7 +426,6 @@
 <body>
     <div class="app-shell">
 
-    <!-- 顶部导航 -->
     <header class="header">
         <div class="logo-area">
             <span id="currentHospitalName">厦门医院-产科掌上导航</span>
@@ -468,10 +433,8 @@
         <div class="menu-btn" id="openMenu">☰</div>
     </header>
 
-    <!-- 抽屉菜单遮罩层 -->
     <div class="overlay" id="overlay"></div>
 
-    <!-- 抽屉菜单 -->
     <nav class="drawer-menu" id="drawerMenu">
         <div class="drawer-header">
             <span>导航菜单</span>
@@ -479,8 +442,6 @@
         </div>
         <ul class="drawer-list" id="hospitalList">
             <li><a href="#" data-page="home" class="active">🏠 首页</a></li>
-            
-            <!-- 第一医院（带展开子菜单） -->
             <li>
                 <div class="sub-menu-toggle" id="firstHospitalToggle">
                     <span>厦门大学附属第一医院</span>
@@ -492,14 +453,12 @@
                     <li><a href="#" data-page="hospital" data-hospital="厦门大学附属第一医院思明院区">厦门大学附属第一医院思明院区</a></li>
                 </ul>
             </li>
-
             <li><a href="#" data-page="hospital" data-hospital="厦门大学附属中山医院">厦门大学附属中山医院</a></li>
             <li><a href="#" data-page="hospital" data-hospital="厦门大学附属翔安医院">厦门大学附属翔安医院</a></li>
             <li><a href="#" data-page="hospital" data-hospital="厦门大学附属妇女儿童医院">厦门大学附属妇女儿童医院</a></li>
         </ul>
     </nav>
 
-    <!-- 参考设计图的主题横幅 -->
     <section class="banner" id="bannerSection">
         <div class="banner-content">
             <h1 id="pageTitle">产科服务导航</h1>
@@ -507,38 +466,57 @@
         </div>
     </section>
 
-    <!-- 新增：搜索框 -->
     <div class="search-container" id="searchContainer">
         <div class="search-box">
             <div class="search-icon">🔍</div>
             <input type="text" class="search-input" id="searchInput" placeholder="搜索医院名称，如：第一医院">
         </div>
-        <!-- 搜索结果下拉列表 -->
         <div class="search-results" id="searchResults"></div>
     </div>
 
-    <!-- 主要内容区 -->
-    <main class="container" id="mainContent">
-        <!-- 内容将由 JS 动态渲染 -->
-    </main>
+    <main class="container" id="mainContent"></main>
+
+    <!-- 位置详情穿透弹层 -->
+    <div class="location-detail-overlay" id="locationDetailOverlay" onclick="if(event.target===this) closeLocationDetailSheet()">
+        <div class="location-detail-sheet">
+            <div class="location-detail-header">
+                <span id="locationDetailTitle">位置指引详情</span>
+                <span class="location-detail-close" onclick="closeLocationDetailSheet()">×</span>
+            </div>
+            <div class="location-detail-body" id="locationDetailBody"></div>
+        </div>
+    </div>
+
+    <!-- 产检阶段/周数详情穿透页 -->
+    <div class="checkup-detail-overlay" id="checkupDetailOverlay">
+        <div class="checkup-detail-page">
+            <div class="checkup-detail-header">
+                <span class="checkup-detail-back" onclick="closeCheckupDetailSheet()">‹ 返回</span>
+                <span id="checkupDetailTitle">产检详情</span>
+                <span style="width:48px;"></span>
+            </div>
+            <div class="checkup-detail-body" id="checkupDetailBody"></div>
+        </div>
+    </div>
 
     <script>
-        // ================= 数据配置区 =================
-        
-        // 第一医院的基础数据（作为本部、杏林、思明共享的数据）
         const firstHospitalBaseData = {
             locationList: [
-                { title: "📍 厦门医院位置指引", desc: "医院位于厦门市思明区镇海路55号。您可乘坐地铁1号线至中山公园站，或乘坐多路公交车至第一医院站下车。", img: true, video: false },
-                { title: "📍 停车场位置指引", desc: "医院地下停车场入口位于北门（镇海路）。车位较紧张，建议前往周边商业停车场（如中华城）停车后步行约5分钟。", img: true, video: false },
-                { title: "📍 产科区位置指引", desc: "产科门诊位于门诊大楼3楼A区。出电梯后右转直行约50米，位于产科分诊台旁。", img: true, video: false },
-                { title: "📍 彩超区位置指引", desc: "超声医学科（彩超区）位于门诊大楼3楼C区。做大排畸、NT等产科超声请前往C区超声科分诊台取号。", img: true, video: true },
-                { title: "📍 采血区位置指引", desc: "门诊采血区位于门诊大楼2楼B区。请先在自助机取号，空腹抽血项目请尽量在上午10点前完成。", img: true, video: false },
-                { title: "📍 住院部位置指引", desc: "产科住院部位于住院大楼6楼。办理入院请携带住院单、身份证、医保卡至住院部1楼出入院办理处。", img: true, video: false },
-                { title: "📍 皮下注射位置指引", desc: "皮下注射（如低分子肝素等）请前往门诊大楼2楼注射室。请携带医生开具的处方及药品前往。", img: true, video: false }
+                { title: "厦门医院位置指引", desc: "医院位于厦门市思明区镇海路55号。您可乘坐地铁1号线至中山公园站，或乘坐多路公交车至第一医院站下车。", img: true, video: false },
+                { title: "停车场位置指引", desc: "医院地下停车场入口位于北门（镇海路）。车位较紧张，建议前往周边商业停车场（如中华城）停车后步行约5分钟。", img: true, video: false },
+                { title: "产科区位置指引", desc: "产科门诊位于门诊大楼3楼A区。出电梯后右转直行约50米，位于产科分诊台旁。", img: true, video: false },
+                { title: "彩超区位置指引", desc: "超声医学科（彩超区）位于门诊大楼3楼C区。做大排畸、NT等产科超声请前往C区超声科分诊台取号。", img: true, video: true },
+                { title: "采血区位置指引", desc: "门诊采血区位于门诊大楼2楼B区。请先在自助机取号，空腹抽血项目请尽量在上午10点前完成。", img: true, video: false },
+                { title: "住院部位置指引", desc: "产科住院部位于住院大楼6楼。办理入院请携带住院单、身份证、医保卡至住院部1楼出入院办理处。", img: true, video: false },
+                { title: "皮下注射位置指引", desc: "皮下注射（如低分子肝素等）请前往门诊大楼2楼注射室。请携带医生开具的处方及药品前往。", img: true, video: false }
             ],
             scheduleList: [
                 { 
                     title: "孕5~8周产检",
+                    week: "5~8周",
+                    shortName: "确认怀孕",
+                    badge: "建卡/早孕超声",
+                    stage: "early",
                     focusHTML: `
                         <p>本次检查主要目的是通过抽血或验尿来确认怀孕。同时，会安排一次B超检查，以确定是<span class="text-highlight">宫内活胎，并排除宫外孕</span>的风险。</p>
                         <p>此外，医生会在这时帮你推算出预产期，并借此机会全面了解你的基本情况，包括疾病史、遗传史和孕育史等。</p>
@@ -578,6 +556,10 @@
                 },
                 { 
                     title: "孕9~13周产检",
+                    week: "11~13周",
+                    shortName: "NT检查",
+                    badge: "需预约",
+                    stage: "early",
                     focusHTML: `
                         <p>这一次产检项目繁多，相当于开启孕期之旅的<span class="text-highlight">全面大排查</span>。不仅要抽多管血进行各项筛查，还要完成<span class="text-highlight">建档、NT检查和早期唐筛</span>等重头戏。因为需要空腹，建议您尽早到医院哦~</p>
                     `,
@@ -637,6 +619,10 @@
                 },
                 { 
                     title: "孕14~19周产检",
+                    week: "16~20周",
+                    shortName: "唐氏筛查",
+                    badge: "定期复查",
+                    stage: "mid",
                     focusHTML: `
                         <p>本次产检是在孕早期筛查的基础上，进一步排除诸如唐氏综合征等<span class="text-highlight">胎儿染色体异常</span>的情况，需要空腹抽血做中期唐筛。</p>
                         <p>如果结果为高风险，或有其他异常情况，则需要进一步做无创DNA或羊水穿刺，<span class="text-highlight">这两项均为自费，无法报销</span>。</p>
@@ -682,6 +668,10 @@
                 },
                 { 
                     title: "孕20~24周产检",
+                    week: "20~24周",
+                    shortName: "糖氏筛查 / 大排畸",
+                    badge: "空腹",
+                    stage: "mid",
                     focusHTML: `
                         <p>这次产检最重要的一项检查就是<span class="text-highlight">胎儿系统超声检查</span>，也就是我们所说的“大排畸”。大排畸非常考验胎宝宝的配合度，所以准妈妈要做好不是“一把过”的准备，<span class="text-highlight">这很正常</span>，不要太焦虑哦~</p>
                     `,
@@ -721,6 +711,10 @@
                 },
                 { 
                     title: "孕25~28周产检",
+                    week: "24~28周",
+                    shortName: "超声评估 / 糖耐",
+                    badge: "空腹",
+                    stage: "mid",
                     focusHTML: `
                         <p>这次产检的重点就是通过做<span class="text-highlight">糖耐量试验（75g OGTT）</span>来排除准妈妈是否患有妊娠期糖尿病，也就是大家常说的“喝糖水”的检查。<span class="text-highlight">妊娠期糖尿病</span>对准妈妈和胎宝宝的健康都有不利影响，大家要重视这项检查哦~</p>
                     `,
@@ -758,6 +752,10 @@
                 },
                 { 
                     title: "孕29~31周产检",
+                    week: "29~32周",
+                    shortName: "小排畸超声",
+                    badge: "定期复查",
+                    stage: "late",
                     focusHTML: `
                         <p>这次产检的重点项目就是大家说的“小排畸”，其实就是在<span class="text-highlight">大排畸</span>的基础上，进一步通过超声筛查胎儿畸形的情况，可以理解为是孕中期<span class="text-highlight">大排畸检查的复查项目</span>。</p>
                         <p>除此之外，准妈妈从28周之后要开始<span class="text-highlight">规律地数胎动</span>喽，医生会在产检时询问胎宝宝的胎动情况哦。</p>
@@ -793,6 +791,10 @@
                 },
                 { 
                     title: "孕32~33周产检",
+                    week: "32~33周",
+                    shortName: "胆汁酸检测",
+                    badge: "空腹",
+                    stage: "late",
                     focusHTML: `
                         <p>这次产检没有需要做超声的项目，主要是抽血检查一些项目，比如复查肝功能，还会进行血清胆汁酸的检测，目的是筛查<span class="text-highlight">妊娠期肝内胆汁淤积症</span>。</p>
                         <p>医生也会格外关注准妈妈的血压，进一步排除<span class="text-highlight">妊娠期高血压疾病</span>。</p>
@@ -834,6 +836,10 @@
                 },
                 { 
                     title: "孕34~35周产检",
+                    week: "34~35周",
+                    shortName: "胎心监护",
+                    badge: "开始NST",
+                    stage: "late",
                     focusHTML: `
                         <p>从这次产检开始，之后每次都需要进行胎心监护，目的是为了监控胎儿在宫内的状态，<span class="text-highlight">预防宫内缺氧</span>。如果准妈妈怀着双胎或存在妊娠期并发症，则可能需要从<span class="text-highlight">孕32周开始</span>进行胎心监护。</p>
                     `,
@@ -867,6 +873,10 @@
                 },
                 { 
                     title: "孕36周产检",
+                    week: "36周",
+                    shortName: "GBS筛查",
+                    badge: "胎心监护",
+                    stage: "late",
                     focusHTML: `
                         <p>这次产检会对准妈妈进行全面的评估，还会做B族链球菌筛查（GBS筛查）。从这周开始胎儿最先进入骨盆的部分就不会改变了，也就是说<span class="text-highlight">胎位基本就固定了</span>。</p>
                         <p>如果胎宝宝不是头位，而是臀位或横位，可能就需要行外倒转，必要时选择剖宫产了。</p>
@@ -908,6 +918,10 @@
                 },
                 { 
                     title: "孕37周产检",
+                    week: "37周",
+                    shortName: "产科B超",
+                    badge: "足月",
+                    stage: "late",
                     focusHTML: `
                         <p>这周开始胎宝宝就<span class="text-highlight">已经足月了</span>，准妈妈要有随时发动的心理准备哦~本次产检需要做产科B超，<span class="text-highlight">再次核实胎位</span>，依旧要做电子胎心监护。</p>
                     `,
@@ -949,6 +963,10 @@
                 },
                 { 
                     title: "孕38周产检",
+                    week: "38周",
+                    shortName: "入盆评估",
+                    badge: "每周一次",
+                    stage: "late",
                     focusHTML: `
                         <p>距离预产期越来越近了，胎盘也快要光荣“退休”了，功能会逐渐下降，所以这段时间准妈妈要比之前<span class="text-highlight">更密切地数胎动</span>哦，一旦胎动出现异常，要立刻就医。</p>
                         <p>本次产检仍要做产科B超和胎心监护，医生会评估胎儿的入盆情况，头盆是否相称，进而<span class="text-highlight">选择分娩方式</span>。</p>
@@ -988,66 +1006,58 @@
                         </div>
                     `
                 },
-                { title: "孕39周产检" },
-                { title: "孕40~42周产检" }
+                { title: "孕39周产检", week: "39周", shortName: "临产准备", badge: "每周一次", stage: "late" },
+                { title: "孕40~42周产检", week: "40~42周", shortName: "过期妊娠监测", badge: "住院评估", stage: "late" }
             ]
         };
 
         const hospitalData = {
-            "厦门大学附属第一医院本部": {
-                name: "厦门大学附属第一医院本部",
-                ...firstHospitalBaseData
-            },
-            "厦门大学附属第一医院杏林分院": {
-                name: "厦门大学附属第一医院杏林分院",
-                ...firstHospitalBaseData // 可在此处覆盖具体的 locationList 和 scheduleList
-            },
-            "厦门大学附属第一医院思明院区": {
-                name: "厦门大学附属第一医院思明院区",
-                ...firstHospitalBaseData // 可在此处覆盖具体的 locationList 和 scheduleList
-            },
+            "厦门大学附属第一医院本部": { name: "厦门大学附属第一医院本部", ...firstHospitalBaseData },
+            "厦门大学附属第一医院杏林分院": { name: "厦门大学附属第一医院杏林分院", ...firstHospitalBaseData },
+            "厦门大学附属第一医院思明院区": { name: "厦门大学附属第一医院思明院区", ...firstHospitalBaseData },
             "厦门大学附属中山医院": {
                 name: "厦门大学附属中山医院",
                 locationList: [
-                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市湖里区金湖路668号。可乘坐公交车或自驾前往。", img: true, video: false },
-                    { title: "📍 停车场位置指引", desc: "医院设有地下停车场，入口位于医院南门。", img: true, video: false },
-                    { title: "📍 产科区位置指引", desc: "妇产科门诊位于门诊大楼5楼B区。请先在自助机或分诊台报到。", img: true, video: false },
-                    { title: "📍 彩超区位置指引", desc: "超声科位于门诊大楼5楼B区（超声医学科）。", img: true, video: false },
-                    { title: "📍 采血区位置指引", desc: "门诊采血区位于门诊大楼3楼。", img: true, video: false },
-                    { title: "📍 住院部位置指引", desc: "住院部位于医院大楼后方，办理入院手续在1楼大厅。", img: true, video: false },
-                    { title: "📍 皮下注射位置指引", desc: "请前往门诊大楼2楼注射室进行皮下注射。", img: true, video: false }
+                    { title: "厦门医院位置指引", desc: "医院位于厦门市湖里区金湖路668号。可乘坐公交车或自驾前往。", img: true, video: false },
+                    { title: "停车场位置指引", desc: "医院设有地下停车场，入口位于医院南门。", img: true, video: false },
+                    { title: "产科区位置指引", desc: "妇产科门诊位于门诊大楼5楼B区。请先在自助机或分诊台报到。", img: true, video: false },
+                    { title: "彩超区位置指引", desc: "超声科位于门诊大楼5楼B区（超声医学科）。", img: true, video: false },
+                    { title: "采血区位置指引", desc: "门诊采血区位于门诊大楼3楼。", img: true, video: false },
+                    { title: "住院部位置指引", desc: "住院部位于医院大楼后方，办理入院手续在1楼大厅。", img: true, video: false },
+                    { title: "皮下注射位置指引", desc: "请前往门诊大楼2楼注射室进行皮下注射。", img: true, video: false }
                 ],
                 scheduleList: ["孕5~8周产检", "孕9~13周产检", "孕14~19周产检"]
             },
             "厦门大学附属翔安医院": {
                 name: "厦门大学附属翔安医院",
                 locationList: [
-                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市翔安区翔安东路2000号。", img: true, video: false },
-                    { title: "📍 停车场位置指引", desc: "院内设有大型停车场，停车方便。", img: true, video: false },
-                    { title: "📍 产科区位置指引", desc: "妇产科门诊位于门诊大楼3楼妇产科护士站办理。", img: true, video: false },
-                    { title: "📍 彩超区位置指引", desc: "超声科位于门诊医技楼2楼。", img: true, video: false },
-                    { title: "📍 采血区位置指引", desc: "采血区位于门诊大楼2楼检验科旁。", img: true, video: false },
-                    { title: "📍 住院部位置指引", desc: "住院部位于医院东侧，产科病房在8楼。", img: true, video: false },
-                    { title: "📍 皮下注射位置指引", desc: "请前往门诊大楼2楼注射室。", img: true, video: false }
+                    { title: "厦门医院位置指引", desc: "医院位于厦门市翔安区翔安东路2000号。", img: true, video: false },
+                    { title: "停车场位置指引", desc: "院内设有大型停车场，停车方便。", img: true, video: false },
+                    { title: "产科区位置指引", desc: "妇产科门诊位于门诊大楼3楼妇产科护士站办理。", img: true, video: false },
+                    { title: "彩超区位置指引", desc: "超声科位于门诊医技楼2楼。", img: true, video: false },
+                    { title: "采血区位置指引", desc: "采血区位于门诊大楼2楼检验科旁。", img: true, video: false },
+                    { title: "住院部位置指引", desc: "住院部位于医院东侧，产科病房在8楼。", img: true, video: false },
+                    { title: "皮下注射位置指引", desc: "请前往门诊大楼2楼注射室。", img: true, video: false }
                 ],
                 scheduleList: ["孕5~8周产检", "孕9~13周产检"]
             },
             "厦门大学附属妇女儿童医院": {
                 name: "厦门大学附属妇女儿童医院",
                 locationList: [
-                    { title: "📍 厦门医院位置指引", desc: "医院位于厦门市思明区镇海路10号。", img: true, video: false },
-                    { title: "📍 停车场位置指引", desc: "医院停车位紧张，建议绿色出行或停至周边停车场。", img: true, video: false },
-                    { title: "📍 产科区位置指引", desc: "产科门诊位于妇产大楼2楼产科诊区。", img: true, video: false },
-                    { title: "📍 彩超区位置指引", desc: "超声诊区位于妇产大楼2楼。", img: true, video: false },
-                    { title: "📍 采血区位置指引", desc: "采血区位于妇产大楼1楼。", img: true, video: false },
-                    { title: "📍 住院部位置指引", desc: "产科住院部位于妇产大楼5楼。", img: true, video: false },
-                    { title: "📍 皮下注射位置指引", desc: "请前往妇产大楼1楼注射室。", img: true, video: false }
+                    { title: "厦门医院位置指引", desc: "医院位于厦门市思明区镇海路10号。", img: true, video: false },
+                    { title: "停车场位置指引", desc: "医院停车位紧张，建议绿色出行或停至周边停车场。", img: true, video: false },
+                    { title: "产科区位置指引", desc: "产科门诊位于妇产大楼2楼产科诊区。", img: true, video: false },
+                    { title: "彩超区位置指引", desc: "超声诊区位于妇产大楼2楼。", img: true, video: false },
+                    { title: "采血区位置指引", desc: "采血区位于妇产大楼1楼。", img: true, video: false },
+                    { title: "住院部位置指引", desc: "产科住院部位于妇产大楼5楼。", img: true, video: false },
+                    { title: "皮下注射位置指引", desc: "请前往妇产大楼1楼注射室。", img: true, video: false }
                 ],
                 scheduleList: ["孕5~8周产检", "孕9~13周产检"]
             }
         };
 
-        // ================= 交互逻辑区 =================
+        let currentHospitalData = null;
+
         const openMenuBtn = document.getElementById('openMenu');
         const closeMenuBtn = document.getElementById('closeMenu');
         const drawerMenu = document.getElementById('drawerMenu');
@@ -1059,12 +1069,10 @@
         const pageSubtitle = document.getElementById('pageSubtitle');
         const bannerSection = document.getElementById('bannerSection');
 
-        // 搜索框相关元素
         const searchInput = document.getElementById('searchInput');
         const searchResults = document.getElementById('searchResults');
         const searchContainer = document.getElementById('searchContainer');
 
-        // 新增的菜单展开逻辑
         const firstHospitalToggle = document.getElementById('firstHospitalToggle');
         const firstHospitalSubMenu = document.getElementById('firstHospitalSubMenu');
 
@@ -1075,30 +1083,19 @@
 
         function openDrawer() { drawerMenu.classList.add('active'); overlay.classList.add('active'); }
         function closeDrawer() { drawerMenu.classList.remove('active'); overlay.classList.remove('active'); }
-        
         openMenuBtn.addEventListener('click', openDrawer);
         closeMenuBtn.addEventListener('click', closeDrawer);
         overlay.addEventListener('click', closeDrawer); 
 
-        // 所有院区数据（用于搜索）
         const allHospitalNames = Object.keys(hospitalData);
 
-        // 搜索功能实现
         searchInput.addEventListener('input', function() {
             const keyword = this.value.trim().toLowerCase();
-            
-            if (!keyword) {
-                searchResults.classList.remove('active');
-                return;
-            }
-
+            if (!keyword) { searchResults.classList.remove('active'); return; }
             const filtered = allHospitalNames.filter(name => name.toLowerCase().includes(keyword));
-            
             if (filtered.length > 0) {
                 searchResults.innerHTML = filtered.map(name => 
-                    `<div class="search-result-item" onclick="selectSearchResult('${name}')">
-                        🏥 ${name}
-                    </div>`
+                    `<div class="search-result-item" onclick="selectSearchResult('${name}')">🏥 ${name}</div>`
                 ).join('');
                 searchResults.classList.add('active');
             } else {
@@ -1107,45 +1104,39 @@
             }
         });
 
-        // 点击搜索结果的跳转逻辑
         window.selectSearchResult = function(name) {
             searchInput.value = '';
             searchResults.classList.remove('active');
-            
-            // 同步更新左侧/右侧菜单的选中状态
             navLinks.forEach(l => l.classList.remove('active'));
-            
-            // 处理子菜单展开状态
             if (name.includes('第一医院')) {
                 firstHospitalToggle.classList.add('open');
                 firstHospitalSubMenu.classList.add('open');
-                // 找到对应的子菜单链接并高亮
                 const targetLink = Array.from(firstHospitalSubMenu.querySelectorAll('a')).find(a => a.getAttribute('data-hospital') === name);
                 if (targetLink) targetLink.classList.add('active');
             } else {
                 const targetLink = Array.from(navLinks).find(a => a.getAttribute('data-hospital') === name);
                 if (targetLink) targetLink.classList.add('active');
             }
-
             renderHospital(name);
         };
 
-        // 点击页面其他区域关闭搜索下拉框
         document.addEventListener('click', function(e) {
-            if (!searchContainer.contains(e.target)) {
-                searchResults.classList.remove('active');
-            }
+            if (!searchContainer.contains(e.target)) searchResults.classList.remove('active');
         });
 
+        window.toggleFlowGuidePanel = function() {
+            const panel = document.getElementById('flowGuidePanel');
+            if (panel) panel.classList.toggle('collapsed');
+        };
 
-        // 渲染首页
+        // 渲染首页（全流程指南采用图1浅蓝头部+圆点节点+浅蓝描边卡片样式）
         function renderHome() {
+            currentHospitalData = null;
             currentHospitalName.innerText = "厦门医院-产科掌上导航";
             pageTitle.innerText = "产科服务导航";
             pageSubtitle.innerText = "产检流程 · 楼层指引 · 检查须知";
-            
             bannerSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400')";
-            bannerSection.style.background = ""; // 重置颜色
+            bannerSection.style.background = "";
             pageTitle.style.color = "#004b87";
             pageSubtitle.style.color = "#2b78b5";
 
@@ -1153,13 +1144,11 @@
                 <div class="home-card" onclick="document.getElementById('openMenu').click()">
                     <div class="home-card-left">
                         <div class="home-card-icon-left">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="#2b78b5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:24px; height:24px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="#2b78b5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:22px; height:22px;">
                                 <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/>
                                 <path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>
-                                <circle cx="12" cy="7" r="1.5" fill="#ff9800" stroke="none"/>
                             </svg>
                         </div>
-                        
                         <div class="home-card-text">
                             <div class="home-card-title">选择院区</div>
                             <div class="home-card-desc">查看对应院区产检流程</div>
@@ -1168,324 +1157,371 @@
                     <div class="home-card-icon-right">☰</div>
                 </div>
 
-                <div class="accordion-item active">
-                    <div class="accordion-header">
-                        <div class="accordion-title-row">
-                            <span>备孕到分娩全流程指南</span>
-                            <span class="arrow">▼</span>
+                <div class="flow-guide-panel" id="flowGuidePanel">
+                    <div class="flow-guide-header" onclick="toggleFlowGuidePanel()">
+                        <div class="flow-guide-header-top">
+                            <span class="flow-guide-title">备孕到分娩全流程指南</span>
+                            <span class="flow-guide-arrow">▲</span>
                         </div>
-                        <div class="process-flow">
-                            备孕 <span class="arrow-char">➔</span> 
-                            建档 <span class="arrow-char">➔</span> 
-                            产检 <span class="arrow-char">➔</span> 
-                            分娩 <span class="arrow-char">➔</span> 
-                            产后
+                        <div class="flow-steps-row">
+                            <div class="flow-step-item">
+                                <span class="flow-step-dot"></span>
+                                <span class="flow-step-pill">备孕</span>
+                            </div>
+                            <div class="flow-step-item">
+                                <span class="flow-step-dot"></span>
+                                <span class="flow-step-pill">建档</span>
+                            </div>
+                            <div class="flow-step-item">
+                                <span class="flow-step-dot"></span>
+                                <span class="flow-step-pill">产检</span>
+                            </div>
+                            <div class="flow-step-item">
+                                <span class="flow-step-dot"></span>
+                                <span class="flow-step-pill">分娩</span>
+                            </div>
+                            <div class="flow-step-item">
+                                <span class="flow-step-dot"></span>
+                                <span class="flow-step-pill">产后</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="accordion-content">
-                        <div class="content-inner">
-                            
-                            <!-- 第一阶段 -->
-                            <div class="stage-accordion active">
-                                <div class="stage-header">
-                                    <span>第一阶段：孕前 3 个月 · 备孕</span>
-                                    <span class="arrow">▼</span>
+                    <div class="flow-guide-body">
+                        <div class="stage-accordion active">
+                            <div class="stage-header">
+                                <span>第一阶段：孕前 3 个月 · 备孕</span>
+                                <span class="arrow">›</span>
+                            </div>
+                            <div class="stage-content">
+                                <div class="stage-content-inner">
+                                    <ul class="stage-list-text">
+                                        <li>主要是查隐患、补叶酸、调药物。</li>
+                                        <li>基础检查包括血常规、尿常规、血型（ABO+Rh）、肝肾功能、空腹血糖、乙肝表面抗原、梅毒、HIV。</li>
+                                        <li>叶酸从孕前开始补 0.4~0.8 mg/d，至少吃到孕 3 个月；长期服药的（降压、降糖、抗癫痫、抗凝等）要先找医生换成孕期能用的方案，不要自己停。</li>
+                                    </ul>
                                 </div>
-                                <div class="stage-content">
-                                    <div class="stage-content-inner">
+                            </div>
+                        </div>
+
+                        <div class="stage-accordion">
+                            <div class="stage-header">
+                                <span>第二阶段：孕 6~13<sup>+6</sup> 周，首次产检＋建档</span>
+                                <span class="arrow">›</span>
+                            </div>
+                            <div class="stage-content">
+                                <div class="stage-content-inner">
+                                    <p><strong>确认怀孕与推算：</strong>先用验孕棒或抽血确认，再做早孕 B 超，明确是不是宫内孕、有没有胎心、胎儿个数和孕周。预产期按末次月经推算（月份减 3 或加 9，日期加 7）；月经不准或记不清的，以早孕 B 超的头臀长来校正，两者相差超过 5 天就以 B 超为准。</p>
+                                    <p><strong>建档须知：</strong>建档不要晚于孕 12 周，去社区或妇幼保健机构办《母子健康手册》，同时做妊娠风险筛查，按绿、黄、橙、红、紫五色分级管理，这个颜色决定了后面在哪级医院产检和分娩。</p>
+                                    <p><strong>必查项目：</strong>一次产检的必查项目：血常规、尿常规、血型、空腹血糖、肝肾功能、乙肝表面抗原、梅毒和 HIV 筛查、地贫筛查（重点地区）、早孕超声。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stage-accordion">
+                            <div class="stage-header">
+                                <span>第三阶段：产检时间表 · 核心</span>
+                                <span class="arrow">›</span>
+                            </div>
+                            <div class="stage-content">
+                                <div class="stage-content-inner">
+                                    <p style="margin-bottom: 8px; font-size: 13px; color: #666;">* 表格可左右滑动查看完整内容</p>
+                                    <div class="table-responsive">
+                                        <table class="schedule-table">
+                                            <thead>
+                                                <tr><th>孕周</th><th>这次主要查什么</th><th>要留意</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr><td>6~13<sup>+6</sup> 周</td><td>建档、评估高危因素、血压体重 BMI、妇科检查、胎心、早孕超声</td><td>备查：NT (11~13<sup>+6</sup> 周)、早孕期唐筛、甲功、心电图、宫颈细胞学</td></tr>
+                                                <tr><td>14~19<sup>+6</sup> 周</td><td>看上次结果、量血压体重、宫高、胎心</td><td>无必查；备查 NIPT (12~22<sup>+6</sup> 周)、中唐 (15~20 周)、羊水穿刺 (16~22 周)</td></tr>
+                                                <tr><td>20~24 周</td><td><strong>胎儿系统超声 (大排畸)</strong>、血常规、尿常规</td><td>早产高危者加测宫颈长度</td></tr>
+                                                <tr><td>25~28 周</td><td><strong>75 g 糖耐 (OGTT)</strong>、血常规、尿常规</td><td>RH 阴性者复查抗 D 抗体</td></tr>
+                                                <tr><td>29~32 周</td><td>血压体重、宫高、胎心、胎位、产科超声、血尿常规</td><td>开始每天数胎动</td></tr>
+                                                <tr><td>33~36 周</td><td>血压体重、胎位、尿常规</td><td>备查：GBS 筛查 (35~37 周)、胆汁酸 (32~34 周，怀疑胆汁淤积时)、34 周后 NST</td></tr>
+                                                <tr><td>37~41 周</td><td>每周 1 次：产科超声、NST (每周 1 次)、宫颈评分</td><td>满 41 周还没生，<strong>住院引产</strong></td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="extra-info-box">
+                                        <p>整个孕期一般做 <strong>5 次</strong>左右超声：早孕确认、11~13<sup>+6</sup> 周 NT、20~24 周大排畸、晚孕评估生长发育，必要时再加。</p>
+                                        <p><strong class="node-title">几个不能错过的 "硬节点"：</strong></p>
                                         <ul class="stage-list-text">
-                                            <li>主要是查隐患、补叶酸、调药物。</li>
-                                            <li>基础检查包括血常规、尿常规、血型（ABO+Rh）、肝肾功能、空腹血糖、乙肝表面抗原、梅毒、HIV。</li>
-                                            <li>叶酸从孕前开始补 0.4~0.8 mg/d，至少吃到孕 3 个月；长期服药的（降压、降糖、抗癫痫、抗凝等）要先找医生换成孕期能用的方案，不要自己停。</li>
+                                            <li><strong>NT：</strong><span class="time-highlight">11~13<sup>+6</sup> 周</span>，过了这个窗口就测不了，只能改做其他筛查。</li>
+                                            <li><strong>唐氏筛查三条路：</strong>早唐 <span class="time-highlight">10~13<sup>+6</sup> 周</span>、中唐 <span class="time-highlight">15~20 周</span>、无创 DNA（NIPT）<span class="time-highlight">12~22<sup>+6</sup> 周</span>；高风险或高龄需要羊水穿刺（16~22 周）确诊。</li>
+                                            <li><strong>大排畸：</strong><span class="time-highlight">20~24 周</span>，是看结构畸形最主要的时机。</li>
+                                            <li><strong>糖耐：</strong><span class="time-highlight">24~28 周</span>，75 g OGTT 的正常上限是空腹 5.1、1 小时 10.0、2 小时 8.5 mmol/L，任一项达到或超过就算妊娠期糖尿病。</li>
+                                            <li><strong>GBS 筛查：</strong><span class="time-highlight">35~37 周</span>，阳性的话分娩时需要用抗生素预防新生儿感染。</li>
                                         </ul>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- 第二阶段 -->
-                            <div class="stage-accordion">
-                                <div class="stage-header">
-                                    <span>第二阶段：孕 6~13<sup>+6</sup> 周，首次产检＋建档</span>
-                                    <span class="arrow">▼</span>
-                                </div>
-                                <div class="stage-content">
-                                    <div class="stage-content-inner">
-                                        <p><strong>确认怀孕与推算：</strong>先用验孕棒或抽血确认，再做早孕 B 超，明确是不是宫内孕、有没有胎心、胎儿个数和孕周。预产期按末次月经推算（月份减 3 或加 9，日期加 7）；月经不准或记不清的，以早孕 B 超的头臀长来校正，两者相差超过 5 天就以 B 超为准。</p>
-                                        <p><strong>建档须知：</strong>建档不要晚于孕 12 周，去社区或妇幼保健机构办《母子健康手册》，同时做妊娠风险筛查，按绿、黄、橙、红、紫五色分级管理，这个颜色决定了后面在哪级医院产检和分娩。</p>
-                                        <p><strong>必查项目：</strong>一次产检的必查项目：血常规、尿常规、血型、空腹血糖、肝肾功能、乙肝表面抗原、梅毒和 HIV 筛查、地贫筛查（重点地区）、早孕超声。</p>
+                        <div class="stage-accordion">
+                            <div class="stage-header">
+                                <span>第四阶段：什么时候该去医院分娩</span>
+                                <span class="arrow">›</span>
+                            </div>
+                            <div class="stage-content">
+                                <div class="stage-content-inner">
+                                    <p><strong>先兆临产（准备阶段）：</strong>有三种表现：不规律宫缩（假临产，夜间多、清晨消）、胎儿下降感（上腹变轻松、能吃能喘）、见红（临产前 24~48 小时的少量血性分泌物，是比较可靠的信号）。</p>
+                                    <p><strong>真正临产（该去医院了）：</strong>标志是规律且逐渐增强的宫缩，每次持续 30 秒以上、间隔 5~6 分钟，同时伴宫颈管消失、宫口扩张、胎头下降。出现见红、破水或 5~6 分钟一次的规律宫缩，就该去医院待产。</p>
+                                    <p><strong>破水怎么办：</strong>破水要平躺、垫高臀部、马上走，不要站着走动或洗澡，目的是防止脐带脱垂。</p>
+                                    <p><strong>产程分三段：</strong>第一产程从规律宫缩到宫口开全（初产妇约 11~12 小时），第二产程从宫口开全到胎儿娩出（1~2 小时），第三产程胎盘娩出（5~15 分钟，不超过 30 分钟）。</p>
+                                    <div class="danger-box">
+                                        <strong>🚨 紧急就医指标（不用等规律宫缩，直接急诊）：</strong>
+                                        <ul class="stage-list-text" style="margin-bottom: 0;">
+                                            <li>阴道流血量达到或超过平时月经量</li>
+                                            <li>持续腹痛不缓解</li>
+                                            <li>头痛眼花视物模糊</li>
+                                            <li>胎动明显减少或消失</li>
+                                            <li>破水后羊水呈黄绿色</li>
+                                        </ul>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- 第三阶段 -->
-                            <div class="stage-accordion">
-                                <div class="stage-header">
-                                    <span>第三阶段：产检时间表 · 核心</span>
-                                    <span class="arrow">▼</span>
-                                </div>
-                                <div class="stage-content">
-                                    <div class="stage-content-inner">
-                                        <p style="margin-bottom: 8px; font-size: 13px; color: #666;">* 表格可左右滑动查看完整内容</p>
-                                        <div class="table-responsive">
-                                            <table class="schedule-table">
-                                                <thead>
-                                                    <tr>
-                                                        <th>孕周</th>
-                                                        <th>这次主要查什么</th>
-                                                        <th>要留意</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>6~13<sup>+6</sup> 周</td>
-                                                        <td>建档、评估高危因素、血压体重 BMI、妇科检查、胎心、早孕超声</td>
-                                                        <td>备查：NT (11~13<sup>+6</sup> 周)、早孕期唐筛、甲功、心电图、宫颈细胞学</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>14~19<sup>+6</sup> 周</td>
-                                                        <td>看上次结果、量血压体重、宫高、胎心</td>
-                                                        <td>无必查；备查 NIPT (12~22<sup>+6</sup> 周)、中唐 (15~20 周)、羊水穿刺 (16~22 周)</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>20~24 周</td>
-                                                        <td><strong>胎儿系统超声 (大排畸)</strong>、血常规、尿常规</td>
-                                                        <td>早产高危者加测宫颈长度</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>25~28 周</td>
-                                                        <td><strong>75 g 糖耐 (OGTT)</strong>、血常规、尿常规</td>
-                                                        <td>RH 阴性者复查抗 D 抗体</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>29~32 周</td>
-                                                        <td>血压体重、宫高、胎心、胎位、产科超声、血尿常规</td>
-                                                        <td>开始每天数胎动</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>33~36 周</td>
-                                                        <td>血压体重、胎位、尿常规</td>
-                                                        <td>备查：GBS 筛查 (35~37 周)、胆汁酸 (32~34 周，怀疑胆汁淤积时)、34 周后 NST</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>37~41 周</td>
-                                                        <td>每周 1 次：产科超声、NST (每周 1 次)、宫颈评分</td>
-                                                        <td>满 41 周还没生，<strong>住院引产</strong></td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-
-                                        <div class="extra-info-box">
-                                            <p>整个孕期一般做 <strong>5 次</strong>左右超声：早孕确认、11~13<sup>+6</sup> 周 NT、20~24 周大排畸、晚孕评估生长发育，必要时再加。</p>
-                                            
-                                            <p><strong class="node-title">几个不能错过的 "硬节点"：</strong></p>
-                                            <ul class="stage-list-text">
-                                                <li><strong>NT：</strong><span class="time-highlight">11~13<sup>+6</sup> 周</span>，过了这个窗口就测不了，只能改做其他筛查。</li>
-                                                <li><strong>唐氏筛查三条路：</strong>早唐 <span class="time-highlight">10~13<sup>+6</sup> 周</span>、中唐 <span class="time-highlight">15~20 周</span>、无创 DNA（NIPT）<span class="time-highlight">12~22<sup>+6</sup> 周</span>；高风险或高龄需要羊水穿刺（16~22 周）确诊。</li>
-                                                <li><strong>大排畸：</strong><span class="time-highlight">20~24 周</span>，是看结构畸形最主要的时机。</li>
-                                                <li><strong>糖耐：</strong><span class="time-highlight">24~28 周</span>，75 g OGTT 的正常上限是空腹 5.1、1 小时 10.0、2 小时 8.5 mmol/L，任一项达到或超过就算妊娠期糖尿病。</li>
-                                                <li><strong>GBS 筛查：</strong><span class="time-highlight">35~37 周</span>，阳性的话分娩时需要用抗生素预防新生儿感染。</li>
-                                            </ul>
-                                        </div>
+                        <div class="stage-accordion">
+                            <div class="stage-header">
+                                <span>第五阶段：产后</span>
+                                <span class="arrow">›</span>
+                            </div>
+                            <div class="stage-content">
+                                <div class="stage-content-inner">
+                                    <p><strong>产后留观与访视：</strong>产后 2 小时在产房留观，主要防产后出血。出院后 3~7 天、14~28 天有社区产后访视。</p>
+                                    <p><strong>产后 42 天检查：</strong>带宝宝一起做母婴健康检查，查子宫复旧、伤口愈合、血压体重、盆底功能和情绪筛查，孕期有高血压、糖尿病的要复查。</p>
+                                    <div class="warning-box">
+                                        <strong>⚠️ 特别提醒：</strong>上面是单胎、无并发症的标准路径。双胎、瘢痕子宫、前置胎盘、高血压糖尿病、高龄、辅助生殖受孕等情况，产检间隔和项目都要加密，<strong>以产科医生给你排的时间为准。</strong>
                                     </div>
                                 </div>
                             </div>
-
-                            <!-- 第四阶段 -->
-                            <div class="stage-accordion">
-                                <div class="stage-header">
-                                    <span>第四阶段：什么时候该去医院生</span>
-                                    <span class="arrow">▼</span>
-                                </div>
-                                <div class="stage-content">
-                                    <div class="stage-content-inner">
-                                        <p><strong>先兆临产（准备阶段）：</strong>有三种表现：不规律宫缩（假临产，夜间多、清晨消）、胎儿下降感（上腹变轻松、能吃能喘）、见红（临产前 24~48 小时的少量血性分泌物，是比较可靠的信号）。</p>
-                                        
-                                        <p><strong>真正临产（该去医院了）：</strong>标志是规律且逐渐增强的宫缩，每次持续 30 秒以上、间隔 5~6 分钟，同时伴宫颈管消失、宫口扩张、胎头下降。出现见红、破水或 5~6 分钟一次的规律宫缩，就该去医院待产。</p>
-                                        
-                                        <p><strong>破水怎么办：</strong>破水要平躺、垫高臀部、马上走，不要站着走动或洗澡，目的是防止脐带脱垂。</p>
-                                        
-                                        <p><strong>产程分三段：</strong>第一产程从规律宫缩到宫口开全（初产妇约 11~12 小时），第二产程从宫口开全到胎儿娩出（1~2 小时），第三产程胎盘娩出（5~15 分钟，不超过 30 分钟）。</p>
-
-                                        <div class="danger-box">
-                                            <strong>🚨 紧急就医指标（不用等规律宫缩，直接急诊）：</strong>
-                                            <ul class="stage-list-text" style="margin-bottom: 0;">
-                                                <li>阴道流血量达到或超过平时月经量</li>
-                                                <li>持续腹痛不缓解</li>
-                                                <li>头痛眼花视物模糊</li>
-                                                <li>胎动明显减少或消失</li>
-                                                <li>破水后羊水呈黄绿色</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- 第五阶段 -->
-                            <div class="stage-accordion">
-                                <div class="stage-header">
-                                    <span>第五阶段：产后</span>
-                                    <span class="arrow">▼</span>
-                                </div>
-                                <div class="stage-content">
-                                    <div class="stage-content-inner">
-                                        <p><strong>产后留观与访视：</strong>产后 2 小时在产房留观，主要防产后出血。出院后 3~7 天、14~28 天有社区产后访视。</p>
-                                        <p><strong>产后 42 天检查：</strong>带宝宝一起做母婴健康检查，查子宫复旧、伤口愈合、血压体重、盆底功能和情绪筛查，孕期有高血压、糖尿病的要复查。</p>
-                                        
-                                        <div class="warning-box">
-                                            <strong>⚠️ 特别提醒：</strong>上面是单胎、无并发症的标准路径。双胎、瘢痕子宫、前置胎盘、高血压糖尿病、高龄、辅助生殖受孕等情况，产检间隔和项目都要加密，<strong>以产科医生给你排的时间为准。</strong>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
                 </div>
             `;
-            
             mainContent.innerHTML = homeHTML;
             applyFadeInAnimation();
             bindAccordionEvents();
         }
 
-        // 渲染具体医院
+        function getLocationIcon(title) {
+            if (title.includes('医院位置')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>`;
+            if (title.includes('停车场')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h4a2 2 0 0 1 0 4H9V9zM9 13v4"/><path d="M15 15l2 2"/></svg>`;
+            if (title.includes('产科')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/><circle cx="16" cy="15" r="2"/></svg>`;
+            if (title.includes('彩超')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M12 4v2M12 18v2"/></svg>`;
+            if (title.includes('采血')) return `<svg viewBox="0 0 24 24"><path d="M12 4c-2 3-4 5-4 8a4 4 0 0 0 8 0c0-3-2-5-4-8z"/><path d="M9 16h6"/></svg>`;
+            if (title.includes('住院')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 10h8M8 14h5"/><path d="M16 14v3M14.5 15.5h3"/></svg>`;
+            if (title.includes('皮下注射')) return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 12h8M12 8v8"/><path d="M16 16l2 2"/></svg>`;
+            return `<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h6"/></svg>`;
+        }
+
+        function getShortDesc(desc) {
+            if (!desc) return '';
+            if (desc.includes('3楼')) return '门诊大楼 3楼';
+            if (desc.includes('2楼')) return '门诊大楼 2楼';
+            if (desc.includes('6楼')) return '住院大楼 6楼';
+            if (desc.includes('1楼')) return '住院部 1楼';
+            if (desc.includes('5楼')) return '门诊大楼 5楼';
+            if (desc.includes('北门')) return '北门（镇海路）';
+            if (desc.includes('镇海路55号')) return '思明区镇海路55号';
+            if (desc.includes('地下停车场')) return '地下停车场';
+            return '点击查看详情';
+        }
+
+        function buildScheduleContentHTML(schedule) {
+            if (!schedule) return '';
+            const title = typeof schedule === 'object' ? schedule.title : schedule;
+            if (typeof schedule === 'object' && schedule.focusHTML) {
+                return `
+                    <div class="checkup-block">
+                        <div class="checkup-title"><span class="icon">📝</span> 本次重点</div>
+                        <div class="checkup-content">${schedule.focusHTML}</div>
+                    </div>
+                    <div class="checkup-block">
+                        <div class="checkup-title"><span class="icon">📋</span> 产检准备</div>
+                        <div class="checkup-content">${schedule.prepareHTML}</div>
+                    </div>
+                    <div class="checkup-block">
+                        <div class="checkup-title"><span class="icon">🏥</span> 产检项目</div>
+                        <div class="checkup-content">${schedule.itemsHTML}</div>
+                    </div>
+                `;
+            }
+            return `
+                <p style="font-size: 14px; color: #555;">此处预留 ${title} 的具体内容...</p>
+                <div class="img-placeholder" style="height: 100px;">
+                    <div class="img-placeholder-icon">📋</div>
+                    <div class="img-placeholder-text">暂无数据</div>
+                </div>
+            `;
+        }
+
+        window.openLocationDetailSheet = function(idx) {
+            if (!currentHospitalData || !currentHospitalData.locationList[idx]) return;
+            const item = currentHospitalData.locationList[idx];
+            document.getElementById('locationDetailTitle').innerText = item.title;
+            const imgHTML = item.img ? `
+                <div class="img-placeholder">
+                    <div class="img-placeholder-icon">🖼️</div>
+                    <div class="img-placeholder-text">此处预留图片（例如门头/路线图）</div>
+                </div>
+            ` : '';
+            const videoHTML = item.video ? `
+                <div class="video-placeholder">
+                    <div class="video-placeholder-icon">▶</div>
+                    <div>此处预留指引视频</div>
+                </div>
+            ` : '';
+            document.getElementById('locationDetailBody').innerHTML = `
+                <div class="guide-desc">${item.desc}</div>
+                ${imgHTML}
+                ${videoHTML}
+            `;
+            document.getElementById('locationDetailOverlay').classList.add('open');
+        };
+
+        window.closeLocationDetailSheet = function() {
+            document.getElementById('locationDetailOverlay').classList.remove('open');
+        };
+
+        window.openCheckupDetailSheet = function(idx) {
+            if (!currentHospitalData || !currentHospitalData.scheduleList) return;
+            const schedule = currentHospitalData.scheduleList[idx];
+            if (!schedule) return;
+            const title = typeof schedule === 'object' ? schedule.title : schedule;
+            document.getElementById('checkupDetailTitle').innerText = title;
+            document.getElementById('checkupDetailBody').innerHTML = `
+                <div class="detail-acc-item active" style="margin-bottom:0;">
+                    <div class="detail-acc-content" style="max-height:none;">
+                        <div class="detail-acc-inner" style="border-top:none;">
+                            ${buildScheduleContentHTML(schedule)}
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('checkupDetailOverlay').classList.add('open');
+        };
+
+        window.openStageDetailSheet = function(stageKey) {
+            if (!currentHospitalData || !currentHospitalData.scheduleList) return;
+            const stageNames = { early: '孕早期（5-13周）', mid: '孕中期（14-28周）', late: '孕晚期（29-42周）' };
+            const stageList = currentHospitalData.scheduleList.filter(item => typeof item === 'object' && item.stage === stageKey);
+            document.getElementById('checkupDetailTitle').innerText = stageNames[stageKey] || '产检详情';
+
+            if (stageList.length === 0) {
+                document.getElementById('checkupDetailBody').innerHTML = `<p style="text-align:center;color:#999;padding:30px 0;">暂无数据</p>`;
+            } else {
+                const bodyHTML = stageList.map((schedule, i) => `
+                    <div class="detail-acc-item ${i === 0 ? 'active' : ''}">
+                        <div class="detail-acc-header" onclick="this.parentElement.classList.toggle('active')">
+                            <span>${schedule.title}</span>
+                            <span class="arrow">▼</span>
+                        </div>
+                        <div class="detail-acc-content">
+                            <div class="detail-acc-inner">
+                                ${buildScheduleContentHTML(schedule)}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('checkupDetailBody').innerHTML = bodyHTML;
+            }
+            document.getElementById('checkupDetailOverlay').classList.add('open');
+        };
+
+        window.closeCheckupDetailSheet = function() {
+            document.getElementById('checkupDetailOverlay').classList.remove('open');
+        };
+
+        window.toggleSoftPanel = function(panelId) {
+            const panel = document.getElementById(panelId);
+            if (!panel) return;
+            panel.classList.toggle('collapsed');
+        };
+
         function renderHospital(hospitalKey) {
             const data = hospitalData[hospitalKey];
             if (!data) return;
+            currentHospitalData = data;
 
             currentHospitalName.innerText = data.name;
-            
-            // 切换医院时，改变 Banner 的样式和文字
             pageTitle.innerText = "产科·常规产检项目流程事项";
             pageSubtitle.innerText = data.name;
             bannerSection.style.backgroundImage = "none";
             bannerSection.style.background = "#004b87";
             bannerSection.style.color = "white";
-            
             pageTitle.style.color = "white";
             pageSubtitle.style.color = "rgba(255,255,255,0.8)";
 
-            // 生成位置列表
-            let locationListHTML = '';
-            data.locationList.forEach(item => {
-                let imgHTML = item.img ? `
-                    <div class="img-placeholder">
-                        <div class="img-placeholder-icon">🖼️</div>
-                        <div class="img-placeholder-text">此处预留图片（例如门头/路线图）</div>
-                    </div>
-                ` : '';
-
-                let videoHTML = item.video ? `
-                    <div class="video-placeholder">
-                        <div class="video-placeholder-icon">▶</div>
-                        <div>此处预留指引视频</div>
-                    </div>
-                ` : '';
-
-                locationListHTML += `
-                    <div class="inner-acc-item">
-                        <div class="inner-acc-header">
-                            <span>${item.title}</span>
-                            <span class="arrow">▼</span>
+            let locationGridHTML = '';
+            data.locationList.forEach((item, idx) => {
+                const shortDesc = getShortDesc(item.desc);
+                const iconSvg = getLocationIcon(item.title);
+                locationGridHTML += `
+                    <div class="location-card" onclick="openLocationDetailSheet(${idx})">
+                        <div class="location-card-icon">${iconSvg}</div>
+                        <div class="location-card-text">
+                            <div class="location-card-title">${item.title.replace('位置指引', '')}</div>
+                            <div class="location-card-desc">${shortDesc}</div>
                         </div>
-                        <div class="inner-acc-content">
-                            <div class="inner-acc-inner">
-                                <div class="guide-desc">${item.desc}</div>
-                                ${imgHTML}
-                                ${videoHTML}
-                            </div>
-                        </div>
+                        <span class="location-card-arrow">›</span>
                     </div>
                 `;
             });
 
-            // 生成产检时间表列表（手风琴形式）
-            let scheduleListHTML = '';
+            const defaultStages = [
+                { label: '孕早期', range: '5-13周', key: 'early' },
+                { label: '孕中期', range: '14-28周', key: 'mid' },
+                { label: '孕晚期', range: '29-42周', key: 'late' }
+            ];
+            let scheduleGridHTML = '';
             if (data.scheduleList && data.scheduleList.length > 0) {
-                data.scheduleList.forEach(schedule => {
-                    const title = typeof schedule === 'object' ? schedule.title : schedule;
-                    
-                    let contentHTML = '';
-                    // 渲染带有重点、准备、项目的丰富内容
-                    if (typeof schedule === 'object' && schedule.focusHTML) {
-                        contentHTML = `
-                            <div class="checkup-block">
-                                <div class="checkup-title"><span class="icon">📝</span> 本次重点</div>
-                                <div class="checkup-content">
-                                    ${schedule.focusHTML}
-                                </div>
-                            </div>
-                            
-                            <div class="checkup-block">
-                                <div class="checkup-title"><span class="icon">📋</span> 产检准备</div>
-                                <div class="checkup-content">
-                                    ${schedule.prepareHTML}
-                                </div>
-                            </div>
-
-                            <div class="checkup-block">
-                                <div class="checkup-title"><span class="icon">🏥</span> 产检项目</div>
-                                <div class="checkup-content">
-                                    ${schedule.itemsHTML}
-                                </div>
-                            </div>
-                        `;
-                    } else {
-                        // 默认占位
-                        contentHTML = `
-                            <p style="font-size: 14px; color: #555;">此处预留 ${title} 的具体内容...</p>
-                            <div class="img-placeholder" style="height: 100px;">
-                                <div class="img-placeholder-icon">📋</div>
-                                <div class="img-placeholder-text">暂无数据</div>
-                            </div>
-                        `;
-                    }
-
-                    scheduleListHTML += `
-                        <div class="inner-acc-item">
-                            <div class="inner-acc-header">
-                                <span>${title}</span>
-                                <span class="arrow">▼</span>
-                            </div>
-                            <div class="inner-acc-content">
-                                <div class="inner-acc-inner">
-                                    ${contentHTML}
-                                </div>
-                            </div>
+                data.scheduleList.forEach((schedule, idx) => {
+                    const week = typeof schedule === 'object' && schedule.week ? schedule.week : (typeof schedule === 'object' ? schedule.title : schedule);
+                    const shortName = typeof schedule === 'object' && schedule.shortName ? schedule.shortName : '';
+                    const badge = typeof schedule === 'object' && schedule.badge ? schedule.badge : '';
+                    scheduleGridHTML += `
+                        <div class="schedule-tile" onclick="openCheckupDetailSheet(${idx})">
+                            <div class="schedule-tile-week">${week}</div>
+                            ${shortName ? `<div class="schedule-tile-name">${shortName}</div>` : ''}
+                            ${badge ? `<span class="schedule-tile-badge">${badge}</span>` : ''}
                         </div>
                     `;
                 });
-            } else {
-                scheduleListHTML = `<p style="text-align: center; color: #999; padding: 20px 0;">暂无数据</p>`;
             }
 
             const html = `
-                <div class="accordion-item active" style="margin-top: 15px;">
-                    <div class="accordion-header">
-                        <div class="accordion-title-row">
-                            <span>${data.name}的位置指引</span>
-                            <span class="arrow">▼</span>
-                        </div>
+                <div class="soft-panel" id="locationGuidePanel">
+                    <div class="soft-panel-header" onclick="toggleSoftPanel('locationGuidePanel')">
+                        <div class="soft-panel-title">位置指引</div>
+                        <span class="soft-panel-arrow">▼</span>
                     </div>
-                    <div class="accordion-content">
-                        <div class="content-inner">
-                            ${locationListHTML}
-                        </div>
+                    <div class="soft-panel-body">
+                        <div class="location-grid">${locationGridHTML}</div>
                     </div>
                 </div>
 
-                <div class="accordion-item">
-                    <div class="accordion-header">
-                        <div class="accordion-title-row">
-                            <span>产检时间表</span>
-                            <span class="arrow">▼</span>
-                        </div>
+                <div class="soft-panel" id="schedulePanel">
+                    <div class="soft-panel-header" onclick="toggleSoftPanel('schedulePanel')">
+                        <div class="soft-panel-title">产检时间表</div>
+                        <span class="soft-panel-arrow">▼</span>
                     </div>
-                    <div class="accordion-content">
-                        <div class="content-inner">
-                            <!-- 渲染产检时间表列表 -->
-                            ${scheduleListHTML}
+                    <div class="soft-panel-body">
+                        <div class="schedule-timeline-wrap">
+                            <span class="timeline-dot dot-1"></span>
+                            <span class="timeline-dot dot-2"></span>
+                            <span class="timeline-dot dot-3"></span>
+                            <div class="schedule-stage-grid">
+                                ${defaultStages.map(s => `
+                                    <div class="schedule-stage-col" onclick="openStageDetailSheet('${s.key}')">
+                                        <div class="stage-col-label">${s.label}</div>
+                                        <div class="stage-col-range">${s.range}</div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="schedule-grid-items">
+                                ${scheduleGridHTML}
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1502,65 +1538,27 @@
             mainContent.classList.add('fade-in');
         }
 
-        // 绑定所有折叠面板的事件（支持多层嵌套）
         function bindAccordionEvents() {
-            // 1. 绑定最外层的主面板
-            const outerHeaders = document.querySelectorAll('.accordion-header');
-            outerHeaders.forEach(header => {
-                header.onclick = function(e) {
-                    e.stopPropagation(); 
-                    const item = this.parentElement;
-                    item.classList.toggle('active');
-                };
-            });
-
-            // 2. 绑定首页的五阶段面板
             const stageHeaders = document.querySelectorAll('.stage-header');
             stageHeaders.forEach(header => {
                 header.onclick = function(e) {
                     e.stopPropagation(); 
                     const item = this.parentElement;
-                    
                     const allStages = document.querySelectorAll('.stage-accordion');
                     allStages.forEach(stage => {
-                        if (stage !== item) {
-                            stage.classList.remove('active');
-                        }
+                        if (stage !== item) stage.classList.remove('active');
                     });
-                    item.classList.toggle('active');
-                };
-            });
-
-            // 3. 绑定详情页里的中层面板（位置和产检时间表）
-            const innerHeaders = document.querySelectorAll('.inner-acc-header');
-            innerHeaders.forEach(header => {
-                header.onclick = function(e) {
-                    e.stopPropagation();
-                    const item = this.parentElement;
-                    
-                    const parent = item.parentElement;
-                    const siblings = parent.querySelectorAll('.inner-acc-item');
-                    siblings.forEach(sib => {
-                        if (sib !== item) {
-                            sib.classList.remove('active');
-                        }
-                    });
-                    
                     item.classList.toggle('active');
                 };
             });
         }
 
-        // 导航菜单点击事件
         navLinks.forEach(link => {
             link.addEventListener('click', function(e) {
                 e.preventDefault(); 
-                
                 navLinks.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
-
                 const pageType = this.getAttribute('data-page');
-                
                 if (pageType === 'home') {
                     pageTitle.style.color = "#004b87";
                     pageSubtitle.style.color = "#2b78b5";
@@ -1569,14 +1567,11 @@
                     const selectedHospital = this.getAttribute('data-hospital');
                     renderHospital(selectedHospital);
                 }
-
                 closeDrawer();
             });
         });
 
-        // 初始化访问默认进入首页
         renderHome();
-
     </script>
     </div>
 </body>
