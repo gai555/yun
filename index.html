@@ -68,146 +68,194 @@
         .home-card-desc { font-size: 13px; color: #7a8fa3; }
         .home-card-icon-right { color: #0b4f84; font-size: 26px; font-weight: bold; flex-shrink: 0; display: flex; align-items: center; }
 
-        /* ======= 首页全流程指南：参考图1浅蓝头部+圆点节点+浅蓝描边卡片 ======= */
-        .flow-guide-panel {
-            background: #ffffff;
-            border-radius: 16px;
-            padding: 0;
-            margin-bottom: 16px;
-            overflow: hidden;
-            box-shadow: 0 3px 14px rgba(0, 86, 157, 0.08);
-            border: 1px solid #e2eef9;
-        }
-        .flow-guide-header {
-            background: linear-gradient(180deg, #c9e4fa 0%, #dcf0fc 100%);
-            padding: 16px 16px 14px;
-            position: relative;
-            cursor: pointer;
-            user-select: none;
-        }
-        .flow-guide-header-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-        .flow-guide-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #0b3d68;
-            letter-spacing: 0.5px;
-        }
-        .flow-guide-arrow {
-            font-size: 12px;
-            color: #0b4f84;
-            transition: transform 0.3s ease;
-        }
-        .flow-guide-panel.collapsed .flow-guide-arrow {
-            transform: rotate(180deg);
-        }
-        .flow-steps-row {
-            position: relative;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2px;
-        }
-        .flow-steps-row::before {
-            content: '';
-            position: absolute;
-            top: 9px;
-            left: 24px;
-            right: 24px;
-            height: 2px;
-            background: #7fb9e6;
-            z-index: 1;
-        }
-        .flow-step-item {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 6px;
-        }
-        .flow-step-dot {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: #fff;
-            border: 4px solid #1e78b8;
-            box-shadow: 0 1px 4px rgba(0, 86, 157, 0.18);
-        }
-        .flow-step-pill {
-            font-size: 12px;
-            font-weight: 600;
-            color: #fff;
-            background: linear-gradient(180deg, #2d8fd6 0%, #1467a8 100%);
-            padding: 2px 12px;
-            border-radius: 12px;
-            box-shadow: 0 1px 4px rgba(20, 103, 168, 0.25);
-            white-space: nowrap;
-        }
-        .flow-guide-body {
-            padding: 14px 14px 16px;
-            background: #f7fbff;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.38s ease-out;
-        }
-        .flow-guide-panel:not(.collapsed) .flow-guide-body {
-            max-height: 60000px;
-        }
+        /* 首页全流程指南 */
+        .flow-guide-panel { background: #ffffff; border-radius: 16px; padding: 0; margin-bottom: 16px; overflow: hidden; box-shadow: 0 3px 14px rgba(0, 86, 157, 0.08); border: 1px solid #e2eef9; }
+        .flow-guide-header { background: linear-gradient(180deg, #c9e4fa 0%, #dcf0fc 100%); padding: 16px 16px 14px; position: relative; cursor: pointer; user-select: none; }
+        .flow-guide-header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .flow-guide-title { font-size: 18px; font-weight: 700; color: #0b3d68; letter-spacing: 0.5px; }
+        .flow-guide-arrow { font-size: 12px; color: #0b4f84; transition: transform 0.3s ease; }
+        .flow-guide-panel.collapsed .flow-guide-arrow { transform: rotate(180deg); }
+        .flow-steps-row { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 0 2px; }
+        .flow-steps-row::before { content: ''; position: absolute; top: 9px; left: 24px; right: 24px; height: 2px; background: #7fb9e6; z-index: 1; }
+        .flow-step-item { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .flow-step-dot { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 4px solid #1e78b8; box-shadow: 0 1px 4px rgba(0, 86, 157, 0.18); }
+        .flow-step-pill { font-size: 12px; font-weight: 600; color: #fff; background: linear-gradient(180deg, #2d8fd6 0%, #1467a8 100%); padding: 2px 12px; border-radius: 12px; box-shadow: 0 1px 4px rgba(20, 103, 168, 0.25); white-space: nowrap; }
+        .flow-guide-body { padding: 14px 14px 16px; background: #f7fbff; max-height: 0; overflow: hidden; transition: max-height 0.38s ease-out; }
+        .flow-guide-panel:not(.collapsed) .flow-guide-body { max-height: 60000px; }
 
-        /* 阶段卡片（参考图1浅蓝描边白底圆角+右侧箭头） */
-        .stage-accordion {
-            border: 1.5px solid #b9dbf5;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 2px 6px rgba(0, 86, 157, 0.04);
-        }
+        /* 阶段卡片 */
+        .stage-accordion { border: 1.5px solid #b9dbf5; border-radius: 12px; margin-bottom: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 6px rgba(0, 86, 157, 0.04); }
         .stage-accordion:last-child { margin-bottom: 0; }
-        .stage-header {
-            padding: 15px 16px;
-            font-size: 16px;
-            color: #1a2b3c;
-            font-weight: 700;
-            background: #fff;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            user-select: none;
-        }
-        .stage-header .arrow {
-            font-size: 16px;
-            color: #9cc3e4;
-            transition: transform 0.3s ease;
-            font-weight: 400;
-        }
-        .stage-accordion.active .stage-header .arrow {
-            transform: rotate(90deg);
-            color: #1e78b8;
-        }
-        .stage-accordion.active .stage-header {
-            color: #0b4f84;
-            border-bottom: 1px solid #e6f1fa;
-            background: #f8fcff;
-        }
-        .stage-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-            background: #fff;
-        }
+        .stage-header { padding: 15px 16px; font-size: 16px; color: #1a2b3c; font-weight: 700; background: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
+        .stage-header .arrow { font-size: 16px; color: #9cc3e4; transition: transform 0.3s ease; font-weight: 400; }
+        .stage-accordion.active .stage-header .arrow { transform: rotate(90deg); color: #1e78b8; }
+        .stage-accordion.active .stage-header { color: #0b4f84; border-bottom: 1px solid #e6f1fa; background: #f8fcff; }
+        .stage-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fff; }
         .stage-accordion.active .stage-content { max-height: 10000px; }
         .stage-content-inner { padding: 15px 16px; font-size: 14px; color: #555; line-height: 1.65; }
         .stage-content-inner p { margin-bottom: 10px; }
         .stage-list-text { padding-left: 0; list-style: none; margin-bottom: 10px;}
         .stage-list-text li { margin-bottom: 10px; position: relative; padding-left: 12px; line-height: 1.6; }
         .stage-list-text li::before { content: '•'; color: #00569d; position: absolute; left: 0; top: 0; font-weight: bold; }
+
+        /* ======= 早孕建卡机构模块 ======= */
+        .card-org-section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 14px 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 14px rgba(0, 86, 157, 0.08);
+            border: 1px solid #e2eef9;
+        }
+        .card-org-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .card-org-header svg {
+            width: 28px;
+            height: 28px;
+            stroke: #0b4f84;
+            fill: none;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            flex-shrink: 0;
+        }
+        .card-org-header-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #0b3d68;
+            letter-spacing: 0.5px;
+        }
+
+        /* 6个区划单行横向滑动 */
+        .district-filter-row {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 2px;
+        }
+        .district-filter-row::-webkit-scrollbar { display: none; }
+        .district-pill {
+            flex-shrink: 0;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0b4f84;
+            background: #fff;
+            border: 1.5px solid #b9dbf5;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            white-space: nowrap;
+        }
+        .district-pill.active {
+            background: linear-gradient(180deg, #1467a8 0%, #0b3d68 100%);
+            color: #fff;
+            border-color: #0b3d68;
+            box-shadow: 0 2px 8px rgba(11, 61, 104, 0.25);
+        }
+
+        /* 修改：将网格改为单列布局 */
+        .org-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 修改为一列 */
+            gap: 12px;
+        }
+        .org-card {
+            background: #fff;
+            border: 1px solid #dbeaf7;
+            border-radius: 12px;
+            padding: 14px 14px; /* 稍微增加内边距以适应单列 */
+            box-shadow: 0 2px 8px rgba(0, 86, 157, 0.05);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+        .org-card:hover {
+            border-color: #7fb9e6;
+            box-shadow: 0 4px 12px rgba(0, 86, 157, 0.12);
+            transform: translateY(-1px);
+        }
+        .org-card-top-line {
+            position: absolute;
+            top: 0; left: 10px; right: 10px;
+            height: 3px;
+            border-radius: 0 0 4px 4px;
+            background: #4aa3e8;
+            opacity: 0.75;
+        }
+        .org-card-title-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 5px;
+            margin-bottom: 6px;
+            margin-top: 2px;
+        }
+        .org-pin-icon {
+            font-size: 14px;
+            color: #0b4f84;
+            line-height: 1.3;
+            flex-shrink: 0;
+        }
+        .org-card-name {
+            font-size: 15px; /* 稍微增大字体 */
+            font-weight: 700;
+            color: #0b3d68;
+            line-height: 1.35;
+        }
+        .org-district-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #1a5c96;
+            background: #e3f2fd;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            align-self: flex-start;
+        }
+        .org-info-line {
+            font-size: 13px; /* 稍微增大字体 */
+            color: #3f5468;
+            line-height: 1.5;
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+        .org-card-actions {
+            display: flex;
+            gap: 8px; /* 增加按钮间距 */
+            margin-top: 12px;
+        }
+        .org-action-btn {
+            flex: 1;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: #1467a8;
+            background: #f2f9ff;
+            border: 1px solid #c9e3f8;
+            border-radius: 16px;
+            padding: 6px 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .org-action-btn:active, .org-action-btn:hover {
+            background: #dcedfb;
+        }
 
         /* ======= 图2风格浅色面板 ======= */
         .soft-panel { background: linear-gradient(180deg, #f4f9fd 0%, #ffffff 100%); border-radius: 14px; padding: 14px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0, 86, 157, 0.06); border: 1px solid #e6f0f8; }
@@ -289,47 +337,21 @@
         .timeline-dot.dot-2 { top: 50%; transform: translateY(-50%); background: #4aa3e8; border-color: #4aa3e8; }
         .timeline-dot.dot-3 { bottom: 20px; background: #4aa3e8; border-color: #4aa3e8; }
 
-        .schedule-stage-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            text-align: center;
-        }
-        .schedule-stage-col {
-            background: transparent;
-            padding: 4px 2px;
-            border-right: 1px solid #dbeaf7;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: background 0.2s ease;
-        }
+        .schedule-stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center; }
+        .schedule-stage-col { background: transparent; padding: 4px 2px; border-right: 1px solid #dbeaf7; cursor: pointer; border-radius: 8px; transition: background 0.2s ease; }
         .schedule-stage-col:last-child { border-right: none; }
         .schedule-stage-col:hover, .schedule-stage-col:active { background: #e8f3fd; }
         .stage-col-label { font-size: 15px; font-weight: 700; color: #0b4f84; margin-bottom: 4px; }
         .stage-col-range { font-size: 13px; color: #3a5d7c; font-weight: 600; margin-bottom: 8px; }
 
-        .schedule-grid-items {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid #dbeaf7;
-        }
-        .schedule-tile {
-            background: transparent;
-            text-align: center;
-            padding: 6px 2px;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: background 0.2s ease;
-        }
+        .schedule-grid-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #dbeaf7; }
+        .schedule-tile { background: transparent; text-align: center; padding: 6px 2px; cursor: pointer; border-radius: 8px; transition: background 0.2s ease; }
         .schedule-tile:hover, .schedule-tile:active { background: #e8f3fd; }
         .schedule-tile-week { font-size: 14px; font-weight: 700; color: #0b4f84; margin-bottom: 3px; }
         .schedule-tile-name { font-size: 12px; color: #4a657d; margin-bottom: 5px; }
         .schedule-tile-badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; background: #dcedfb; color: #1d6fb8; }
 
-        /* 产检阶段/周数详情穿透页 */
+        /* 穿透详情页通用样式 */
         .checkup-detail-overlay {
             position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: #f5f7fa; z-index: 1000;
@@ -356,14 +378,58 @@
         }
         .checkup-detail-body { padding: 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
 
-        .detail-acc-item {
-            border: 1px solid #e3eef8; border-radius: 10px; margin-bottom: 12px;
-            background: #fff; overflow: hidden; box-shadow: 0 1px 6px rgba(0,86,157,0.04);
+        /* 机构详情穿透页卡片 */
+        .org-detail-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid #e2eef9;
+            box-shadow: 0 2px 12px rgba(0, 86, 157, 0.06);
+            margin-bottom: 14px;
         }
-        .detail-acc-header {
-            padding: 13px 15px; font-size: 15px; font-weight: 700; color: #0b4f84;
-            background: #f8fbff; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+        .org-detail-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: #0b3d68;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
+        .org-detail-row {
+            font-size: 14px;
+            color: #334e68;
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+        .org-detail-row strong { color: #0b4f84; }
+        .org-detail-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .org-detail-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(180deg, #2d8fd6 0%, #1467a8 100%);
+            text-decoration: none;
+            box-shadow: 0 2px 8px rgba(20, 103, 168, 0.25);
+            display: inline-block;
+        }
+        .org-detail-btn.outline {
+            background: #f2f9ff;
+            color: #1467a8;
+            border: 1.5px solid #b9dbf5;
+            box-shadow: none;
+        }
+
+        .detail-acc-item { border: 1px solid #e3eef8; border-radius: 10px; margin-bottom: 12px; background: #fff; overflow: hidden; box-shadow: 0 1px 6px rgba(0,86,157,0.04); }
+        .detail-acc-header { padding: 13px 15px; font-size: 15px; font-weight: 700; color: #0b4f84; background: #f8fbff; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
         .detail-acc-header .arrow { font-size: 12px; color: #7da8cc; transition: transform 0.3s ease; }
         .detail-acc-item.active .detail-acc-header .arrow { transform: rotate(180deg); }
         .detail-acc-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
@@ -388,7 +454,7 @@
         .check-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: #28a745; font-weight: bold; font-size: 16px; }
 
         /* 占位符 */
-        .img-placeholder { width: 100%; height: 160px; background: #f8f9fa; border: 1px dashed #ced4da; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #adb5bd; margin-bottom: 10px; }
+        .img-placeholder { width: 100%; height: 160px; background: #f8f9fa; border: 1px dashed #ced4da; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #adb5bd; margin-bottom: 10px; }
         .img-placeholder-icon { font-size: 32px; margin-bottom: 5px; }
         .img-placeholder-text { font-size: 13px; }
         .video-placeholder { width: 100%; aspect-ratio: 16/9; background: #2c3e50; border-radius: 4px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #ecf0f1; margin-bottom: 10px; border: 1px dashed #7f8c8d; }
@@ -487,12 +553,12 @@
         </div>
     </div>
 
-    <!-- 产检阶段/周数详情穿透页 -->
+    <!-- 产检阶段/周数及机构详情穿透页 -->
     <div class="checkup-detail-overlay" id="checkupDetailOverlay">
         <div class="checkup-detail-page">
             <div class="checkup-detail-header">
                 <span class="checkup-detail-back" onclick="closeCheckupDetailSheet()">‹ 返回</span>
-                <span id="checkupDetailTitle">产检详情</span>
+                <span id="checkupDetailTitle">详情</span>
                 <span style="width:48px;"></span>
             </div>
             <div class="checkup-detail-body" id="checkupDetailBody"></div>
@@ -500,6 +566,40 @@
     </div>
 
     <script>
+        // ================= 厦门市早孕建卡机构数据 =================
+        const earlyCardOrgList = [
+            // 思明区
+            { district: "思明区", name: "思明区妇幼保健院", address: "思明区前埔东路26号", phone: "0592-5906300", img: true },
+            { district: "思明区", name: "开元街道社区卫生服务中心", address: "思明区白鹤山路3号", phone: "0592-2052319", img: true },
+            { district: "思明区", name: "鹭江街道社区卫生服务中心", address: "思明区幸福路3-5号", phone: "0592-2972220", img: true },
+            { district: "思明区", name: "梧村街道社区卫生服务中心", address: "思明区文屏路6号四楼", phone: "0592-5886275", img: true },
+            { district: "思明区", name: "筼筜街道社区卫生服务中心", address: "松柏点：思明区莲岳路179号；仙岳点：思明区仙岳路468号", phone: "松柏点：0592-5339980；仙岳点：0592-5125531", img: true },
+            { district: "思明区", name: "中华街道社区卫生服务中心", address: "思明区定安路60号", phone: "0592-2025072", img: true },
+            { district: "思明区", name: "厦港街道社区卫生服务中心", address: "思明区蜂巢山路3号", phone: "0592-2098720", img: true },
+
+            // 湖里区
+            { district: "湖里区", name: "金山街道社区卫生服务中心", address: "湖里区金山街道后坑后社389号（BRT金山站旁）", phone: "0592-5583623", img: true },
+            { district: "湖里区", name: "禾山街道社区卫生服务中心", address: "湖里区枋湖南路185号", phone: "0592-5799767", img: true },
+            { district: "湖里区", name: "江头街道社区卫生服务中心", address: "湖里区台湾街331号", phone: "0592-5580196", img: true },
+            { district: "湖里区", name: "殿前街道社区卫生服务中心", address: "湖里区高殿路9号", phone: "0592-6030336", img: true },
+            { district: "湖里区", name: "湖里街道社区卫生服务中心", address: "湖里区海天路53号", phone: "0592-2619670", img: true },
+
+            // 海沧区
+            { district: "海沧区", name: "嵩屿街道社区卫生服务中心", address: "海沧区嵩屿南二路118号", phone: "0592-6080297", img: true },
+            { district: "海沧区", name: "海沧街道石塘社区卫生服务中心", address: "海沧区兴港一里198号", phone: "0592-6059668", img: true },
+            { district: "海沧区", name: "东孚街道社区卫生服务中心", address: "海沧区东孚大道3001号", phone: "0592-6315866", img: true },
+            { district: "海沧区", name: "新阳街道社区卫生服务中心", address: "海沧区新景西三路8号", phone: "0592-6534643", img: true },
+
+            // 集美区
+            { district: "集美区", name: "集美区妇幼保健院及辖区社区卫生服务中心", address: "厦门市集美区各街道社区卫生服务中心（以实际公布为准）", phone: "请通过“美丽厦门智慧健康”查询", img: true },
+
+            // 同安区
+            { district: "同安区", name: "同安区大同街道社区卫生服务中心", address: "同安区环城北路892号", phone: "0592-7213330", img: true },
+
+            // 翔安区
+            { district: "翔安区", name: "翔安区新民街道社区卫生服务中心", address: "翔安区新民街道门诊楼二楼203室", phone: "通过“美丽厦门智慧健康”查询", img: true }
+        ];
+
         const firstHospitalBaseData = {
             locationList: [
                 { title: "厦门医院位置指引", desc: "医院位于厦门市思明区镇海路55号。您可乘坐地铁1号线至中山公园站，或乘坐多路公交车至第一医院站下车。", img: true, video: false },
@@ -512,11 +612,7 @@
             ],
             scheduleList: [
                 { 
-                    title: "孕5~8周产检",
-                    week: "5~8周",
-                    shortName: "确认怀孕",
-                    badge: "建卡/早孕超声",
-                    stage: "early",
+                    title: "孕5~8周产检", week: "5~8周", shortName: "确认怀孕", badge: "建卡/早孕超声", stage: "early",
                     focusHTML: `
                         <p>本次检查主要目的是通过抽血或验尿来确认怀孕。同时，会安排一次B超检查，以确定是<span class="text-highlight">宫内活胎，并排除宫外孕</span>的风险。</p>
                         <p>此外，医生会在这时帮你推算出预产期，并借此机会全面了解你的基本情况，包括疾病史、遗传史和孕育史等。</p>
@@ -555,11 +651,7 @@
                     `
                 },
                 { 
-                    title: "孕9~13周产检",
-                    week: "11~13周",
-                    shortName: "NT检查",
-                    badge: "需预约",
-                    stage: "early",
+                    title: "孕9~13周产检", week: "11~13周", shortName: "NT检查", badge: "需预约", stage: "early",
                     focusHTML: `
                         <p>这一次产检项目繁多，相当于开启孕期之旅的<span class="text-highlight">全面大排查</span>。不仅要抽多管血进行各项筛查，还要完成<span class="text-highlight">建档、NT检查和早期唐筛</span>等重头戏。因为需要空腹，建议您尽早到医院哦~</p>
                     `,
@@ -618,11 +710,7 @@
                     `
                 },
                 { 
-                    title: "孕14~19周产检",
-                    week: "16~20周",
-                    shortName: "唐氏筛查",
-                    badge: "定期复查",
-                    stage: "mid",
+                    title: "孕14~19周产检", week: "16~20周", shortName: "唐氏筛查", badge: "定期复查", stage: "mid",
                     focusHTML: `
                         <p>本次产检是在孕早期筛查的基础上，进一步排除诸如唐氏综合征等<span class="text-highlight">胎儿染色体异常</span>的情况，需要空腹抽血做中期唐筛。</p>
                         <p>如果结果为高风险，或有其他异常情况，则需要进一步做无创DNA或羊水穿刺，<span class="text-highlight">这两项均为自费，无法报销</span>。</p>
@@ -667,11 +755,7 @@
                     `
                 },
                 { 
-                    title: "孕20~24周产检",
-                    week: "20~24周",
-                    shortName: "糖氏筛查 / 大排畸",
-                    badge: "空腹",
-                    stage: "mid",
+                    title: "孕20~24周产检", week: "20~24周", shortName: "糖氏筛查 / 大排畸", badge: "空腹", stage: "mid",
                     focusHTML: `
                         <p>这次产检最重要的一项检查就是<span class="text-highlight">胎儿系统超声检查</span>，也就是我们所说的“大排畸”。大排畸非常考验胎宝宝的配合度，所以准妈妈要做好不是“一把过”的准备，<span class="text-highlight">这很正常</span>，不要太焦虑哦~</p>
                     `,
@@ -710,11 +794,7 @@
                     `
                 },
                 { 
-                    title: "孕25~28周产检",
-                    week: "24~28周",
-                    shortName: "超声评估 / 糖耐",
-                    badge: "空腹",
-                    stage: "mid",
+                    title: "孕25~28周产检", week: "24~28周", shortName: "超声评估 / 糖耐", badge: "空腹", stage: "mid",
                     focusHTML: `
                         <p>这次产检的重点就是通过做<span class="text-highlight">糖耐量试验（75g OGTT）</span>来排除准妈妈是否患有妊娠期糖尿病，也就是大家常说的“喝糖水”的检查。<span class="text-highlight">妊娠期糖尿病</span>对准妈妈和胎宝宝的健康都有不利影响，大家要重视这项检查哦~</p>
                     `,
@@ -751,11 +831,7 @@
                     `
                 },
                 { 
-                    title: "孕29~31周产检",
-                    week: "29~32周",
-                    shortName: "小排畸超声",
-                    badge: "定期复查",
-                    stage: "late",
+                    title: "孕29~31周产检", week: "29~32周", shortName: "小排畸超声", badge: "定期复查", stage: "late",
                     focusHTML: `
                         <p>这次产检的重点项目就是大家说的“小排畸”，其实就是在<span class="text-highlight">大排畸</span>的基础上，进一步通过超声筛查胎儿畸形的情况，可以理解为是孕中期<span class="text-highlight">大排畸检查的复查项目</span>。</p>
                         <p>除此之外，准妈妈从28周之后要开始<span class="text-highlight">规律地数胎动</span>喽，医生会在产检时询问胎宝宝的胎动情况哦。</p>
@@ -790,11 +866,7 @@
                     `
                 },
                 { 
-                    title: "孕32~33周产检",
-                    week: "32~33周",
-                    shortName: "胆汁酸检测",
-                    badge: "空腹",
-                    stage: "late",
+                    title: "孕32~33周产检", week: "32~33周", shortName: "胆汁酸检测", badge: "空腹", stage: "late",
                     focusHTML: `
                         <p>这次产检没有需要做超声的项目，主要是抽血检查一些项目，比如复查肝功能，还会进行血清胆汁酸的检测，目的是筛查<span class="text-highlight">妊娠期肝内胆汁淤积症</span>。</p>
                         <p>医生也会格外关注准妈妈的血压，进一步排除<span class="text-highlight">妊娠期高血压疾病</span>。</p>
@@ -835,11 +907,7 @@
                     `
                 },
                 { 
-                    title: "孕34~35周产检",
-                    week: "34~35周",
-                    shortName: "胎心监护",
-                    badge: "开始NST",
-                    stage: "late",
+                    title: "孕34~35周产检", week: "34~35周", shortName: "胎心监护", badge: "开始NST", stage: "late",
                     focusHTML: `
                         <p>从这次产检开始，之后每次都需要进行胎心监护，目的是为了监控胎儿在宫内的状态，<span class="text-highlight">预防宫内缺氧</span>。如果准妈妈怀着双胎或存在妊娠期并发症，则可能需要从<span class="text-highlight">孕32周开始</span>进行胎心监护。</p>
                     `,
@@ -872,11 +940,7 @@
                     `
                 },
                 { 
-                    title: "孕36周产检",
-                    week: "36周",
-                    shortName: "GBS筛查",
-                    badge: "胎心监护",
-                    stage: "late",
+                    title: "孕36周产检", week: "36周", shortName: "GBS筛查", badge: "胎心监护", stage: "late",
                     focusHTML: `
                         <p>这次产检会对准妈妈进行全面的评估，还会做B族链球菌筛查（GBS筛查）。从这周开始胎儿最先进入骨盆的部分就不会改变了，也就是说<span class="text-highlight">胎位基本就固定了</span>。</p>
                         <p>如果胎宝宝不是头位，而是臀位或横位，可能就需要行外倒转，必要时选择剖宫产了。</p>
@@ -917,11 +981,7 @@
                     `
                 },
                 { 
-                    title: "孕37周产检",
-                    week: "37周",
-                    shortName: "产科B超",
-                    badge: "足月",
-                    stage: "late",
+                    title: "孕37周产检", week: "37周", shortName: "产科B超", badge: "足月", stage: "late",
                     focusHTML: `
                         <p>这周开始胎宝宝就<span class="text-highlight">已经足月了</span>，准妈妈要有随时发动的心理准备哦~本次产检需要做产科B超，<span class="text-highlight">再次核实胎位</span>，依旧要做电子胎心监护。</p>
                     `,
@@ -962,11 +1022,7 @@
                     `
                 },
                 { 
-                    title: "孕38周产检",
-                    week: "38周",
-                    shortName: "入盆评估",
-                    badge: "每周一次",
-                    stage: "late",
+                    title: "孕38周产检", week: "38周", shortName: "入盆评估", badge: "每周一次", stage: "late",
                     focusHTML: `
                         <p>距离预产期越来越近了，胎盘也快要光荣“退休”了，功能会逐渐下降，所以这段时间准妈妈要比之前<span class="text-highlight">更密切地数胎动</span>哦，一旦胎动出现异常，要立刻就医。</p>
                         <p>本次产检仍要做产科B超和胎心监护，医生会评估胎儿的入盆情况，头盆是否相称，进而<span class="text-highlight">选择分娩方式</span>。</p>
@@ -1057,6 +1113,7 @@
         };
 
         let currentHospitalData = null;
+        let currentDistrictFilter = "全部";
 
         const openMenuBtn = document.getElementById('openMenu');
         const closeMenuBtn = document.getElementById('closeMenu');
@@ -1129,7 +1186,51 @@
             if (panel) panel.classList.toggle('collapsed');
         };
 
-        // 渲染首页（全流程指南采用图1浅蓝头部+圆点节点+浅蓝描边卡片样式）
+        // 渲染早孕建卡机构卡片网格
+        function renderCardOrgGrid(district) {
+            const grid = document.getElementById('orgGrid');
+            if (!grid) return;
+            const list = district === '全部'
+                ? earlyCardOrgList
+                : earlyCardOrgList.filter(item => item.district === district);
+
+            if (list.length === 0) {
+                grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#8aa0b5; padding:20px 0; font-size:14px;">该区划暂无建卡机构数据</p>`;
+                return;
+            }
+
+            grid.innerHTML = list.map((org) => {
+                const globalIdx = earlyCardOrgList.indexOf(org);
+                return `
+                    <div class="org-card" onclick="openOrgDetailSheet(${globalIdx})">
+                        <span class="org-card-top-line"></span>
+                        <div>
+                            <div class="org-card-title-row">
+                                <span class="org-pin-icon">📍</span>
+                                <span class="org-card-name">${org.name}</span>
+                            </div>
+                            <span class="org-district-tag">区划：${org.district}</span>
+                            <div class="org-info-line">建卡地址：${org.address}</div>
+                            <div class="org-info-line">咨询电话：${org.phone}</div>
+                        </div>
+                        <div class="org-card-actions" onclick="event.stopPropagation()">
+                            <a class="org-action-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(org.name)}" target="_blank">◀ 导航</a>
+                            <a class="org-action-btn" href="tel:${org.phone.replace(/[^0-9]/g, '').slice(0, 12)}">拨打电话</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.filterCardOrgDistrict = function(district) {
+            currentDistrictFilter = district;
+            document.querySelectorAll('.district-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-district') === district);
+            });
+            renderCardOrgGrid(district);
+        };
+
+        // 渲染首页
         function renderHome() {
             currentHospitalData = null;
             currentHospitalName.innerText = "厦门医院-产科掌上导航";
@@ -1139,6 +1240,11 @@
             bannerSection.style.background = "";
             pageTitle.style.color = "#004b87";
             pageSubtitle.style.color = "#2b78b5";
+
+            const districts = ["全部", "思明区", "湖里区", "海沧区", "集美区", "同安区", "翔安区"];
+            const pillsHTML = districts.map(d => `
+                <div class="district-pill ${d === currentDistrictFilter ? 'active' : ''}" data-district="${d}" onclick="filterCardOrgDistrict('${d}')">${d}</div>
+            `).join('');
 
             const homeHTML = `
                 <div class="home-card" onclick="document.getElementById('openMenu').click()">
@@ -1258,7 +1364,7 @@
 
                         <div class="stage-accordion">
                             <div class="stage-header">
-                                <span>第四阶段：什么时候该去医院分娩</span>
+                                <span>第四阶段：什么时候该去医院生</span>
                                 <span class="arrow">›</span>
                             </div>
                             <div class="stage-content">
@@ -1298,8 +1404,24 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- 早孕建卡机构（单行横向滑动区划 + 点击过滤） -->
+                <div class="card-org-section">
+                    <div class="card-org-header">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-4h6v4"/>
+                            <path d="M9 11h1M14 11h1M9 15h1M14 15h1"/>
+                        </svg>
+                        <span class="card-org-header-title">早孕建卡机构</span>
+                    </div>
+                    <div class="district-filter-row">
+                        ${pillsHTML}
+                    </div>
+                    <div class="org-grid" id="orgGrid"></div>
+                </div>
             `;
             mainContent.innerHTML = homeHTML;
+            renderCardOrgGrid(currentDistrictFilter);
             applyFadeInAnimation();
             bindAccordionEvents();
         }
@@ -1355,6 +1477,39 @@
                 </div>
             `;
         }
+
+        window.openOrgDetailSheet = function(idx) {
+            const org = earlyCardOrgList[idx];
+            if (!org) return;
+            document.getElementById('checkupDetailTitle').innerText = "早孕建卡机构详情";
+            const imgHTML = `
+                <div class="img-placeholder" style="height:170px;">
+                    <div class="img-placeholder-icon">🏥</div>
+                    <div class="img-placeholder-text">${org.name} 实景/门头图片预留区</div>
+                </div>
+            `;
+            const phoneDigits = org.phone.replace(/[^0-9]/g, '').slice(0, 12);
+            document.getElementById('checkupDetailBody').innerHTML = `
+                <div class="org-detail-card">
+                    <div class="org-detail-name">📍 ${org.name}</div>
+                    <span class="org-district-tag">区划：${org.district}</span>
+                    <div class="org-detail-row" style="margin-top:10px;"><strong>建卡地址：</strong>${org.address}</div>
+                    <div class="org-detail-row"><strong>咨询电话：</strong>${org.phone}</div>
+                    ${imgHTML}
+                    <div class="org-detail-actions">
+                        <a class="org-detail-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(org.name)}" target="_blank">◀ 导航前往</a>
+                        <a class="org-detail-btn outline" href="tel:${phoneDigits}">拨打电话</a>
+                    </div>
+                </div>
+                <div class="org-detail-card" style="margin-bottom:0;">
+                    <div class="org-detail-name" style="font-size:16px;">📌 建卡温馨提示</div>
+                    <div class="org-detail-row">1. 建议孕6~12周尽早前往居住地所在区划的社区医院或妇幼保健院办理《孕产妇保健手册》（建小卡）。</div>
+                    <div class="org-detail-row">2. 携带资料一般包括：确认宫内早孕的B超单、夫妻双方身份证、户口本、结婚证、医保卡等（具体以各机构实际要求为准）。</div>
+                    <div class="org-detail-row" style="margin-bottom:0;">3. 前往前建议先拨打上方咨询电话确认办公时间及所需材料，避免跑空。</div>
+                </div>
+            `;
+            document.getElementById('checkupDetailOverlay').classList.add('open');
+        };
 
         window.openLocationDetailSheet = function(idx) {
             if (!currentHospitalData || !currentHospitalData.locationList[idx]) return;
