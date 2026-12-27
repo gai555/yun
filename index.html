@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>厦门医院-产科掌上导航</title>
+    <title>厦门· 产科掌上指南</title>
     <style>
         /* 基础重置 */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: "PingFang SC", "Microsoft YaHei", sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -291,7 +291,7 @@
     <div class="app-shell">
 
     <header class="header">
-        <div class="logo-area"><span id="currentHospitalName">厦门医院-产科掌上导航</span></div>
+        <div class="logo-area"><span id="currentHospitalName">厦门· 产科掌上指南</span></div>
         <div class="menu-btn" id="openMenu">☰</div>
     </header>
 
@@ -323,7 +323,7 @@
 
     <section class="banner" id="bannerSection">
         <div class="banner-content">
-            <h1 id="pageTitle">产科服务导航</h1>
+            <h1 id="pageTitle">产科服务指南</h1>
             <h2 id="pageSubtitle">产检流程 · 楼层指引 · 检查须知</h2>
         </div>
     </section>
@@ -378,12 +378,85 @@
             { district: "海沧区", name: "海沧街道石塘社区卫生服务中心", address: "海沧区兴港一里198号", phone: "0592-6059668", img: true },
             { district: "海沧区", name: "东孚街道社区卫生服务中心", address: "海沧区东孚大道3001号", phone: "0592-6315866", img: true },
             { district: "海沧区", name: "新阳街道社区卫生服务中心", address: "海沧区新景西三路8号", phone: "0592-6534643", img: true },
-            { district: "集美区", name: "集美区妇幼保健院及辖区社区卫生服务中心", address: "厦门市集美区各街道社区卫生服务中心（以实际公布为准）", phone: "请通过“美丽厦门智慧健康”查询", img: true },
+            { district: "集美区", name: "集美街道社区卫生服务中心", address: "集源路82号", phone: "0592-6105162", img: true },
             { district: "同安区", name: "同安区大同街道社区卫生服务中心", address: "同安区环城北路892号", phone: "0592-7213330", img: true },
-            { district: "翔安区", name: "翔安区新民街道社区卫生服务中心", address: "翔安区新民街道门诊楼二楼203室", phone: "通过“美丽厦门智慧健康”查询", img: true }
+            { district: "翔安区", name: "翔安区新民街道社区卫生服务中心", address: "翔安区新民街道门诊楼二楼203室", phone: "0592-7127735", img: true }
         ];
 
-        // ================= 第一医院彩超区位置指引（按图） =================
+        // ================= 第一医院厦门医院位置指引（按图1） =================
+        const firstHospitalXiamenGuide = {
+            type: 'xiamen-guide',
+            title: "第一医院位置指引",
+            subtitle: "总院地址 · 到院指引",
+            desc: "第一医院位于思明区镇海路55号。",
+            tip: "请按现场导视前往相应科室，就诊前核对就诊信息",
+            subItems: [
+                { title: "医院入口", desc: "入口导视 · 按科室方向前往", thumbText: "实拍照片" },
+                { title: "公交路线", desc: "第一医院站 | 3、8、12、19、32、86、96、99、123、139、659、857、951、959、D157 | 第一医院总部院区（进院接驳）", thumbText: "实拍照片" },
+                { title: "地铁路线", desc: "地铁1号线镇海路站2号口 | 步行约200米", thumbText: "实拍照片" },
+                { title: "科室导引", desc: "按就诊科室方向前往", thumbText: "实拍照片" }
+            ],
+            videoTitle: "指引视频",
+            videoDesc: "点击播放前往厦门医院线路视频",
+            footnote: "具体位置以医院当日现场指引为准"
+        };
+
+        // ================= 第一医院注射室位置指引（按图2） =================
+        const firstHospitalInjectionGuide = {
+            type: 'injection-guide',
+            title: "皮下注射室位置指引",
+            subtitle: "门诊注射 · 候诊指引",
+            desc: "皮下注射室位于6号病房楼急诊一楼。请按现场指引前往注射区域，核对叫号信息后候诊。",
+            tip: "请携带注射单、医保卡和就诊卡，过号需重新排队",
+            subItems: [
+                { title: "注射室", desc: "注射候诊 · 6号病房楼急诊一楼", thumbText: "实拍照片" },
+                { title: "取号窗口", desc: "现场取号 · 候诊排队", thumbText: "实拍照片" },
+                { title: "注射窗口", desc: "核单叫号 · 候次候诊", thumbText: "实拍照片" },
+                { title: "观察区域", desc: "注射后观察 · 如有不适及时告知医护人员", thumbText: "实拍照片" }
+            ],
+            videoTitle: "指引视频",
+            videoDesc: "点击播放前往注射室线路视频",
+            footnote: "具体位置以医院当日现场指引为准"
+        };
+
+        // ================= 第一医院采血区位置指引（按图3） =================
+        const firstHospitalBloodDrawGuide = {
+            type: 'blood-draw-guide',
+            title: "采血区位置指引",
+            subtitle: "采血检查 · 位置指引",
+            desc: "采血区位于B区门诊大厅一楼。",
+            tip: "请携带采血凭证、医保卡和就诊卡，按叫号顺序候诊",
+            subItems: [
+                { title: "采血区", desc: "采血检查 · B区门诊大厅一楼", thumbText: "实拍照片" },
+                { title: "取号窗口", desc: "现场取号 · 候诊排队", thumbText: "实拍照片" },
+                { title: "排号公告栏", desc: "查看叫号信息 · 按号候诊", thumbText: "实拍照片" },
+                { title: "等候区域", desc: "采血后按压 · 观察休息", thumbText: "实拍照片" }
+            ],
+            videoTitle: "指引视频",
+            videoDesc: "点击播放前往采血区线路视频",
+            footnote: "具体位置以医院当日现场指引为准"
+        };
+
+        // ================= 第一医院住院部位置指引（按图4） =================
+        const firstHospitalInpatientGuide = {
+            type: 'inpatient-guide',
+            title: "住院部位置指引",
+            subtitle: "住院办理 · 病区指引",
+            desc: "住院部位于1号病房楼6楼。",
+            tip: "请携带住院证、医保卡和就诊卡，按护士站指引办理",
+            subItems: [
+                { title: "住院部", desc: "住院病区 · 1号病房楼6楼", thumbText: "实拍照片" },
+                { title: "住院登记", desc: "办理入院 · 核对信息", thumbText: "实拍照片" },
+                { title: "护士站", desc: "病区咨询 · 护理评估", thumbText: "实拍照片" },
+                { title: "病房区域", desc: "按号入住 · 保持安静", thumbText: "实拍照片" },
+				{ title: "产房区", desc: "待产室、分娩室支持家属陪产", thumbText: "实拍照片" }
+            ],
+            videoTitle: "指引视频",
+            videoDesc: "点击播放前往住院部线路视频",
+            footnote: "具体位置以医院当日现场指引为准"
+        };
+
+        // ================= 第一医院彩超区位置指引 =================
         const firstHospitalColorUltrasoundGuide = {
             type: 'color-ultrasound',
             title: "彩超区位置指引",
@@ -392,16 +465,16 @@
             tip: "请按提示前往对应区域检查",
             fixText: "如内容有误，联系修正",
             subItems: [
-                { title: "彩超大厅", desc: "候诊大厅 · 门诊 A 区大楼 2 楼", thumbText: "大厅实拍照片" },
-                { title: "诊台预约取号处", desc: "取号点 · 超声检查接待", thumbText: "诊台实拍照片" },
-                { title: "彩超排号查看处", desc: "叫号大屏 · 候诊区入口处", thumbText: "排号屏幕实拍照片" }
+                { title: "彩超大厅", desc: "候诊大厅 · 门诊 A 区大楼 2 楼", thumbText: "实拍照片" },
+                { title: "诊台预约取号处", desc: "取号点 · 超声检查接待", thumbText: "实拍照片" },
+                { title: "彩超排号查看处", desc: "叫号大屏 · 候诊区入口处", thumbText: "实拍照片" }
             ],
             videoTitle: "指引视频",
             videoDesc: "点击播放前往彩超区路线讲解",
             footnote: "具体位置以医院当日现场指引为准"
         };
 
-        // ================= 第一医院产科区位置指引（按图1） =================
+        // ================= 第一医院产科区位置指引 =================
         const firstHospitalObstetricsGuide = {
             type: 'obstetrics-guide',
             title: "产科位置指引",
@@ -420,7 +493,7 @@
             footnote: "具体位置以医院当日现场指引为准"
         };
 
-        // ================= 第一医院停车场位置指引（按图2，已修正地名） =================
+        // ================= 第一医院停车场位置指引 =================
         const firstHospitalParkingGuide = {
             type: 'parking-guide',
             title: "停车场位置指引",
@@ -473,13 +546,13 @@
 
         const firstHospitalBaseData = {
             locationList: [
-                { title: "厦门医院位置指引", desc: "医院位于厦门市思明区镇海路55号。您可乘坐地铁1号线至中山公园站，或乘坐多路公交车至第一医院站下车。", img: true, video: false },
+                { title: "第一医院位置指引", desc: "厦门医院位于思明区镇海路55号。", img: true, video: true, xiamenGuide: true },
                 { title: "停车场位置指引", desc: "院车位较紧张，建议优先选择院内立体停车场；若已满，可就近停到鸿泉大厦、镇海大厦等周边停车场。", img: true, video: false, parkingGuide: true },
                 { title: "产科区位置指引", desc: "产科门诊位于门诊A区大楼2楼，出电梯外侧门左转2米右转直走到50米。就诊前先线上预约或是在产科导诊台预约取号，再按叫号顺序候诊。", img: true, video: true, obstetricsGuide: true },
                 { title: "彩超区位置指引", desc: "超声医学科（彩超区）位于门诊 A 区大楼 2 楼，出电梯左转直走就到。做大排畸、NT 等产科超声请前往超声检查接待取号处。", img: true, video: true, colorUltrasound: true },
-                { title: "采血区位置指引", desc: "门诊采血区位于门诊大楼2楼B区。请先在自助机取号，空腹抽血项目请尽量在上午10点前完成。", img: true, video: false },
-                { title: "住院部位置指引", desc: "产科住院部位于住院大楼6楼。办理入院请携带住院单、身份证、医保卡至住院部1楼出入院办理处。", img: true, video: false },
-                { title: "皮下注射位置指引", desc: "皮下注射（如低分子肝素等）请前往门诊大楼2楼注射室。请携带医生开具的处方及药品前往。", img: true, video: false }
+                { title: "采血区位置指引", desc: "采血区位于B区门诊大厅一楼。", img: true, video: true, bloodDrawGuide: true },
+                { title: "住院部位置指引", desc: "住院部位于1号病房楼6楼。", img: true, video: true, inpatientGuide: true },
+                { title: "皮下注射位置指引", desc: "注射室位于6号病房楼急诊一楼。请按现场指引前往注射区域，核对叫号信息后候诊。", img: true, video: true, injectionGuide: true }
             ],
             scheduleList: [
                 { title: "孕5~8周产检", week: "5~8周", shortName: "确认怀孕", badge: "建卡/早孕超声", stage: "early",
@@ -504,7 +577,7 @@
                 },
                 { title: "孕25~28周产检", week: "24~28周", shortName: "超声评估 / 糖耐", badge: "空腹", stage: "mid",
                   focusHTML: `<p>这次产检的重点就是通过做<span class="text-highlight">糖耐量试验（75g OGTT）</span>来排除准妈妈是否患有妊娠期糖尿病，也就是大家常说的“喝糖水”的检查。<span class="text-highlight">妊娠期糖尿病</span>对准妈妈和胎宝宝的健康都有不利影响，大家要重视这项检查哦~</p>`,
-                  prepareHTML: `<ul class="check-list"><li>糖耐检查前2周，准妈妈就尽量<span class="text-highlight">少吃或不吃一些高糖、油腻的食物了</span>，以免摄入过多影响糖耐结果的准确性。但也不需要在检查前几天就刻意一点儿含糖的食物都不吃，这样也是会影响结果的哦~</li><li>糖耐检查前要<span class="text-highlight">禁食禁水8-12小时</span>，准妈妈可以根据第二天抽血的时间往前倒推时间，也不要饿太久，不然有可能会低血糖的。</li><li>准妈妈可以带一些既能补充体力又能开胃的食物，做糖耐要喝糖水，喝完会很腻。</li><li>可以带个容量<span class="text-highlight">500ml的保温杯</span>，有的医院会提供75g糖粉，让准妈妈自己用300ml温水化开，也可以提前问下医院哦。</li></ul>`,
+                  prepareHTML: `<ul class="check-list"><li>糖耐检查前2周，准妈妈就尽量<span class="text-highlight">少吃或不吃一些高糖、油腻的食物了</span>，以免摄入过多影响糖耐结果的准确性。但也不需要在检查前几天就刻意一点儿含糖的食物都不吃，这样也是会影响结果的哦~</li><li>糖耐检查前要<span class="text-highlight">禁食禁水8-12小时</span>，准妈妈可以根据第二天抽血的时间往前倒推时间，也不要饿太久，不然有可能会低血糖的。</li><li>准妈妈可以带一些既能补充体力又能开胃的食物，做糖耐要喝糖水，喝完会很腻。</li><li>可以带个容量<span class="text-highlight">500ml的保温杯</span>，有的医院会提供75g糖粉，让准妈妈自己用300ml温水化开，也可以提前问下医院哦~</li></ul>`,
                   itemsHTML: `<div class="sub-item"><div class="sub-title">糖耐量试验</div><div class="checkup-content"><p>这是准妈妈在<span class="text-pink">孕24-28周</span>需要进行的一项常规产检项目，以此来筛查准妈妈是否存在妊娠期糖尿病。</p><p>准妈妈需要先抽取空腹静脉血，了解当前的血糖水平。然后准妈妈要在<span class="text-pink">5分钟内喝下75g葡萄糖液体</span>。在喝完糖水1小时和2小时后，再分别抽取静脉血测血糖，以此来观察血糖变化。</p><p>正常情况下，准妈妈的血糖值如下：</p><p>空腹血糖 < 5.1mmol/L；1小时血糖 < 10.0mmol/L；2小时血糖 < 8.5mmol/L。</p><p>一旦这三个数据<span class="text-pink">任何一个达到或超过以上标准</span>，那么则可以诊断准妈妈患上了妊娠期糖尿病，要根据具体的严重程度，遵医嘱进行治疗。</p></div></div><div class="sub-item"><div class="sub-title">常规检查</div><div class="checkup-content"><p><strong>血压：</strong>预防妊娠期高血压疾病或孕期异常低血压。</p><p><strong>体重：</strong>监测体重增长情况，防止孕期体重增长过快或过慢。</p><p><strong>宫高腹围：</strong>辅助判断胎儿大小和发育情况。</p><p><strong>胎心率：</strong>胎儿心脏搏动的频率，评估胎儿发育情况。</p><p><strong>血常规：</strong>判断是否贫血，或者存在感染等异常。</p><p><strong>尿常规：</strong>排除尿路感染，辅助排除妊娠期糖尿病或高血压。</p></div></div>`
                 },
                 { title: "孕29~31周产检", week: "29~32周", shortName: "小排畸超声", badge: "定期复查", stage: "late",
@@ -706,8 +779,8 @@
 
         function renderHome() {
             currentHospitalData = null;
-            currentHospitalName.innerText = "厦门医院-产科掌上导航";
-            pageTitle.innerText = "产科服务导航";
+            currentHospitalName.innerText = "厦门· 产科掌上指南";
+            pageTitle.innerText = "产科服务指南";
             pageSubtitle.innerText = "产检流程 · 楼层指引 · 检查须知";
             bannerSection.style.backgroundImage = "url('https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=800&h=400')";
             bannerSection.style.background = "";
@@ -764,7 +837,7 @@
                             <div class="stage-content"><div class="stage-content-inner"><p style="margin-bottom:8px;font-size:13px;color:#666;">* 表格可左右滑动查看完整内容</p><div class="table-responsive"><table class="schedule-table"><thead><tr><th>孕周</th><th>这次主要查什么</th><th>要留意</th></tr></thead><tbody><tr><td>6~13<sup>+6</sup> 周</td><td>建档、评估高危因素、血压体重 BMI、妇科检查、胎心、早孕超声</td><td>备查：NT (11~13<sup>+6</sup> 周)、早孕期唐筛、甲功、心电图、宫颈细胞学</td></tr><tr><td>14~19<sup>+6</sup> 周</td><td>看上次结果、量血压体重、宫高、胎心</td><td>无必查；备查 NIPT (12~22<sup>+6</sup> 周)、中唐 (15~20 周)、羊水穿刺 (16~22 周)</td></tr><tr><td>20~24 周</td><td><strong>胎儿系统超声 (大排畸)</strong>、血常规、尿常规</td><td>早产高危者加测宫颈长度</td></tr><tr><td>25~28 周</td><td><strong>75 g 糖耐 (OGTT)</strong>、血常规、尿常规</td><td>RH 阴性者复查抗 D 抗体</td></tr><tr><td>29~32 周</td><td>血压体重、宫高、胎心、胎位、产科超声、血尿常规</td><td>开始每天数胎动</td></tr><tr><td>33~36 周</td><td>血压体重、胎位、尿常规</td><td>备查：GBS 筛查 (35~37 周)、胆汁酸 (32~34 周)、34 周后 NST</td></tr><tr><td>37~41 周</td><td>每周 1 次：产科超声、NST (每周 1 次)、宫颈评分</td><td>满 41 周还没生，<strong>住院引产</strong></td></tr></tbody></table></div><div class="extra-info-box"><p>整个孕期一般做 <strong>5 次</strong>左右超声：早孕确认、11~13<sup>+6</sup> 周 NT、20~24 周大排畸、晚孕评估生长发育，必要时再加。</p><p><strong class="node-title">几个不能错过的 "硬节点"：</strong></p><ul class="stage-list-text"><li><strong>NT：</strong><span class="time-highlight">11~13<sup>+6</sup> 周</span>，过了这个窗口就测不了，只能改做其他筛查。</li><li><strong>唐氏筛查三条路：</strong>早唐 <span class="time-highlight">10~13<sup>+6</sup> 周</span>、中唐 <span class="time-highlight">15~20 周</span>、无创 DNA（NIPT）<span class="time-highlight">12~22<sup>+6</sup> 周</span>；高风险或高龄需要羊水穿刺（16~22 周）确诊。</li><li><strong>大排畸：</strong><span class="time-highlight">20~24 周</span>，是看结构畸形最主要的时机。</li><li><strong>糖耐：</strong><span class="time-highlight">24~28 周</span>，75 g OGTT 正常上限是空腹 5.1、1 小时 10.0、2 小时 8.5 mmol/L，任一项达到或超过就算妊娠期糖尿病。</li><li><strong>GBS 筛查：</strong><span class="time-highlight">35~37 周</span>，阳性的话分娩时需要用抗生素预防新生儿感染。</li></ul></div></div></div>
                         </div>
                         <div class="stage-accordion">
-                            <div class="stage-header"><span>第四阶段：什么时候该去医院生</span><span class="arrow">›</span></div>
+                            <div class="stage-header"><span>第四阶段：什么时间该去医院分娩</span><span class="arrow">›</span></div>
                             <div class="stage-content"><div class="stage-content-inner"><p><strong>先兆临产（准备阶段）：</strong>有三种表现：不规律宫缩（假临产，夜间多、清晨消）、胎儿下降感（上腹变轻松、能吃能喘）、见红（临产前 24~48 小时的少量血性分泌物，是比较可靠的信号）。</p><p><strong>真正临产（该去医院了）：</strong>标志是规律且逐渐增强的宫缩，每次持续 30 秒以上、间隔 5~6 分钟，同时伴宫颈管消失、宫口扩张、胎头下降。出现见红、破水或 5~6 分钟一次的规律宫缩，就该去医院待产。</p><p><strong>破水怎么办：</strong>破水要平躺、垫高臀部、马上走，不要站着走动或洗澡，目的是防止脐带脱垂。</p><p><strong>产程分三段：</strong>第一产程从规律宫缩到宫口开全（初产妇约 11~12 小时），第二产程从宫口开全到胎儿娩出（1~2 小时），第三产程胎盘娩出（5~15 分钟，不超过 30 分钟）。</p><div class="danger-box"><strong>🚨 紧急就医指标（不用等规律宫缩，直接急诊）：</strong><ul class="stage-list-text" style="margin-bottom:0;"><li>阴道流血量达到或超过平时月经量</li><li>持续腹痛不缓解</li><li>头痛眼花视物模糊</li><li>胎动明显减少或消失</li><li>破水后羊水呈黄绿色</li></ul></div></div></div>
                         </div>
                         <div class="stage-accordion">
@@ -802,6 +875,9 @@
 
         function getShortDesc(desc) {
             if (!desc) return '';
+            if (desc.includes('1号病房楼6楼')) return '1号病房楼 6楼';
+            if (desc.includes('6号病房楼急诊一楼')) return '6号病房楼 急诊1楼';
+            if (desc.includes('B区门诊大厅一楼')) return 'B区门诊大厅 1楼';
             if (desc.includes('3楼')) return '门诊大楼 3楼';
             if (desc.includes('2楼')) return '门诊大楼 2楼';
             if (desc.includes('6楼')) return '住院大楼 6楼';
@@ -864,93 +940,77 @@
             document.getElementById('checkupDetailOverlay').classList.add('open');
         };
 
-        // ===== 位置详情（彩超、产科、停车场三套增强） =====
+        // ===== 通用增强型位置详情渲染（厦门医院/注射室/采血/住院部/彩超/产科） =====
+        function renderEnhancedGuideSheet(g, options) {
+            options = options || {};
+            document.getElementById('locationDetailTitle').innerText = g.title;
+            const fixBtnHTML = g.fixText ? `<div class="gl-fix-btn" onclick="alert('如内容有误，请到医院服务台或导航员处反馈修正。')">${g.fixText}</div>` : '';
+            const navBtnHTML = options.navKeyword ? `<a class="gl-parking-nav-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(options.navKeyword)}" target="_blank">📍 导航</a>` : '';
+            const subHTML = g.subItems.map((s) => `
+                <div class="gl-sub-item" onclick="openSimpleImageSheet('${s.title}', '${s.thumbText}')">
+                    <div class="gl-sub-left">
+                        <div class="gl-sub-title">📍 ${s.title}</div>
+                        <div class="gl-sub-desc">${s.desc}</div>
+                    </div>
+                    <div class="gl-sub-thumb">
+                        <span class="thumb-icon">📷</span>
+                        <span>${s.thumbText}</span>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('locationDetailBody').innerHTML = `
+                <div class="gl-soft-card">
+                    <div class="gl-loc">位置信息</div>
+                    <div class="gl-text">${g.desc}</div>
+                    <div class="gl-tip">${g.tip}</div>
+                    ${fixBtnHTML}
+                    ${navBtnHTML}
+                </div>
+                <div class="gl-sub-list">${subHTML}</div>
+                <div class="gl-video-card" onclick="openSimpleVideoSheet('${g.videoTitle}', '${g.videoDesc}')">
+                    <div>
+                        <div class="gl-video-title">🎬 ${g.videoTitle}</div>
+                        <div class="gl-video-desc">${g.videoDesc}</div>
+                    </div>
+                    <div class="gl-video-play">▶</div>
+                </div>
+                <div class="gl-footnote">${g.footnote}</div>
+            `;
+            document.getElementById('locationDetailOverlay').classList.add('open');
+        }
+
+        // ===== 位置详情（厦门医院、注射室、采血、住院部、彩超、产科、停车场） =====
         window.openLocationDetailSheet = function(idx) {
             if (!currentHospitalData || !currentHospitalData.locationList[idx]) return;
             const item = currentHospitalData.locationList[idx];
 
-            // 彩超区
+            if (item.xiamenGuide) {
+                renderEnhancedGuideSheet(firstHospitalXiamenGuide, { navKeyword: "厦门大学附属第一医院" });
+                return;
+            }
+            if (item.injectionGuide) {
+                renderEnhancedGuideSheet(firstHospitalInjectionGuide);
+                return;
+            }
+            if (item.bloodDrawGuide) {
+                renderEnhancedGuideSheet(firstHospitalBloodDrawGuide);
+                return;
+            }
+            if (item.inpatientGuide) {
+                renderEnhancedGuideSheet(firstHospitalInpatientGuide);
+                return;
+            }
             if (item.colorUltrasound) {
-                const g = firstHospitalColorUltrasoundGuide;
-                document.getElementById('locationDetailTitle').innerText = g.title;
-
-                const subHTML = g.subItems.map((s) => `
-                    <div class="gl-sub-item" onclick="openSimpleImageSheet('${s.title}', '${s.thumbText}')">
-                        <div class="gl-sub-left">
-                            <div class="gl-sub-title">📍 ${s.title}</div>
-                            <div class="gl-sub-desc">${s.desc}</div>
-                        </div>
-                        <div class="gl-sub-thumb">
-                            <span class="thumb-icon">📷</span>
-                            <span>${s.thumbText}</span>
-                        </div>
-                    </div>
-                `).join('');
-
-                document.getElementById('locationDetailBody').innerHTML = `
-                    <div class="gl-soft-card">
-                        <div class="gl-loc">位置信息</div>
-                        <div class="gl-text">${g.desc}</div>
-                        <div class="gl-tip">${g.tip}</div>
-                        <div class="gl-fix-btn" onclick="alert('如内容有误，请到医院服务台或导航员处反馈修正。')">${g.fixText}</div>
-                    </div>
-                    <div class="gl-sub-list">${subHTML}</div>
-                    <div class="gl-video-card" onclick="openSimpleVideoSheet('${g.videoTitle}', '${g.videoDesc}')">
-                        <div>
-                            <div class="gl-video-title">📍 ${g.videoTitle}</div>
-                            <div class="gl-video-desc">${g.videoDesc}</div>
-                        </div>
-                        <div class="gl-video-play">▶</div>
-                    </div>
-                    <div class="gl-footnote">${g.footnote}</div>
-                `;
-                document.getElementById('locationDetailOverlay').classList.add('open');
+                renderEnhancedGuideSheet(firstHospitalColorUltrasoundGuide);
                 return;
             }
-
-            // 产科区
             if (item.obstetricsGuide) {
-                const g = firstHospitalObstetricsGuide;
-                document.getElementById('locationDetailTitle').innerText = g.title;
-
-                const subHTML = g.subItems.map((s) => `
-                    <div class="gl-sub-item" onclick="openSimpleImageSheet('${s.title}', '${s.thumbText}')">
-                        <div class="gl-sub-left">
-                            <div class="gl-sub-title">📍 ${s.title}</div>
-                            <div class="gl-sub-desc">${s.desc}</div>
-                        </div>
-                        <div class="gl-sub-thumb">
-                            <span class="thumb-icon">📷</span>
-                            <span>${s.thumbText}</span>
-                        </div>
-                    </div>
-                `).join('');
-
-                document.getElementById('locationDetailBody').innerHTML = `
-                    <div class="gl-soft-card">
-                        <div class="gl-loc">位置信息</div>
-                        <div class="gl-text">${g.desc}</div>
-                        <div class="gl-tip">${g.tip}</div>
-                    </div>
-                    <div class="gl-sub-list">${subHTML}</div>
-                    <div class="gl-video-card" onclick="openSimpleVideoSheet('${g.videoTitle}', '${g.videoDesc}')">
-                        <div>
-                            <div class="gl-video-title">🎬 ${g.videoTitle}</div>
-                            <div class="gl-video-desc">${g.videoDesc}</div>
-                        </div>
-                        <div class="gl-video-play">▶</div>
-                    </div>
-                    <div class="gl-footnote">${g.footnote}</div>
-                `;
-                document.getElementById('locationDetailOverlay').classList.add('open');
+                renderEnhancedGuideSheet(firstHospitalObstetricsGuide);
                 return;
             }
-
-            // 停车场
             if (item.parkingGuide) {
                 const g = firstHospitalParkingGuide;
                 document.getElementById('locationDetailTitle').innerText = g.title;
-
                 const lotsHTML = g.lots.map((lot) => `
                     <div class="gl-parking-card">
                         <div class="gl-parking-head">
@@ -964,7 +1024,6 @@
                         <a class="gl-parking-nav-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(lot.name)}" target="_blank">📍 导航</a>
                     </div>
                 `).join('');
-
                 document.getElementById('locationDetailBody').innerHTML = `
                     <div class="gl-soft-card">
                         <div class="gl-loc">${g.title}</div>
@@ -1192,16 +1251,14 @@
                 e.preventDefault();
                 navLinks.forEach(l => l.classList.remove('active'));
                 this.classList.add('active');
-                const pageType = this.getAttribute('data-page');
-                if (pageType === 'home') {
-                    pageTitle.style.color = "#004b87";
-                    pageSubtitle.style.color = "#2b78b5";
-                    renderHome();
-                } else if (pageType === 'hospital') {
-                    const selectedHospital = this.getAttribute('data-hospital');
-                    renderHospital(selectedHospital);
-                }
+                const page = this.getAttribute('data-page');
+                const hospital = this.getAttribute('data-hospital');
                 closeDrawer();
+                if (page === 'home') {
+                    renderHome();
+                } else if (hospital) {
+                    renderHospital(hospital);
+                }
             });
         });
 
