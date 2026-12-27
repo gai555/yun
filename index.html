@@ -946,8 +946,10 @@
             document.getElementById('locationDetailTitle').innerText = g.title;
             const fixBtnHTML = g.fixText ? `<div class="gl-fix-btn" onclick="alert('如内容有误，请到医院服务台或导航员处反馈修正。')">${g.fixText}</div>` : '';
             const navBtnHTML = options.navKeyword ? `<a class="gl-parking-nav-btn" href="https://uri.amap.com/search?keyword=${encodeURIComponent(options.navKeyword)}" target="_blank">📍 导航</a>` : '';
+            
+            // 修改点：实拍照片点击跳转小红书链接
             const subHTML = g.subItems.map((s) => `
-                <div class="gl-sub-item" onclick="openSimpleImageSheet('${s.title}', '${s.thumbText}')">
+                <div class="gl-sub-item" onclick="window.location.href='https://xhslink.com/o/2zRPCGgq8D9'">
                     <div class="gl-sub-left">
                         <div class="gl-sub-title">📍 ${s.title}</div>
                         <div class="gl-sub-desc">${s.desc}</div>
@@ -958,6 +960,7 @@
                     </div>
                 </div>
             `).join('');
+            
             document.getElementById('locationDetailBody').innerHTML = `
                 <div class="gl-soft-card">
                     <div class="gl-loc">位置信息</div>
