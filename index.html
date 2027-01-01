@@ -89,6 +89,10 @@
         .stage-header { padding: 15px 16px; font-size: 16px; color: #1a2b3c; font-weight: 700; background: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
         .stage-header .arrow { font-size: 16px; color: #9cc3e4; transition: transform 0.3s ease; font-weight: 400; }
         .stage-accordion.active .stage-header .arrow { transform: rotate(90deg); color: #1e78b8; }
+        .stage-accordion-link .stage-header { cursor: pointer; }
+        .stage-accordion-link .stage-header .arrow { color: #1e78b8; font-size: 18px; font-weight: 700; }
+        .stage-accordion-link .stage-header:active { background: #eef7ff; }
+        .stage-accordion-link .stage-header:hover { background: #f8fcff; }
         .stage-accordion.active .stage-header { color: #0b4f84; border-bottom: 1px solid #e6f1fa; background: #f8fcff; }
         .stage-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; background: #fff; }
         .stage-accordion.active .stage-content { max-height: 10000px; }
@@ -839,8 +843,8 @@
                             <div class="stage-header"><span>第一阶段：孕前 3 个月 · 备孕</span><span class="arrow">›</span></div>
                             <div class="stage-content"><div class="stage-content-inner"><ul class="stage-list-text"><li>主要是查隐患、补叶酸、调药物。</li><li>基础检查包括血常规、尿常规、血型（ABO+Rh）、肝肾功能、空腹血糖、乙肝表面抗原、梅毒、HIV。</li><li>叶酸从孕前开始补 0.4~0.8 mg/d，至少吃到孕 3 个月；长期服药的（降压、降糖、抗癫痫、抗凝等）要先找医生换成孕期能用的方案，不要自己停。</li></ul></div></div>
                         </div>
-                        <div class="stage-accordion">
-                            <div class="stage-header"><span>第二阶段：孕 6~13<sup>+6</sup> 周，首次产检＋建档</span><span class="arrow">›</span></div>
+                        <div class="stage-accordion stage-accordion-link">
+                            <div class="stage-header"><span>第二阶段：孕 6~13<sup>+6</sup> 周，首次产检＋建档</span><span class="arrow">↗</span></div>
                             <div class="stage-content"><div class="stage-content-inner"><p><strong>确认怀孕与推算：</strong>先用验孕棒或抽血确认，再做早孕 B 超，明确是不是宫内孕、有没有胎心、胎儿个数和孕周。预产期按末次月经推算（月份减 3 或加 9，日期加 7）；月经不准或记不清的，以早孕 B 超的头臀长来校正，两者相差超过 5 天就以 B 超为准。</p><p><strong>建档须知：</strong>建档不要晚于孕 12 周，去社区或妇幼保健机构办《母子健康手册》，同时做妊娠风险筛查，按绿、黄、橙、红、紫五色分级管理，这个颜色决定了后面在哪级医院产检和分娩。</p><p><strong>必查项目：</strong>血常规、尿常规、血型、空腹血糖、肝肾功能、乙肝表面抗原、梅毒和 HIV 筛查、地贫筛查（重点地区）、早孕超声。</p></div></div>
                         </div>
                         <div class="stage-accordion">
@@ -1253,6 +1257,10 @@
                 header.onclick = function(e) {
                     e.stopPropagation();
                     const item = this.parentElement;
+                    if (item.classList.contains('stage-accordion-link')) {
+                        window.location.href = encodeURI('jkzn_270101v1.html');
+                        return;
+                    }
                     const allStages = document.querySelectorAll('.stage-accordion');
                     allStages.forEach(stage => { if (stage !== item) stage.classList.remove('active'); });
                     item.classList.toggle('active');

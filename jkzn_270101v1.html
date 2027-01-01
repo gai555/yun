@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>建卡指南 · 厦门孕产妇社区建卡流程与机构</title>
+<meta name="description" content="厦门孕产妇社区建卡（母子健康手册）办理流程、材料清单、免费项目，以及思明区早孕建卡机构名单。">
+<meta name="color-scheme" content="light dark">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#F4F7F4;
+    --surface:#FFFFFF;
+    --surface-2:#F7FAF8;
+    --ink:#15231E;
+    --ink-2:#35493F;
+    --muted:#5E7368;
+    --line:#DCE7E1;
+    --line-2:#E9F0EC;
+    --brand:#1E6B58;
+    --brand-2:#2E8B74;
+    --brand-ink:#0F3F32;
+    --brand-soft:#E2F1EB;
+    --brand-softer:#F0F8F4;
+    --accent:#DE7A5D;
+    --accent-soft:#FBEDE7;
+    --on-brand:#FFFFFF;
+    --shadow-sm:0 2px 8px rgba(17,54,42,.05);
+    --shadow:0 14px 40px rgba(17,54,42,.08);
+    --shadow-btn:0 10px 22px rgba(30,107,88,.22);
+    --nav-bg:rgba(244,247,244,.82);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0D1512;
+      --surface:#16221D;
+      --surface-2:#1B2A24;
+      --ink:#EAF3EE;
+      --ink-2:#C4D4CC;
+      --muted:#93A89E;
+      --line:#273830;
+      --line-2:#1F2E27;
+      --brand:#63B79F;
+      --brand-2:#7CC9B2;
+      --brand-ink:#B7E6D6;
+      --brand-soft:#1A332B;
+      --brand-softer:#14261F;
+      --accent:#F09076;
+      --accent-soft:#33211C;
+      --on-brand:#0B1F19;
+      --shadow-sm:0 2px 8px rgba(0,0,0,.25);
+      --shadow:0 16px 44px rgba(0,0,0,.38);
+      --shadow-btn:0 10px 22px rgba(0,0,0,.45);
+      --nav-bg:rgba(13,21,18,.8);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    font-family:"Inter","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 620px at 88% -8%, var(--brand-soft), transparent 62%),
+      radial-gradient(720px 520px at -8% 16%, var(--accent-soft), transparent 58%),
+      var(--bg);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin-top:0;text-wrap:balance;}
+  h1,h2,h3{text-wrap:balance;}
+  a{color:inherit;}
+  svg{display:block;}
+  .wrap{width:min(1120px, calc(100% - 40px));margin-inline:auto;}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--nav-bg);
+    -webkit-backdrop-filter:saturate(140%) blur(14px);
+    backdrop-filter:saturate(140%) blur(14px);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease;
+  }
+  .nav.scrolled{border-bottom-color:var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:22px;height:68px;}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;color:var(--ink);letter-spacing:.01em;font-size:15px;white-space:nowrap;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+    background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow-btn);
+  }
+  .brand-mark svg{width:18px;height:18px;}
+  .nav-links{display:flex;gap:4px;}
+  .nav-links a{
+    text-decoration:none;font-size:14px;color:var(--ink-2);
+    padding:8px 14px;border-radius:999px;transition:background .2s,color .2s;
+  }
+  .nav-links a:hover{background:var(--brand-soft);color:var(--brand-ink);}
+  .nav-actions{display:flex;align-items:center;gap:10px;}
+
+  .btn-ghost{
+    -webkit-appearance:none;appearance:none;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line);background:var(--surface);
+    color:var(--ink-2);font:inherit;font-size:13px;font-weight:600;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:border-color .2s,color .2s,background .2s,transform .2s;
+  }
+  .btn-ghost:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-softer);}
+  .btn-ghost svg{width:16px;height:16px;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:clamp(46px,6.5vw,84px) 0 clamp(36px,5vw,64px);}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:40px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;margin:0;
+    font-size:12.5px;font-weight:700;letter-spacing:.14em;
+    color:var(--brand);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor;opacity:.75;}
+  .hero h1{
+    margin:18px 0 20px;
+    font-size:clamp(2.35rem,5vw,3.55rem);
+    line-height:1.12;letter-spacing:-.02em;font-weight:800;
+    color:var(--ink);
+  }
+  .hl{
+    color:var(--brand);
+    background-image:linear-gradient(transparent 68%, var(--brand-soft) 68%, var(--brand-soft) 93%, transparent 93%);
+    background-repeat:no-repeat;
+    padding:0 .06em;
+  }
+  .lede{margin:0 0 24px;max-width:33em;font-size:16.5px;line-height:1.85;color:var(--ink-2);}
+  .facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0 0 6px;}
+  .facts li{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 13px;border-radius:999px;
+    background:var(--surface);border:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);box-shadow:var(--shadow-sm);
+  }
+  .facts li svg{width:15px;height:15px;color:var(--brand);flex:0 0 auto;}
+  .facts li b{color:var(--ink);font-weight:700;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:999px;
+    background:var(--brand);color:var(--on-brand);
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:var(--shadow-btn);
+    transition:transform .2s,filter .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.06);}
+  .btn-primary svg{width:16px;height:16px;}
+  .hero-cta .btn-ghost{padding:12px 20px;font-size:14.5px;}
+
+  .hero-art{position:relative;padding:10px;display:flex;justify-content:center;}
+  .hero-art > svg{width:min(100%,420px);height:auto;}
+  .float{
+    position:absolute;display:inline-flex;align-items:center;gap:8px;
+    padding:9px 13px;border-radius:14px;white-space:nowrap;
+    background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);
+    font-size:12.5px;font-weight:700;color:var(--ink);
+  }
+  .float.one{top:8%;left:0;transform:rotate(-3deg);}
+  .float.two{bottom:7%;right:0;transform:rotate(2deg);}
+  .float i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:0 0 auto;}
+  .float svg{width:15px;height:15px;color:var(--brand);flex:0 0 auto;}
+
+  @keyframes rise{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+  .hero-copy > *{animation:rise .75s cubic-bezier(.22,.61,.36,1) both;}
+  .hero-copy > .eyebrow{animation-delay:.04s;}
+  .hero-copy > h1{animation-delay:.1s;}
+  .hero-copy > .lede{animation-delay:.18s;}
+  .hero-copy > .facts{animation-delay:.26s;}
+  .hero-copy > .hero-cta{animation-delay:.34s;}
+  .hero-art{animation:rise .95s .24s cubic-bezier(.22,.61,.36,1) both;}
+
+  /* ---------- sections ---------- */
+  .section{padding:clamp(40px,5.5vw,68px) 0;}
+  section[id]{scroll-margin-top:84px;}
+  .sec-head{max-width:720px;margin-bottom:34px;}
+  .sec-head h2{
+    margin:14px 0 12px;
+    font-size:clamp(1.6rem,3.1vw,2.15rem);
+    line-height:1.28;letter-spacing:-.015em;font-weight:800;color:var(--ink);
+  }
+  .sec-head p:last-child{margin:0;font-size:15.5px;line-height:1.8;color:var(--muted);}
+
+  /* ---------- steps ---------- */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;}
+  .step{position:relative;padding-top:4px;}
+  .step:not(:last-child)::after{
+    content:"";position:absolute;top:27px;left:50px;right:-20px;height:2px;
+    background:linear-gradient(90deg,var(--brand-2),var(--line));opacity:.55;
+  }
+  .dot{
+    position:relative;z-index:1;
+    width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--brand);color:var(--on-brand);
+    font-weight:800;font-size:15px;
+    box-shadow:0 0 0 6px var(--bg), 0 8px 18px rgba(17,54,42,.14);
+    margin-bottom:18px;
+    transition:transform .25s ease;
+  }
+  .step:hover .dot{transform:scale(1.06);}
+  .kicker{display:block;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--muted);}
+  .step h3{margin:7px 0 8px;font-size:16px;font-weight:700;color:var(--ink);line-height:1.45;}
+  .step p{margin:0;font-size:13.4px;line-height:1.75;color:var(--ink-2);}
+
+  .note{
+    display:flex;gap:12px;align-items:flex-start;
+    margin-top:34px;padding:16px 18px;
+    background:var(--brand-softer);border:1px solid var(--line-2);border-radius:16px;
+    font-size:13.5px;line-height:1.75;color:var(--ink-2);
+  }
+  .note svg{width:18px;height:18px;flex:0 0 auto;margin-top:3px;color:var(--brand);}
+  .note p{margin:0;}
+  .note b{color:var(--ink);}
+
+  /* ---------- materials ---------- */
+  .mat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(20px,3vw,32px);box-shadow:var(--shadow-sm);
+    transition:border-color .3s ease;
+  }
+  .mat-card.done{border-color:var(--brand-2);}
+  .mat-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px;}
+  .mat-top h3{margin:0 0 6px;font-size:18px;font-weight:800;color:var(--ink);}
+  .mat-top p{margin:0;font-size:13px;color:var(--muted);}
+  .progress-box{min-width:210px;flex:0 1 260px;}
+  .progress-meta{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums;}
+  .progress-meta b{color:var(--brand);font-size:15px;font-weight:800;}
+  .progress{height:8px;border-radius:999px;background:var(--brand-soft);overflow:hidden;}
+  .progress span{
+    display:block;height:100%;width:0;border-radius:inherit;
+    background:linear-gradient(90deg,var(--brand),var(--brand-2));
+    transition:width .35s cubic-bezier(.22,.61,.36,1);
+  }
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .check{
+    position:relative;display:flex;align-items:flex-start;gap:13px;
+    padding:14px 16px;border-radius:16px;
+    background:var(--surface-2);border:1px solid var(--line-2);
+    cursor:pointer;
+    transition:border-color .2s,background .2s,transform .2s;
+  }
+  .check:hover{border-color:var(--brand-2);transform:translateY(-1px);}
+  .check input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;}
+  .box{
+    flex:0 0 auto;width:22px;height:22px;margin-top:1px;border-radius:8px;
+    border:1.5px solid var(--line);background:var(--surface);
+    display:grid;place-items:center;
+    transition:background .2s,border-color .2s;
+  }
+  .box svg{width:12px;height:12px;color:var(--on-brand);opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;}
+  .check input:checked + .box{background:var(--brand);border-color:var(--brand);}
+  .check input:checked + .box svg{opacity:1;transform:scale(1);}
+  .check input:focus-visible + .box{outline:2px solid var(--brand);outline-offset:3px;}
+  .check:has(input:checked){background:var(--brand-softer);border-color:var(--brand-2);}
+  .check .txt{display:block;min-width:0;}
+  .check .txt strong{display:block;margin-bottom:4px;font-size:14.5px;font-weight:700;color:var(--ink);}
+  .check .txt span{display:block;font-size:12.8px;line-height:1.65;color:var(--muted);}
+  .check:has(input:checked) .txt strong{color:var(--brand-ink);}
+  @media (min-width:761px){
+    .checks .check:last-child{grid-column:1 / -1;}
+  }
+  .mat-foot{
+    display:flex;gap:11px;align-items:flex-start;
+    margin-top:20px;padding-top:18px;border-top:1px dashed var(--line);
+    font-size:12.8px;line-height:1.7;color:var(--muted);
+  }
+  .mat-foot svg{width:17px;height:17px;flex:0 0 auto;margin-top:2px;color:var(--brand);}
+  .mat-foot p{margin:0;}
+  .mat-foot b{color:var(--ink-2);}
+
+  /* ---------- fees ---------- */
+  .fee-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .fee-card{
+    padding:clamp(22px,2.6vw,30px);border-radius:24px;
+    background:var(--surface);border:1px solid var(--line);
+  }
+  .fee-card.free{
+    border-color:transparent;
+    background:linear-gradient(150deg,var(--brand-soft),var(--surface) 68%);
+  }
+  .fee-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);margin-bottom:18px;}
+  .fee-icon svg{width:22px;height:22px;}
+  .fee-card.self .fee-icon{background:var(--accent-soft);color:var(--accent);}
+  .fee-card h3{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--ink);}
+  .fee-card > p{margin:0;font-size:13.5px;line-height:1.75;color:var(--ink-2);}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+  .chip{
+    padding:6px 11px;border-radius:999px;
+    font-size:12.5px;line-height:1.4;color:var(--ink-2);
+    background:var(--surface);border:1px solid var(--line);
+  }
+  .fee-card.self .chip{background:var(--surface-2);}
+  .fine{margin:14px 2px 0;font-size:12.5px;color:var(--muted);}
+
+  /* ---------- tips ---------- */
+  .tips{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .tip{
+    display:flex;gap:16px;align-items:flex-start;
+    padding:22px;border-radius:20px;
+    background:var(--surface);border:1px solid var(--line);
+  }
+  .tip-icon{
+    flex:0 0 auto;width:40px;height:40px;border-radius:12px;
+    display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);
+  }
+  .tip-icon svg{width:20px;height:20px;}
+  .tip h3{margin:2px 0 6px;font-size:15.5px;font-weight:700;color:var(--ink);}
+  .tip p{margin:0;font-size:13.3px;line-height:1.72;color:var(--ink-2);}
+
+  /* ---------- institutions ---------- */
+  .inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .inst{
+    display:flex;flex-direction:column;
+    padding:24px;border-radius:22px;
+    background:var(--surface);border:1px solid var(--line);
+    transition:border-color .25s ease,box-shadow .25s ease;
+  }
+  .inst:hover{border-color:var(--brand-2);box-shadow:var(--shadow);}
+  .inst-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:18px;}
+  .inst-icon{
+    flex:0 0 auto;width:42px;height:42px;border-radius:13px;
+    display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand);
+  }
+  .inst-icon svg{width:21px;height:21px;}
+  .inst-head h3{margin:1px 0 7px;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);}
+  .inst-tag{
+    display:inline-block;padding:3px 9px;border-radius:999px;
+    background:var(--brand-soft);color:var(--brand-ink);
+    font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  }
+  .inst-meta{margin:0 0 20px;padding:0;border-top:1px dashed var(--line);}
+  .inst-meta div{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px dashed var(--line-2);}
+  .inst-meta div:first-child{padding-top:14px;}
+  .inst-meta div:last-child{border-bottom:0;padding-bottom:0;}
+  .inst-meta dt{flex:0 0 56px;font-size:12.5px;color:var(--muted);}
+  .inst-meta dd{margin:0;min-width:0;font-size:13.4px;line-height:1.6;color:var(--ink-2);}
+  .inst-meta dd a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid transparent;font-variant-numeric:tabular-nums;transition:color .2s,border-color .2s;}
+  .inst-meta dd a:hover{color:var(--brand);border-bottom-color:currentColor;}
+  .inst-actions{display:flex;gap:10px;margin-top:auto;}
+  .inst-actions .btn-ghost,.inst-call{flex:1;justify-content:center;padding:10px 12px;font-size:13px;}
+  .inst-call{
+    display:inline-flex;align-items:center;gap:7px;border-radius:999px;
+    background:var(--brand);color:var(--on-brand);
+    font-weight:700;text-decoration:none;box-shadow:var(--shadow-btn);
+    transition:filter .2s ease;
+  }
+  .inst-call:hover{filter:brightness(1.06);}
+  .inst-actions svg{width:15px;height:15px;flex:0 0 auto;}
+
+  /* ---------- footer ---------- */
+  .footer{border-top:1px solid var(--line);margin-top:18px;padding:36px 0 42px;}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;}
+  .foot-brand{max-width:430px;}
+  .foot-brand .brand{font-size:14.5px;}
+  .foot-brand p{margin:10px 0 0;font-size:13px;line-height:1.75;color:var(--muted);}
+  .foot-links{display:flex;flex-direction:column;gap:8px;font-size:13px;}
+  .foot-links > span{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:2px;}
+  .foot-links a{width:fit-content;color:var(--ink-2);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;}
+  .foot-links a:hover{color:var(--brand);border-bottom-color:currentColor;}
+  .copy{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    margin-top:28px;padding-top:18px;border-top:1px solid var(--line-2);
+    font-size:12px;color:var(--muted);
+  }
+
+  /* ---------- reveal ---------- */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.22,.61,.36,1) var(--d,0s),transform .7s cubic-bezier(.22,.61,.36,1) var(--d,0s);}
+  .js .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:26px;}
+    .hero-art{margin-top:4px;}
+    .hero-art > svg{width:min(100%,330px);}
+    .float{font-size:11.5px;padding:8px 11px;}
+  }
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .steps{grid-template-columns:1fr;gap:0;}
+    .step{display:grid;grid-template-columns:46px 1fr;column-gap:18px;padding:0 0 28px;}
+    .step:last-child{padding-bottom:0;}
+    .step:not(:last-child)::after{top:48px;left:22px;right:auto;bottom:0;width:2px;height:auto;background:var(--line);opacity:1;}
+    .step .dot{margin-bottom:0;}
+    .step-body{min-width:0;}
+    .inst-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:820px){
+    .fee-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .checks{grid-template-columns:1fr;}
+    .tips{grid-template-columns:1fr;}
+    .mat-top{align-items:flex-start;}
+    .progress-box{flex-basis:100%;}
+  }
+  @media (max-width:560px){
+    .wrap{width:calc(100% - 28px);}
+    .nav-inner{height:62px;gap:12px;}
+    .brand{font-size:14px;gap:8px;}
+    .brand-mark{width:31px;height:31px;border-radius:10px;}
+    .btn-ghost{padding:8px 12px;font-size:12px;}
+    .hero{padding-top:34px;}
+    .lede{font-size:15.5px;}
+    .float.one{left:-2%;top:4%;}
+    .float.two{right:-2%;bottom:3%;}
+    .check{padding:13px 14px;}
+    .tip{padding:18px;gap:13px;}
+    .inst{padding:20px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .hero-copy > *,.hero-art{animation:none !important;}
+    .js .reveal{opacity:1 !important;transform:none !important;transition:none !important;}
+    *{transition-duration:.01ms !important;}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .nav,.hero-art,.hero-cta,.hero .facts{display:none !important;}
+    .hero{padding:12px 0 8px !important;}
+    .hero-grid{grid-template-columns:1fr !important;}
+    .section{padding:22px 0 !important;}
+    .js .reveal{opacity:1 !important;transform:none !important;}
+    .steps{display:block !important;}
+    .step{display:grid !important;grid-template-columns:46px 1fr !important;column-gap:14px !important;padding-bottom:16px !important;break-inside:avoid;}
+    .step:not(:last-child)::after{display:none !important;}
+    .step .dot{margin:0 !important;box-shadow:none !important;}
+    .mat-card,.fee-card,.tip,.inst,.note{box-shadow:none !important;break-inside:avoid;}
+    .checks{grid-template-columns:1fr 1fr !important;}
+    .inst-grid{grid-template-columns:1fr !important;}
+    .inst-actions{display:none !important;}
+    .mat-foot,.fine,.fee-grid,.tips,.inst,.foot-links a{break-inside:avoid;}
+    a{text-decoration:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="社区建卡指南">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.7 4.7 0 0 1 12 7.2a4.7 4.7 0 0 1 7.5 3.3c0 5.4-7.5 10-7.5 10Z"/></svg>
+      </span>
+      <span>社区建卡指南</span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#steps">办理流程</a>
+      <a href="#materials">材料清单</a>
+      <a href="#fees">费用说明</a>
+      <a href="#tips">注意事项</a>
+      <a href="#institutions">建卡机构</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-ghost" id="printBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+        <span>打印 / PDF</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">孕产妇健康管理 · 社区建卡</p>
+        <h1>社区建卡，<br><span class="hl">一次</span>办明白。</h1>
+        <p class="lede">从确认怀孕到领取《母子健康手册》，把流程、材料和免费项目梳理成一张清楚的地图。少跑一趟，早点安心。</p>
+        <ul class="facts" aria-label="关键信息">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 1.9"/></svg>
+            <span>最佳时间</span><b>孕 13 周前</b>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>办理地点</span><b>常住地社区</b>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 9.5 4-1.1 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>基本检查</span><b>公卫项目免费</b>
+          </li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn-primary" href="#steps">
+            查看五步流程
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <a class="btn-ghost" href="#materials">核对材料清单</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 380" role="presentation">
+          <circle cx="318" cy="182" r="150" fill="var(--brand-soft)"/>
+          <circle cx="72" cy="92" r="26" fill="var(--accent-soft)"/>
+          <circle cx="388" cy="318" r="16" fill="var(--brand-soft)"/>
+          <path d="M34 306c46-48 108-44 152-6" fill="none" stroke="var(--line)" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8"/>
+          <g transform="rotate(-6 228 190)">
+            <rect x="122" y="48" width="216" height="288" rx="24" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="122" y="48" width="18" height="288" rx="9" fill="var(--brand)" opacity=".9"/>
+            <path d="M286 48h22v54l-11-9-11 9z" fill="var(--accent)"/>
+            <rect x="158" y="76" width="66" height="24" rx="12" fill="var(--brand-soft)"/>
+            <text x="191" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--brand)">孕产妇</text>
+            <circle cx="236" cy="158" r="38" fill="var(--brand-soft)"/>
+            <path d="M236 172C236 172 212 158 212 142C212 132 220 125 228 125C233 125 236 129 236 132C236 129 239 125 244 125C252 125 260 132 260 142C260 158 236 172 236 172Z" fill="var(--brand)"/>
+            <text x="236" y="230" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)" letter-spacing="0.5">母子健康手册</text>
+            <text x="236" y="252" text-anchor="middle" font-size="11" fill="var(--muted)" letter-spacing="2">社区建卡指南</text>
+            <path d="M182 270h108" stroke="var(--line)" stroke-width="1.5"/>
+            <rect x="168" y="286" width="136" height="8" rx="4" fill="var(--line-2)"/>
+            <rect x="168" y="304" width="96" height="8" rx="4" fill="var(--line-2)"/>
+          </g>
+        </svg>
+        <div class="float one"><i></i>孕 13 周前办理</div>
+        <div class="float two">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          基础检查通常免费
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STEPS ============ -->
+  <section class="section" id="steps">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">01 / 办理流程</p>
+        <h2>五步走完，社区建卡不绕路</h2>
+        <p>先电话确认辖区与办公时间，再按下面的顺序办理。到现场后跟着医护人员指引走，通常一次就能办完。</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal" style="--d:0s">
+          <span class="dot">1</span>
+          <div class="step-body">
+            <span class="kicker">STEP 01</span>
+            <h3>确认怀孕</h3>
+            <p>医院查血 HCG 或 B 超，确认宫内孕；记录末次月经，推算预产期。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d:.06s">
+          <span class="dot">2</span>
+          <div class="step-body">
+            <span class="kicker">STEP 02</span>
+            <h3>联系社区预约</h3>
+            <p>电话或本地妇幼平台预约，问清材料、是否空腹、夫妻双方是否都要到场。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d:.12s">
+          <span class="dot">3</span>
+          <div class="step-body">
+            <span class="kicker">STEP 03</span>
+            <h3>现场填表建册</h3>
+            <p>填写基本信息、既往史与婚育史，录入妇幼系统，领取《母子健康手册》。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d:.18s">
+          <span class="dot">4</span>
+          <div class="step-body">
+            <span class="kicker">STEP 04</span>
+            <h3>首次产检</h3>
+            <p>测血压、体重，做妇科检查；查血尿常规、血型、肝肾功能、乙肝、梅毒、HIV、空腹血糖等。</p>
+          </div>
+        </li>
+        <li class="step reveal" style="--d:.24s">
+          <span class="dot">5</span>
+          <div class="step-body">
+            <span class="kicker">STEP 05</span>
+            <h3>分级与后续</h3>
+            <p>医生做妊娠风险分级；之后按孕周产检，产后社区上门访视与 42 天检查。</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+        <p><b>小卡与大卡：</b>社区建卡是「小卡」，医院产科建档是「大卡」，两者通常都要办、互不冲突。厦门孕 21 周前在社区建卡可享 3 次免费产检；21 周起需直接到医院建卡，建卡不再免费。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MATERIALS ============ -->
+  <section class="section" id="materials">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">02 / 材料清单</p>
+        <h2>出发前，把这几样装进袋子里</h2>
+        <p>各社区要求略有差异，以下为常用清单。点击方框可以逐项核对，准备好再出门。</p>
+      </div>
+
+      <div class="mat-card reveal" id="materialsCard">
+        <div class="mat-top">
+          <div>
+            <h3>社区建卡材料</h3>
+            <p id="checkHint" aria-live="polite">出发前逐项核对，避免白跑一趟。</p>
+          </div>
+          <div class="progress-box">
+            <div class="progress-meta">
+              <span>已准备</span>
+              <span><b id="checkCount">0</b> / 7</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-label="材料准备进度">
+              <span id="checkBar"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>夫妻双方身份证</strong><span>原件 + 复印件；建议双方证件都带上，具体以社区通知为准。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>户口簿 / 居住证</strong><span>本地户籍带户口簿；非本地带居住证，部分需租房合同或房产证。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>结婚证</strong><span>部分社区会要求，不少地方已不强制，建议带上。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>社保卡 / 医保卡</strong><span>部分地区登记或结算时使用，按社区要求携带。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>怀孕确诊资料</strong><span>B 超单（确认宫内孕）、血 HCG / 孕酮及已有报告，避免重复检查。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>生育登记 / 服务证</strong><span>部分社区会要求（一胎、二胎均需），先电话确认；不少地方已线上办或取消。</span></span>
+          </label>
+
+          <label class="check">
+            <input type="checkbox">
+            <span class="box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="txt"><strong>其他准备</strong><span>空腹前往（要抽血），带早餐和水、手机（扫码建档），穿宽松衣物。</span></span>
+          </label>
+        </div>
+
+        <div class="mat-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5" stroke-linecap="round"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg>
+          <p>各社区要求略有差异，尤其<b>结婚证、生育证明</b>和<b>是否需要夫妻双方到场</b>——出发前务必电话确认。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEES ============ -->
+  <section class="section" id="fees">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">03 / 费用说明</p>
+        <h2>哪些免费，哪些按当地政策</h2>
+        <p>建册和社区基本产检通常不花钱；筛查类项目按当地政策执行，部分地区有免费券或减免。</p>
+      </div>
+
+      <div class="fee-grid">
+        <article class="fee-card free reveal">
+          <div class="fee-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.4 3 8.4 7 9.5 4-1.1 7-5.1 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>通常免费</h3>
+          <p>建册及社区基本产检属于国家基本公共卫生服务，通常免费；厦门孕妈在社区早建卡可享 3 次免费产检。</p>
+          <div class="chips">
+            <span class="chip">建册</span>
+            <span class="chip">血压、体重</span>
+            <span class="chip">妇科检查</span>
+            <span class="chip">血常规</span>
+            <span class="chip">尿常规</span>
+            <span class="chip">血型</span>
+            <span class="chip">肝功能</span>
+            <span class="chip">肾功能</span>
+            <span class="chip">乙肝筛查</span>
+            <span class="chip">梅毒筛查</span>
+            <span class="chip">HIV 筛查</span>
+            <span class="chip">空腹血糖</span>
+          </div>
+        </article>
+
+        <article class="fee-card self reveal" style="--d:.08s">
+          <div class="fee-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+          </div>
+          <h3>按当地政策 / 可能自费</h3>
+          <p>部分筛查和辅助检查不在基本公卫范围内，部分地区提供免费筛查券或费用减免。</p>
+          <div class="chips">
+            <span class="chip">NT 检查</span>
+            <span class="chip">唐氏筛查</span>
+            <span class="chip">无创 DNA</span>
+            <span class="chip">排畸 B 超</span>
+            <span class="chip">甲状腺功能</span>
+            <span class="chip">心电图</span>
+            <span class="chip">白带常规</span>
+            <span class="chip">TORCH</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="fine reveal">费用政策以当地社区卫生服务中心公示和妇幼保健政策为准。</p>
+    </div>
+  </section>
+
+  <!-- ============ TIPS ============ -->
+  <section class="section" id="tips">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">04 / 注意事项</p>
+        <h2>四条经验，少走弯路</h2>
+        <p>能不能一次办成，往往取决于出门前有没有问清楚、带齐全。</p>
+      </div>
+
+      <div class="tips">
+        <article class="tip reveal">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+          </div>
+          <div>
+            <h3>先电话确认，再出门</h3>
+            <p>辖区划分、办公时间、材料清单一次问清；各社区对结婚证、生育登记的要求差异很大。</p>
+          </div>
+        </article>
+
+        <article class="tip reveal" style="--d:.06s">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z"/><path d="M6 2v2.5M10 2v2.5M14 2v2.5"/></svg>
+          </div>
+          <div>
+            <h3>尽量上午空腹去</h3>
+            <p>首次检查含抽血项目，前一晚清淡饮食，抽完血再吃早餐；随身带点水和食物。</p>
+          </div>
+        </article>
+
+        <article class="tip reveal" style="--d:.12s">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h5"/></svg>
+          </div>
+          <div>
+            <h3>早建卡，床位更稳妥</h3>
+            <p>厦门孕妈早建卡可享 3 次社区免费产检、优先挂号与床位预约；孕 11–13+6 周由社区协助选择意向分娩医院。</p>
+          </div>
+        </article>
+
+        <article class="tip reveal" style="--d:.18s">
+          <div class="tip-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h3>流动人口同样可办</h3>
+            <p>凭居住证在常住地社区建卡，享受同等基本公共卫生服务；辖区按常住地划分。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INSTITUTIONS ============ -->
+  <section class="section" id="institutions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">附 / 社区建卡机构</p>
+        <h2>早孕建卡机构</h2>
+        <p>以下为厦门市思明区的早孕建卡机构。确认宫内孕后，可按户籍地或居住地就近建卡；前往前建议先电话确认辖区、办公时间与材料要求。</p>
+      </div>
+
+      <div class="inst-grid">
+        <article class="inst reveal">
+          <div class="inst-head">
+            <span class="inst-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-4 8 4v13"/><path d="M2 21h20"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></svg>
+            </span>
+            <div>
+              <h3>思明区妇幼保健院</h3>
+              <span class="inst-tag">区划：思明区</span>
+            </div>
+          </div>
+          <dl class="inst-meta">
+            <div><dt>建卡地址</dt><dd>思明区前埔东路26号</dd></div>
+            <div><dt>咨询电话</dt><dd><a href="tel:05925906300">0592-5906300</a></dd></div>
+          </dl>
+          <div class="inst-actions">
+            <a class="btn-ghost" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%B8%82%E6%80%9D%E6%98%8E%E5%8C%BA%E5%A6%87%E5%B9%BC%E4%BF%9D%E5%81%A5%E9%99%A2&amp;city=%E5%8E%A6%E9%97%A8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>
+              地图导航
+            </a>
+            <a class="inst-call" href="tel:05925906300">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+              拨打电话
+            </a>
+          </div>
+        </article>
+
+        <article class="inst reveal" style="--d:.06s">
+          <div class="inst-head">
+            <span class="inst-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-4 8 4v13"/><path d="M2 21h20"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></svg>
+            </span>
+            <div>
+              <h3>开元街道社区卫生服务中心</h3>
+              <span class="inst-tag">区划：思明区</span>
+            </div>
+          </div>
+          <dl class="inst-meta">
+            <div><dt>建卡地址</dt><dd>思明区白鹤山路3号</dd></div>
+            <div><dt>咨询电话</dt><dd><a href="tel:05922052319">0592-2052319</a></dd></div>
+          </dl>
+          <div class="inst-actions">
+            <a class="btn-ghost" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%B8%82%E6%80%9D%E6%98%8E%E5%8C%BA%E5%BC%80%E5%85%83%E8%A1%97%E9%81%93%E7%A4%BE%E5%8C%BA%E5%8D%AB%E7%94%9F%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;city=%E5%8E%A6%E9%97%A8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>
+              地图导航
+            </a>
+            <a class="inst-call" href="tel:05922052319">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+              拨打电话
+            </a>
+          </div>
+        </article>
+
+        <article class="inst reveal" style="--d:.12s">
+          <div class="inst-head">
+            <span class="inst-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l8-4 8 4v13"/><path d="M2 21h20"/><path d="M9 21v-5h6v5"/><path d="M12 8v4M10 10h4"/></svg>
+            </span>
+            <div>
+              <h3>鹭江街道社区卫生服务中心</h3>
+              <span class="inst-tag">区划：思明区</span>
+            </div>
+          </div>
+          <dl class="inst-meta">
+            <div><dt>建卡地址</dt><dd>思明区幸福路3-5号</dd></div>
+            <div><dt>咨询电话</dt><dd><a href="tel:05922972220">0592-2972220</a></dd></div>
+          </dl>
+          <div class="inst-actions">
+            <a class="btn-ghost" href="https://uri.amap.com/search?keyword=%E5%8E%A6%E9%97%A8%E5%B8%82%E6%80%9D%E6%98%8E%E5%8C%BA%E9%B9%AD%E6%B1%9F%E8%A1%97%E9%81%93%E7%A4%BE%E5%8C%BA%E5%8D%AB%E7%94%9F%E6%9C%8D%E5%8A%A1%E4%B8%AD%E5%BF%83&amp;city=%E5%8E%A6%E9%97%A8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></svg>
+              地图导航
+            </a>
+            <a class="inst-call" href="tel:05922972220">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg>
+              拨打电话
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <p class="fine reveal">机构信息据图示整理，其他区的名单由各区卫健局公布并适时调整；以上信息以官方最新公布为准。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-7.5-10A4.7 4.7 0 0 1 12 7.2a4.7 4.7 0 0 1 7.5 3.3c0 5.4-7.5 10-7.5 10Z"/></svg>
+          </span>
+          <span>社区建卡指南</span>
+        </a>
+        <p>本页为信息整理，仅供参考，不代替当地卫健部门或社区卫生服务中心的正式要求。办理前请以当地最新通知为准。</p>
+      </div>
+      <div class="foot-links">
+        <span>参考依据</span>
+        <a href="https://hfpc.xm.gov.cn/zmhd/cjwt/202011/t20201119_2496548.htm" target="_blank" rel="noopener">厦门市卫健委 · 孕产妇建卡指南</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>孕产妇健康管理 · 国家基本公共卫生服务</span>
+      <span>信息整理，仅供参考</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() {
+    nav.classList.toggle('scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () { window.print(); });
+  }
+
+  var checks = Array.prototype.slice.call(document.querySelectorAll('.check input'));
+  var countEl = document.getElementById('checkCount');
+  var barEl = document.getElementById('checkBar');
+  var hintEl = document.getElementById('checkHint');
+  var prog = document.querySelector('.progress');
+  var card = document.getElementById('materialsCard');
+
+  function updateProgress() {
+    var total = checks.length;
+    var n = checks.filter(function (c) { return c.checked; }).length;
+    countEl.textContent = n;
+    barEl.style.width = (n / total * 100) + '%';
+    prog.setAttribute('aria-valuenow', n);
+    card.classList.toggle('done', n === total);
+    if (n === total) {
+      hintEl.textContent = '材料都带齐了，可以出发去社区了。';
+    } else if (n === 0) {
+      hintEl.textContent = '出发前逐项核对，避免白跑一趟。';
+    } else {
+      hintEl.textContent = '还差 ' + (total - n) + ' 项，继续核对一下。';
+    }
+  }
+  checks.forEach(function (c) { c.addEventListener('change', updateProgress); });
+  updateProgress();
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -7% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
