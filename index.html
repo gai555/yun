@@ -1043,7 +1043,10 @@
             document.querySelectorAll('.stage-accordion .stage-header').forEach(header => {
                 header.addEventListener('click', function() {
                     const acc = this.closest('.stage-accordion');
-                    if (acc.classList.contains('stage-accordion-link')) return;
+                    if (acc.classList.contains('stage-accordion-link')) {
+                        window.location.href = encodeURI('jkzn_270101v1');
+                        return;
+                    }
                     acc.classList.toggle('active');
                 });
             });
